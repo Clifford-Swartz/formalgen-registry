@@ -1,0 +1,61 @@
+{
+  "model_sha256": "c15a239bca1976c07fce7c2564c6533d102186861ec523e6b0f872a4ca365314",
+  "solver": "CalculiX 2.23",
+  "element": "C3D20R",
+  "observation": {
+    "variable": "RF",
+    "set": "TIP_ROT",
+    "component": 1,
+    "reduction": "sum"
+  },
+  "scale": 0.04,
+  "readout": "B = M L / phi. The reference-node force represents moment in N mm. L = 400 mm, phi = 0.01 rad. Multiplication by 0.04 returns B in N m^2.",
+  "rtol": 0.1,
+  "mesh_rtol": 0.01,
+  "comparisons": {
+    "bending_rigidity": [
+      "B_g_D",
+      "B_g_A"
+    ]
+  },
+  "runs": [
+    {
+      "file": "solver/flax_diagonal_coarse.dat",
+      "sha256": "42afc9aaa546b93baa9bce4be457f7990b84a2d39d61ead377cb33128aa2894c",
+      "mesh": "coarse",
+      "output": "B_g_D"
+    },
+    {
+      "file": "solver/flax_aligned_coarse.dat",
+      "sha256": "70d24acfcc9b92a05573fee842472a8ee58b728bee4cd2713afa25f8a68d48f5",
+      "mesh": "coarse",
+      "output": "B_g_A"
+    },
+    {
+      "file": "solver/flax_diagonal_medium.dat",
+      "sha256": "dd7293efcb3abeff71d1d8018c37f9cf4c35374030ea3cbdbd2ed6bcea0ae532",
+      "mesh": "medium",
+      "output": "B_g_D"
+    },
+    {
+      "file": "solver/flax_aligned_medium.dat",
+      "sha256": "a27e57a43e9bccd6f7f6ea263a9356ca4b3d976bea58cae9e2a6800bfad7d53e",
+      "mesh": "medium",
+      "output": "B_g_A"
+    },
+    {
+      "file": "solver/flax_diagonal_fine.dat",
+      "sha256": "45f72286f9559a1f713462a598b3647074bfba27bd4722e797bcb92a962e0be8",
+      "mesh": "fine",
+      "output": "B_g_D"
+    },
+    {
+      "file": "solver/flax_aligned_fine.dat",
+      "sha256": "87b5759ebe83e49c92646b40903dd2712ce48308e966313c1c69158f1d64cf7d",
+      "mesh": "fine",
+      "output": "B_g_A"
+    }
+  ],
+  "scope": "Frozen pure-bending test. Fine-mesh rigidities and their ratio must differ from the model by less than 10 percent; medium-to-fine rigidity changes must be less than 1 percent. Earlier meshes are reported. This reproduces the original analysis rules.",
+  "source_analysis_sha256": "6e092183674487a91b0b838c6397a7f59a7809de53c324c83f18ca70160fccab"
+}

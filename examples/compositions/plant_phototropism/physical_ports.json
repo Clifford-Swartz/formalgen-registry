@@ -1,0 +1,221 @@
+{
+  "title": "Delayed phototropic bending of an unloaded planar rod",
+  "representation": "history_relations",
+  "mechanism_type": "source_composition",
+  "mutation": false,
+  "objects": [
+    {
+      "name": "source",
+      "ports": {
+        "e": {
+          "type": "Real \u2192 Real",
+          "unit": "1",
+          "meaning": "Transverse light direction at the actual tip"
+        },
+        "b_0": {
+          "type": "Real \u2192 Real",
+          "unit": "1 / length",
+          "meaning": "Retained initial growth coefficient"
+        },
+        "R": {
+          "type": "Real",
+          "unit": "length",
+          "meaning": "Cross-section radius"
+        },
+        "theta_0": {
+          "type": "Real",
+          "unit": "rad",
+          "meaning": "Clamped base angle"
+        }
+      }
+    }
+  ],
+  "maps": [
+    {
+      "name": "transportPort",
+      "reads": [
+        "e"
+      ],
+      "writes": [
+        "q"
+      ],
+      "passes": [],
+      "relation": "MoultonPorts.transportPort p T",
+      "column": 1,
+      "description": "Delayed auxin transport"
+    },
+    {
+      "name": "growthPort",
+      "reads": [
+        "q",
+        "b_0"
+      ],
+      "writes": [
+        "b"
+      ],
+      "passes": [],
+      "relation": "MoultonPorts.growthPort p T",
+      "column": 2,
+      "description": "Growth memory"
+    },
+    {
+      "name": "momentPort",
+      "reads": [
+        "b",
+        "R"
+      ],
+      "writes": [
+        "k"
+      ],
+      "passes": [],
+      "relation": "MoultonPorts.momentPort p T",
+      "column": 3,
+      "description": "Section moments"
+    },
+    {
+      "name": "anglePort",
+      "reads": [
+        "k",
+        "theta_0"
+      ],
+      "writes": [
+        "theta"
+      ],
+      "passes": [],
+      "relation": "MoultonPorts.anglePort p T",
+      "column": 4,
+      "description": "Unloaded rod angle"
+    },
+    {
+      "name": "horizontalPort",
+      "reads": [
+        "theta"
+      ],
+      "writes": [
+        "x"
+      ],
+      "passes": [],
+      "relation": "MoultonPorts.horizontalPort p T",
+      "column": 5,
+      "description": "Horizontal centreline"
+    },
+    {
+      "name": "verticalPort",
+      "reads": [
+        "theta"
+      ],
+      "writes": [
+        "z"
+      ],
+      "passes": [],
+      "relation": "MoultonPorts.verticalPort p T",
+      "column": 5,
+      "description": "Vertical centreline"
+    },
+    {
+      "name": "tipPort",
+      "reads": [
+        "theta"
+      ],
+      "writes": [
+        "y"
+      ],
+      "passes": [],
+      "relation": "MoultonPorts.tipPort p T",
+      "column": 5,
+      "description": "Tip inclination"
+    },
+    {
+      "name": "lightPort",
+      "reads": [
+        "x",
+        "z",
+        "y"
+      ],
+      "writes": [
+        "e"
+      ],
+      "passes": [],
+      "relation": "MoultonPorts.lightPort p T",
+      "column": 6,
+      "description": "Actual tip light direction"
+    }
+  ],
+  "outputs": [
+    "y"
+  ],
+  "port_types": {
+    "e": {
+      "type": "Real \u2192 Real",
+      "unit": "1",
+      "meaning": "Transverse light direction at the actual tip"
+    },
+    "q": {
+      "type": "Real \u2192 Real \u2192 Real",
+      "unit": "auxin concentration / length",
+      "meaning": "Differential auxin coefficient, A = -r q"
+    },
+    "b": {
+      "type": "Real \u2192 Real \u2192 Real",
+      "unit": "1 / length",
+      "meaning": "Growth strain coefficient, g = -r b"
+    },
+    "k": {
+      "type": "Real \u2192 Real \u2192 Real",
+      "unit": "1 / length",
+      "meaning": "Intrinsic curvature, equal to actual curvature in the unloaded regime"
+    },
+    "theta": {
+      "type": "Real \u2192 Real \u2192 Real",
+      "unit": "rad",
+      "meaning": "Tangent angle from vertical"
+    },
+    "x": {
+      "type": "Real \u2192 Real \u2192 Real",
+      "unit": "length",
+      "meaning": "Horizontal centreline position"
+    },
+    "z": {
+      "type": "Real \u2192 Real \u2192 Real",
+      "unit": "length",
+      "meaning": "Vertical centreline position"
+    },
+    "y": {
+      "type": "Real \u2192 Real",
+      "unit": "rad",
+      "meaning": "Tip angle theta(L,t)"
+    },
+    "b_0": {
+      "type": "Real \u2192 Real",
+      "unit": "1 / length",
+      "meaning": "Retained initial growth coefficient"
+    },
+    "R": {
+      "type": "Real",
+      "unit": "length",
+      "meaning": "Cross-section radius"
+    },
+    "theta_0": {
+      "type": "Real",
+      "unit": "rad",
+      "meaning": "Clamped base angle"
+    }
+  },
+  "feedback": {
+    "source": "lightPort.e",
+    "target": "transportPort.e",
+    "semantics": "The same complete e(t) history closes the trace. This is a source feedback loop."
+  },
+  "domain": {
+    "space": "s in [0,L]",
+    "time": "t in [0,T]",
+    "initial": "e on [-L/U,0] is fixed by initial geometry",
+    "predicate": "FiniteMoulton.admissible p T h",
+    "scope": "Fixed light, fixed length, planar rod, no external load or autotropism"
+  },
+  "binding_theorem": "MoultonPorts.physical_ports_equal_full_source",
+  "binding_hypothesis": "stiffness p != 0",
+  "renderer": "repository/formalgen/diagram.py panel, layout, wire, legend",
+  "parallel_factorization": "copyAngle followed by horizontalPort tensor (verticalPort tensor tipPort)",
+  "interpretation": "The arrows constrain fields on a finite domain. They are relations. Shared wires retain one history across branches."
+}

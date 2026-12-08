@@ -1,0 +1,55 @@
+{
+  "classes": {
+    "section": {
+      "labels": [
+        "stack",
+        "finite_section"
+      ],
+      "why": "Both resolve one cross section through its thickness, as plies or as nodes, and hold one strain per ply or node before any reduction."
+    },
+    "lamina": {
+      "labels": [
+        "layer",
+        "element"
+      ],
+      "why": "Both hold in-plane strains of single laminae or their linear combinations, the last coordinates before the curvature reduction, with no through-thickness resolution."
+    }
+  },
+  "magnitudes": {
+    "mm": [
+      0.001,
+      "m",
+      "SI prefix milli"
+    ],
+    "cm": [
+      0.01,
+      "m",
+      "SI prefix centi"
+    ],
+    "um": [
+      1e-06,
+      "m",
+      "SI prefix micro"
+    ],
+    "g": [
+      0.001,
+      "kg",
+      "SI prefix, gram against the base kilogram"
+    ],
+    "MPa": [
+      1000000.0,
+      "Pa",
+      "SI prefix mega"
+    ],
+    "GPa": [
+      1000000000.0,
+      "Pa",
+      "SI prefix giga"
+    ],
+    "deg": [
+      0.017453292519943295,
+      "rad",
+      "pi/180, so an angle port converts and is never read as radians"
+    ]
+  }
+}

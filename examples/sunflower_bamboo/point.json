@@ -1,0 +1,29 @@
+{
+  "parameters": {
+    "a": 0.001,
+    "eta": 1,
+    "l_u": 0.001,
+    "r_i": 0.02,
+    "r_w": 0.03,
+    "r_o": 0.04,
+    "E_m": 1500000000.0,
+    "nu_m": 0.3,
+    "Q11": 20366598778.004074,
+    "Q12": 1221995926.6802444,
+    "Q22": 4073319755.600815,
+    "Q66": 2887879262.62468,
+    "V_o": 0.5,
+    "ell": 0.8,
+    "c2": 3,
+    "n": 2
+  },
+  "inputs": {
+    "Theta_A": 0.2,
+    "F_available": 1,
+    "F_required": 1,
+    "W_available": 1,
+    "W_required": 1,
+    "clearance": 0.001
+  },
+  "scope": "The accepted rational geometry and material witness, evaluated numerically at the 0.8 m beam length of the reference design. The arbitrary positive force, work and clearance inputs are normalized to 1 N, 1 J and 1 mm for evaluation only. These values are not measured capacities or a validated switching requirement. Rigidity is independent of these guard inputs and of the beam test length."
+}

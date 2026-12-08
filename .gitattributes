@@ -1,0 +1,4 @@
+# Retain the byte identity of archived Lean certificates.
+examples/**/*.lean -whitespace
+# Generated SVG paths retain whitespace and provenance hashes.
+examples/**/*.svg -whitespace

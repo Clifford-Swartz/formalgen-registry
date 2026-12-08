@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "formalgen"
+version = "0.1.0.dev0"
+description = "Source-grounded compositions of physical mechanisms checked with Lean"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "openai==3.13.0",
+  "sympy==1.14.0",
+  "numpy==2.4.6",
+  "matplotlib==3.11.2",
+  "networkx==3.6.1",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab==4.6.4", "ipykernel", "nbclient", "nbformat==5.11.1",
+            "nbconvert==7.17.1", "beautifulsoup4==4.15.0", "Pillow"]
+benchmark = ["z3-solver==5.1.0.0"]
+
+[tool.setuptools]
+packages = ["formalgen"]
+
+[tool.setuptools.package-data]
+formalgen = ["units.json", "scales.json", "supervisor.md"]

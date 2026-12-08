@@ -1,0 +1,202 @@
+{
+  "cases": {
+    "diagonal": {
+      "model_sha256": "c15a239bca1976c07fce7c2564c6533d102186861ec523e6b0f872a4ca365314",
+      "units": {
+        "length": "mm",
+        "force": "N",
+        "stress": "MPa",
+        "moment": "N mm"
+      },
+      "geometry": {
+        "inner_radius": 20,
+        "transition_radius": 30,
+        "outer_radius": 40,
+        "length": 400
+      },
+      "material": {
+        "matrix": {
+          "E": 1500,
+          "nu": 0.3
+        },
+        "layer": {
+          "E1": 20000,
+          "E2": 4000,
+          "E3": 4000,
+          "nu12": 0.3,
+          "nu13": 0.3,
+          "nu23": 0.3,
+          "G12": 2887.87926262468,
+          "G13": 2887.87926262468,
+          "G23": 1538.4615384615383
+        },
+        "outer_fraction": 0.5,
+        "placement": "At radial layer midpoints use V=0.5*(r-20)^2/200 below r=30, and V=0.5*(1-(40-r)^2/200) above it. Alternate positive and negative fiber angles in successive radial layers.",
+        "law": "Form the full 3D orthotropic compliance in layer axes (fiber, in-plane transverse, radial), invert it, rotate into cylindrical (radial, circumferential, axial) axes, and mix stiffness as (1-V)*C_matrix+V*C_layer. Use engineering shear compliance. Do not replace the tensor with the target scalar axial modulus.",
+        "fiber_direction_cosine_to_axis": 0.6
+      },
+      "loading": {
+        "tip_rotation_rad": 0.01
+      },
+      "boundary_conditions": [
+        "Clamp all three translations at z=0.",
+        "Use a rigid tip cross-section with separate reference and rotation nodes. TIP_ROT contains the rotation node.",
+        "Set TIP_ROT displacement component 1 to 0.01 rad and components 2 and 3 to zero. Leave the tip reference translation free."
+      ],
+      "meshes": [
+        {
+          "element": "C3D20R",
+          "elements": 64,
+          "circumferential": 8,
+          "radial": 2,
+          "axial": 4
+        },
+        {
+          "element": "C3D20R",
+          "elements": 384,
+          "circumferential": 12,
+          "radial": 4,
+          "axial": 8
+        }
+      ],
+      "assumptions": [
+        "Linear elastic pure bending, small rotation and perfect bonding.",
+        "The 3D transverse constants are declared numerical bindings.",
+        "The endpoint fiber state is prescribed. No turning linkage, lock, or live-plant force is modelled."
+      ],
+      "scope": "Live generated-deck check of the accepted endpoint laminate at the archived material point. These new smaller meshes are a generation test, not a replay or replacement of the Fig. 4 meshes. Failure requires review; it does not authorize changing the frozen references.",
+      "observations": [
+        {
+          "name": "reaction_moment_Nmm",
+          "variable": "RF",
+          "set": "TIP_ROT",
+          "component": 1,
+          "reduction": "sum",
+          "expected": 151225.7703754945,
+          "atol": 0.0001,
+          "rtol": 0.1,
+          "mesh_atol": 0.0001,
+          "mesh_rtol": 0.01,
+          "unit": "N mm"
+        },
+        {
+          "name": "applied_rotation_rad",
+          "variable": "U",
+          "set": "TIP_ROT",
+          "component": 1,
+          "reduction": "mean",
+          "expected": 0.01,
+          "atol": 1e-08,
+          "rtol": 1e-06,
+          "mesh_atol": 1e-08,
+          "mesh_rtol": 1e-06,
+          "unit": "rad"
+        }
+      ]
+    },
+    "aligned": {
+      "model_sha256": "c15a239bca1976c07fce7c2564c6533d102186861ec523e6b0f872a4ca365314",
+      "units": {
+        "length": "mm",
+        "force": "N",
+        "stress": "MPa",
+        "moment": "N mm"
+      },
+      "geometry": {
+        "inner_radius": 20,
+        "transition_radius": 30,
+        "outer_radius": 40,
+        "length": 400
+      },
+      "material": {
+        "matrix": {
+          "E": 1500,
+          "nu": 0.3
+        },
+        "layer": {
+          "E1": 20000,
+          "E2": 4000,
+          "E3": 4000,
+          "nu12": 0.3,
+          "nu13": 0.3,
+          "nu23": 0.3,
+          "G12": 2887.87926262468,
+          "G13": 2887.87926262468,
+          "G23": 1538.4615384615383
+        },
+        "outer_fraction": 0.5,
+        "placement": "At radial layer midpoints use V=0.5*(r-20)^2/200 below r=30, and V=0.5*(1-(40-r)^2/200) above it. Alternate positive and negative fiber angles in successive radial layers.",
+        "law": "Form the full 3D orthotropic compliance in layer axes (fiber, in-plane transverse, radial), invert it, rotate into cylindrical (radial, circumferential, axial) axes, and mix stiffness as (1-V)*C_matrix+V*C_layer. Use engineering shear compliance. Do not replace the tensor with the target scalar axial modulus.",
+        "fiber_direction_cosine_to_axis": 1
+      },
+      "loading": {
+        "tip_rotation_rad": 0.01
+      },
+      "boundary_conditions": [
+        "Clamp all three translations at z=0.",
+        "Use a rigid tip cross-section with separate reference and rotation nodes. TIP_ROT contains the rotation node.",
+        "Set TIP_ROT displacement component 1 to 0.01 rad and components 2 and 3 to zero. Leave the tip reference translation free."
+      ],
+      "meshes": [
+        {
+          "element": "C3D20R",
+          "elements": 64,
+          "circumferential": 8,
+          "radial": 2,
+          "axial": 4
+        },
+        {
+          "element": "C3D20R",
+          "elements": 384,
+          "circumferential": 12,
+          "radial": 4,
+          "axial": 8
+        }
+      ],
+      "assumptions": [
+        "Linear elastic pure bending, small rotation and perfect bonding.",
+        "The 3D transverse constants are declared numerical bindings.",
+        "The endpoint fiber state is prescribed. No turning linkage, lock, or live-plant force is modelled."
+      ],
+      "scope": "Live generated-deck check of the accepted endpoint laminate at the archived material point. These new smaller meshes are a generation test, not a replay or replacement of the Fig. 4 meshes. Failure requires review; it does not authorize changing the frozen references.",
+      "observations": [
+        {
+          "name": "reaction_moment_Nmm",
+          "variable": "RF",
+          "set": "TIP_ROT",
+          "component": 1,
+          "reduction": "sum",
+          "expected": 372059.4724631088,
+          "atol": 0.0001,
+          "rtol": 0.1,
+          "mesh_atol": 0.0001,
+          "mesh_rtol": 0.01,
+          "unit": "N mm"
+        },
+        {
+          "name": "applied_rotation_rad",
+          "variable": "U",
+          "set": "TIP_ROT",
+          "component": 1,
+          "reduction": "mean",
+          "expected": 0.01,
+          "atol": 1e-08,
+          "rtol": 1e-06,
+          "mesh_atol": 1e-08,
+          "mesh_rtol": 1e-06,
+          "unit": "rad"
+        }
+      ]
+    }
+  },
+  "timeout_s": 180,
+  "comparisons": {
+    "rigidity_ratio": {
+      "before": "diagonal",
+      "after": "aligned",
+      "observable": "reaction_moment_Nmm",
+      "expected": 2.460291467117561,
+      "rtol": 0.1
+    }
+  }
+}

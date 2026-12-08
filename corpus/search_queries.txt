@@ -1,0 +1,77 @@
+FormalGen corpus search queries
+
+The Web of Science Core Collection searches below reproduce the author-supplied acquisition record. Searches were not rerun for this document. Counts refer to individual search results and can overlap. They should not be summed to obtain the retained corpus size.
+
+Bioinspired corpus
+
+Search field. All Fields.
+Language. English.
+Records indexed through 2026-03-23.
+Retained full-text papers. 1362.
+
+biological material mechanical hierarchical structure
+
+Stimulus-responsive materials and mechanics corpus
+
+Search date. 2026-08-11.
+Publication years. All.
+Language. English.
+The seven primary queries and twelve follow-up queries are reproduced in full, including their exclusion clauses.
+TS searches title, abstract and keywords. AB searches the abstract.
+
+P1. Homogenization. 404 reported hits.
+TS=(material* OR composite* OR lattice* OR microstructur* OR metamaterial* OR "porous material*" OR polymer* OR hydrogel*) AND AB=((homogeniz* OR upscal* OR "effective medium" OR "representative volume element" OR RVE) NEAR/15 ("reduced-order model*" OR "closed-form" OR analytic* OR asymptotic* OR "scaling law*" OR constitutive OR "effective propert*")) AND AB=((direct OR independent OR reduced OR analytical) NEAR/10 (solution* OR prediction* OR estimate* OR model*)) AND AB=(experiment* OR benchmark* OR validat* OR measur*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+P2. Coupled multiphysics. 295 reported hits.
+TS=(material* OR composite* OR polymer* OR hydrogel* OR metamaterial* OR "soft material*" OR "active material*") AND AB=((thermomechanical OR "thermo-mechanical" OR hygromechanical OR "hygro-mechanical" OR chemomechanical OR "chemo-mechanical" OR electromechanical OR "electro-mechanical" OR magnetomechanical OR "magneto-mechanical" OR poroelastic* OR swelling OR "phase transition*") NEAR/15 (constitutive OR kinetic* OR evolution OR dynamic* OR transport OR coupling OR mechanis*)) AND AB=(multiscale OR "multi-scale" OR hierarchical OR homogeniz* OR upscal* OR "micro-macro") AND AB=(model* OR equation* OR analytical OR theoretical) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+P3. Stimulus-responsive deformation. 1,676 reported hits.
+TS=(polymer* OR hydrogel* OR elastomer* OR composite* OR metamaterial* OR "active material*" OR "smart material*") AND AB=((humidity OR moisture OR temperature OR thermal OR light OR photo* OR solvent OR pH OR electric* OR magnetic* OR chemical OR pressure) NEAR/10 (actuat* OR swelling OR strain OR deformation OR morph* OR buckl* OR twist* OR bend* OR color* OR optical OR conductivity OR sensing)) AND AB=((multiscale OR "multi-scale" OR hierarchical OR microstructur* OR homogeniz* OR "structure-property") NEAR/15 (constitutive OR kinetic* OR dynamic* OR evolution OR mechanis* OR model* OR equation* OR "scaling law*")) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+P4. Stimulus-responsive deformation. 1,579 reported hits.
+TS=(polymer* OR hydrogel* OR elastomer* OR composite* OR metamaterial* OR "active material*" OR "smart material*") AND AB=((humidity OR moisture OR temperature OR thermal OR light OR photo* OR solvent OR pH OR electric* OR magnetic* OR chemical OR pressure) NEAR/10 (actuat* OR swelling OR deformation OR morph* OR buckl* OR twist* OR bend* OR curvature)) AND AB=(constitutive OR kinetic* OR dynamic* OR evolution OR mechanis* OR model* OR equation* OR "scaling law*") AND AB=(multiscale OR "multi-scale" OR hierarchical OR microstructur* OR homogeniz* OR "structure-property") AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+P5. Stimulus-responsive shape change. 470 reported hits.
+TS=(polymer* OR hydrogel* OR elastomer* OR composite* OR metamaterial* OR "active material*" OR "smart material*") AND AB=(actuat* OR morphing OR "shape chang*" OR "shape morph*" OR "stimuli-responsive" OR "stimulus-responsive") AND AB=((humidity OR moisture OR temperature OR thermal OR light OR photo* OR solvent OR pH OR electric* OR magnetic* OR chemical OR pressure) NEAR/15 (swelling OR strain OR deformation OR morph* OR twist* OR bend* OR curvature OR actuat*)) AND AB=(constitutive OR kinetic* OR dynamic* OR evolution OR mechanis* OR model* OR equation* OR "scaling law*") AND AB=(microstructur* OR multiscale OR "multi-scale" OR hierarchical OR anisotrop* OR laminate* OR bilayer* OR gradient*) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+P6. Mechanosensing. 1,772 reported hits.
+TS=(material* OR polymer* OR hydrogel* OR elastomer* OR composite* OR metamaterial* OR photonic*) AND AB=(mechanochrom* OR piezoresist* OR piezoelectric* OR triboelectric* OR mechanoluminescen* OR "strain-induced color*" OR "deformation-induced color*" OR "stress-induced color*" OR "structural color*" OR "strain sensing" OR "pressure sensing") AND AB=(mechanis* OR constitutive OR kinetic* OR dynamic* OR model* OR equation* OR "scaling law*") AND AB=(microstructur* OR multiscale OR "multi-scale" OR hierarchical OR lattice* OR periodic OR interface* OR anisotrop*) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+P7. Mechanosensing. 258 reported hits.
+TS=(material* OR polymer* OR hydrogel* OR elastomer* OR composite* OR metamaterial* OR photonic*) AND AB=(mechanochrom* OR piezoresist* OR piezoelectric* OR triboelectric* OR mechanoluminescen* OR "strain-induced color*" OR "deformation-induced color*" OR "stress-induced color*" OR "strain sensing" OR "pressure sensing") AND AB=((strain OR stress OR deformation OR pressure OR bending OR stretching) NEAR/10 (color* OR optical OR reflect* OR luminescen* OR conductivity OR resistance OR capacitance OR sensing OR signal*)) AND AB=(mechanis* OR constitutive OR kinetic* OR dynamic* OR model* OR equation* OR "scaling law*") AND AB=(microstructur* OR multiscale OR "multi-scale" OR hierarchical OR lattice* OR periodic OR interface* OR anisotrop*) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F1. Elastocapillarity. 1,858 reported hits.
+TS=(elastocapillar* OR "capillary pressure" OR "surface tension" OR wetting) AND TS=(elastomer* OR hydrogel* OR "soft material*" OR membrane* OR sheet* OR film*) AND AB=(deform* OR bend* OR fold* OR morph* OR adhesion OR buckl*) AND AB=(model* OR equation* OR analytical OR scaling OR constitutive) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F2. Elastocapillarity. 225 reported hits.
+TS=(elastocapillar* OR "elasto-capillar*" OR "capillary origami" OR "capillary folding" OR "wetting-induced deformation" OR "surface-tension-induced deformation") AND AB=(model* OR equation* OR analytical OR scaling OR constitutive) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F3. Elastocapillarity. 91 reported hits.
+TS=(elastocapillar* OR "capillary origami" OR "capillary folding" OR "wetting-induced deformation" OR "surface-tension-induced deformation") AND TS=(solid* OR elastic* OR flexible OR sheet* OR fibre* OR fiber* OR beam* OR membrane* OR film* OR structure*) AND AB=(bend* OR fold* OR deform* OR morph* OR buckle* OR adhesion) AND AB=(model* OR equation* OR analytical OR scaling OR constitutive) AND AB=(experiment* OR measur* OR validat*) NOT TS=(rheolog* OR "capillary breakup" OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F4. Fluidic logic. 3,536 reported hits.
+TS=("soft material*" OR elastomer* OR metamaterial* OR actuator* OR "soft robot*" OR pneumatic OR hydraulic) AND TS=((fluidic OR pneumatic OR hydraulic) NEAR/5 (logic OR memory OR oscillator OR valve OR network OR computation OR signal)) AND AB=(dynamic* OR model* OR equation* OR "transfer function" OR scaling OR mechanis*) AND AB=(experiment* OR demonstrat* OR measur*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F5. Poroelastic swelling. 540 reported hits.
+TS=(hydrogel* OR "soft material*" OR polymer*) AND TS=(poroelastic* OR osmoelastic* OR "osmotic pressure" OR "osmotic swelling" OR "ionic swelling") AND AB=(swelling OR strain OR stress OR pressure OR deform* OR actuat* OR transport) AND AB=(constitutive OR kinetic* OR dynamic* OR equation* OR model* OR "free energy") AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F6. Fluidic logic. 222 reported hits.
+TS=("fluidic logic" OR "pneumatic logic" OR "hydraulic logic" OR "soft logic gate*" OR "fluidic oscillator*" OR "pneumatic memory" OR "fluidic memory" OR "soft valve network*") AND AB=(dynamic* OR model* OR equation* OR "transfer function" OR scaling OR mechanis*) AND AB=(experiment* OR demonstrat* OR measur*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F7. Multistability. 451 reported hits.
+TS=(metamaterial* OR architected OR lattice* OR shell* OR beam* OR "soft material*") AND AB=((snap-through OR multistab* OR bistab* OR "mechanical memory" OR "negative stiffness") NEAR/15 (mechanis* OR transition OR switching OR pathway OR sequence)) AND AB=(model* OR equation* OR analytical OR energy OR force-displacement) AND AB=(experiment* OR print* OR fabricat* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F8. Mechanochemical coupling. 4,909 reported hits.
+TS=(polymer* OR hydrogel* OR composite* OR "active material*" OR "soft material*") AND AB=((reaction-diffusion OR mechanochem* OR growth OR remodel* OR self-heal* OR polymerization OR degradation) NEAR/15 (stress OR strain OR deformation OR swelling OR mechanics OR morph*)) AND AB=(kinetic* OR evolution OR constitutive OR equation* OR model*) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F9. Mechanochemical coupling. 154 reported hits.
+TS=("mechanochemical coupling" OR "chemo-mechanical coupling" OR "reaction-diffusion mechanics" OR "growth-induced morphing" OR "growth mechanics" OR "remodeling mechanics" OR "self-healing kinetics") AND AB=(stress OR strain OR deformation OR swelling OR mechanics OR morph*) AND AB=(kinetic* OR evolution OR constitutive OR equation* OR model*) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F10. Switchable adhesion. 68 reported hits.
+TS=("soft material*" OR elastomer* OR hydrogel* OR metamaterial* OR architected) AND AB=((contact OR friction OR adhesion OR delamination OR interfacial) NEAR/10 (constitutive OR traction OR slip OR crack OR damage OR hysteresis OR transition)) AND AB=(switch* OR reconfigur* OR actuat* OR morph* OR tunab* OR patterned OR anisotrop*) AND AB=(model* OR equation* OR analytical OR scaling) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F11. Fluidic logic. 10 reported hits.
+TS=("soft robot*" OR "soft actuator*" OR "soft material*" OR elastomer* OR metamaterial* OR "mechanical metamaterial*") AND TS=("fluidic logic" OR "pneumatic logic" OR "hydraulic logic" OR "soft logic gate*" OR "fluidic oscillator*" OR "pneumatic memory" OR "fluidic memory" OR "soft valve network*") AND AB=(dynamic* OR model* OR equation* OR "transfer function" OR scaling OR mechanis*) AND AB=(experiment* OR demonstrat* OR measur*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)
+
+F12. Switchable adhesion. 442 reported hits.
+TS=("tunable adhesion" OR "switchable adhesion" OR "programmable friction" OR "tunable friction" OR "interfacial fracture" OR "contact mechanics" OR "elastocapillary adhesion") AND TS=(elastomer* OR hydrogel* OR "soft material*" OR metamaterial* OR architected OR polymer*) AND AB=(model* OR equation* OR analytical OR scaling OR constitutive) AND AB=(experiment* OR measur* OR validat*) NOT TS=(ceramic* OR concrete OR cement* OR geotechnical OR soil* OR rock*)

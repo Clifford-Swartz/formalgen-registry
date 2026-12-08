@@ -1,0 +1,129 @@
+{
+  "objects": [
+    {
+      "name": "beam_inputs",
+      "scale": "Prescribed rectangular cross-section geometry, axial modulus, length, and tip load",
+      "fields": {
+        "b": "m",
+        "h": "m",
+        "L": "m",
+        "E": "Pa",
+        "F": "N"
+      },
+      "bounds": {
+        "b": [0, "inf"],
+        "h": [0, "inf"],
+        "L": [0, "inf"],
+        "E": [0, "inf"],
+        "F": [0, "inf"]
+      },
+      "conditions": [
+        "b > 0",
+        "h > 0",
+        "L > 0",
+        "E > 0",
+        "F > 0"
+      ]
+    },
+    {
+      "name": "section_geometry",
+      "scale": "Cross-sectional second moment of area carried with beam length, modulus, and load",
+      "fields": {
+        "I_sec": "m**4",
+        "L": "m",
+        "E": "Pa",
+        "F": "N"
+      },
+      "bounds": {
+        "I_sec": [0, "inf"],
+        "L": [0, "inf"],
+        "E": [0, "inf"],
+        "F": [0, "inf"]
+      },
+      "conditions": [
+        "I_sec > 0",
+        "L > 0",
+        "E > 0",
+        "F > 0"
+      ]
+    },
+    {
+      "name": "flexural_state",
+      "scale": "Sectional flexural rigidity B = E * I_sec carried with beam length and tip load",
+      "fields": {
+        "B": "N*m**2",
+        "L": "m",
+        "F": "N"
+      },
+      "bounds": {
+        "B": [0, "inf"],
+        "L": [0, "inf"],
+        "F": [0, "inf"]
+      },
+      "conditions": [
+        "B > 0",
+        "L > 0",
+        "F > 0"
+      ]
+    },
+    {
+      "name": "tip_response",
+      "scale": "Macroscale cantilever tip deflection and linear bending stiffness",
+      "fields": {
+        "B": "N*m**2",
+        "delta_tip": "m",
+        "k_tip": "N/m"
+      },
+      "bounds": {
+        "B": [0, "inf"],
+        "delta_tip": [0, "inf"],
+        "k_tip": [0, "inf"]
+      },
+      "conditions": [
+        "B > 0",
+        "delta_tip > 0",
+        "k_tip > 0"
+      ]
+    }
+  ],
+  "params": {},
+  "conditions": [],
+  "maps": [
+    {
+      "name": "g_inertia",
+      "src": "beam_inputs",
+      "dst": "section_geometry",
+      "assignments": {
+        "I_sec": "b*h**3/12",
+        "L": "L",
+        "E": "E",
+        "F": "F"
+      },
+      "evidence": ["euler_bernoulli_rect_inertia"]
+    },
+    {
+      "name": "g_rigidity",
+      "src": "section_geometry",
+      "dst": "flexural_state",
+      "assignments": {
+        "B": "E*I_sec",
+        "L": "L",
+        "F": "F"
+      },
+      "evidence": ["euler_bernoulli_rigidity"]
+    },
+    {
+      "name": "g_cantilever",
+      "src": "flexural_state",
+      "dst": "tip_response",
+      "assignments": {
+        "B": "B",
+        "delta_tip": "F*L**3/(3*B)",
+        "k_tip": "3*B/L**3"
+      },
+      "evidence": ["euler_bernoulli_tip_deflection"]
+    }
+  ],
+  "path": ["g_inertia", "g_rigidity", "g_cantilever"],
+  "routes": []
+}

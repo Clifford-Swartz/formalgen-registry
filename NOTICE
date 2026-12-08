@@ -1,0 +1,11 @@
+FormalGen Open Physics Registry
+Derived from lamm-mit/FormalGen (Apache License 2.0)
+
+Original work:
+  "FormalGen: Agentic formalization and verification of physical mechanisms
+   for compositional design"
+  Lee Marom and Markus J. Buehler
+  Massachusetts Institute of Technology (MIT LAMM)
+  arXiv:2611.41809 — https://github.com/lamm-mit/FormalGen
+
+Licensed under the Apache License, Version 2.0. See LICENSE for full terms.

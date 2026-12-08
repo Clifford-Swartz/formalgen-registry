@@ -1,0 +1,53 @@
+{
+  "source_doi": "10.1073/pnas.2016025117",
+  "source_hashes": {
+    "primary": "19faeeffa945edf45357de446a9f07666cc98a0739d3f0dc3a598cdda652f6ac",
+    "source_2": "0b1f0a02739296fea0c9980c6619b51db5a9294f6cdac765ff69ed7d2aa7e806"
+  },
+  "review_digest": "30171ddb0e7e26649b6e78625e4b6762f613fd5b910a743b88d93c4140612d08",
+  "reviewed_model_sha256": "b2410893231c93f3f8820b1c5c209baf227b2016cd96612442de74dd80fd18c9",
+  "certificate_sha256": "c14b6cf711afd10e4225d41f1444348fc7b4f8452de4f99d3dfe5b032db93932",
+  "binding_sha256": "ad59e402357b6320a908b4e6c9f80ab8e5b2c58afe3c6aa2dd9d5f02b2a41e2c",
+  "kernel_audit": {
+    "passed": true,
+    "logical_declarations": 312,
+    "method": "Lean environment and transitive axiom collection"
+  },
+  "acceptance_scope": {
+    "selected_mechanism": "The complete fixed-light, fixed-length, unloaded planar phototropism realization: apical optical sensing and affine auxin asymmetry \u2192 delayed basipetal transport with turnover \u2192 local growth with retained initial state \u2192 cross-sectional intrinsic curvature \u2192 quasistatic elastic equilibrium \u2192 actual rod geometry \u2192 tip response and shared optical feedback.",
+    "observable_and_controls": "The declared output is tip inclination history y(t). The constrained mechanism also retains the complete centerline and transverse alignment history. Inputs are fixed source position and intensity-sensitivity product, geometry, initial growth field, transport velocity, turnover, growth sensitivity, base orientation and elastic modulus. These are symbolic source-model inputs, not proposed design interventions.",
+    "source_completeness_judgment": "The selected realization is represented at the source's stated modeling level. The scalar output does not replace or truncate the mechanism because every intervening history and feedback relation remains constrained. Separate source examples and validation cohorts are not silently combined with it.",
+    "mathematical_correctness_judgment": "Accept the audited declarations within their exact hypotheses. The revised finite-domain predicates resolve the earlier history mismatch, and the lifting/equivalence theorems resolve the earlier detached mechanical certificate.",
+    "predictive_closure_judgment": "The result is a symbolically specified conditional history model, not an established numerical predictor. Lack of fitted coefficients or a general existence theorem is not missing source content. No new kinetics is needed for this source stage.",
+    "nonempty_domain_judgment": "The straight vertical rod illuminated from above is a complete admissible equilibrium with positive material and transport parameters. It proves nonemptiness only.",
+    "preservation_limit": "The affirmative preservation flags concern the corrected and explicitly specialized source model and its declared relational assembly. They do not convert mathematical consistency into experimental validation."
+  },
+  "controls": [
+    "deleted delay",
+    "deleted initial growth memory",
+    "reversed curvature",
+    "changed free-tip force",
+    "changed optical prehistory"
+  ],
+  "registry_diagram": "MoultonRegistry.diagram_equals_full_source",
+  "files": {
+    "candidate.json": "5a18facb0c61ccff48211165c49bf9bfb2d368090af424e099a0ac9e456dc52c",
+    "composition.png": "af64527fb8ff5637b75a4355fdfe7d68b9ef7d7ab070894d323af353c5abde7f",
+    "composition_laws.pdf": "57fa487a3bb17ba05dc9525f2bdc5e3f3e25366b049160944248888feb8dc676",
+    "certificate.lean": "c14b6cf711afd10e4225d41f1444348fc7b4f8452de4f99d3dfe5b032db93932",
+    "composition.svg": "db1d27045cef2b0545171d4639c4694ade4c758b66f0c31fc3e18acbba2df136",
+    "composition.pdf": "713b60c25339c9be51647492b466b00f2e87a904ffa391b8622e1765c537d93c",
+    "physical_ports.json": "7833234083a3320ab8fc2153ab4039e3f09a7e5ec951ab3924c3044b57175336",
+    "Ports.lean": "87da3557857d57c648028db38b431dc52fce6ccb11d9da62bb475248cb674990",
+    "constraint_composition.png": "fcb3d779a94bf6c970505b4e1f94ee486e8cfc941c516510efd2016aa02bb6e0"
+  },
+  "physical_port_diagram": {
+    "binding_theorem": "MoultonPorts.physical_ports_equal_full_source",
+    "port_definitions_sha256": "87da3557857d57c648028db38b431dc52fce6ccb11d9da62bb475248cb674990",
+    "candidate_sha256": "7833234083a3320ab8fc2153ab4039e3f09a7e5ec951ab3924c3044b57175336",
+    "parent_certificate_sha256": "a7e71a328ada0d4183bb07799f20d39beab6291176e920091f9a0cc2ba6e9fef",
+    "model_sha256": "c14b6cf711afd10e4225d41f1444348fc7b4f8452de4f99d3dfe5b032db93932",
+    "kernel_passed": true,
+    "logical_declarations": 339
+  }
+}

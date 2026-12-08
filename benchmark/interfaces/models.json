@@ -1,0 +1,51 @@
+{
+ "bamboo_radial_gradient": {
+  "conditions": [
+   "ell > 0",
+   "c2 > 0",
+   "n == 2"
+  ],
+  "params": {
+   "ell": {
+    "bounds": [
+     0,
+     "inf"
+    ]
+   },
+   "c2": {
+    "bounds": [
+     0,
+     "inf"
+    ]
+   },
+   "n": {
+    "bounds": [
+     2,
+     2
+    ]
+   }
+  }
+ },
+ "plant_phototropism": {
+  "conditions": [
+   "Physical evolution and feedback are restricted to s in [0,L] and t in [0,T].",
+   "e(t)=initialSignal on [-L/U,0], where initialSignal is computed from the initial orientation reconstructed from b0.",
+   "Positive L,R,U,beta,E,T; nonnegative Q,eta.",
+   "Source-tip separation and positive local stretch hold on the physical domain.",
+   "Signal and spatial fields have continuous carrier extensions. No biological law is imposed outside the stated physical intervals.",
+   "Force and moment fields admit differentiable spatial carrier extensions at physical boundaries. No ancient temporal evolution or feedback is imposed.",
+   "The classical PDE applies where the delayed input is differentiable. Characteristic transport is unconditional and remains valid across a corner in prescribed/evolving input."
+  ],
+  "params": {
+   "L,R": {},
+   "U": {},
+   "Q": {},
+   "eta": {},
+   "beta": {},
+   "theta0": {},
+   "px,pz": {},
+   "b0(s)": {},
+   "E": {}
+  }
+ }
+}

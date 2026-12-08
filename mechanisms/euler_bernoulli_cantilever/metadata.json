@@ -1,0 +1,10 @@
+{
+  "slug": "euler_bernoulli_cantilever",
+  "title": "Euler-Bernoulli Rectangular Cantilever Beam Bending",
+  "paper_url": "https://arxiv.org/abs/2611.41809",
+  "paper_citation": "Classical Euler-Bernoulli beam theory (FormalGen seed template, Marom & Buehler 2026)",
+  "representation": "static_maps",
+  "issue_number": 0,
+  "contributor": "@cliff",
+  "summary": "Seed 3-map static_maps mechanism mapping rectangular cantilever geometry and load through second moment of area I = b*h^3/12 and flexural rigidity B = E*I to tip deflection delta = F*L^3/(3*B) and transverse stiffness k = 3*B/L^3."
+}

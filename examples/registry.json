@@ -1,0 +1,1797 @@
+[
+ {
+  "name": "bamboo_radial_gradient",
+  "title": "Bamboo radial grading and bending stiffness",
+  "representation": "static_maps",
+  "scales": [
+   "Aligned cellular fibre composite and local axial elasticity",
+   "Quadratically graded circular or annular cross-section",
+   "Prismatic slender beam and shared linear bending test"
+  ],
+  "objects": [
+   {
+    "name": "design_controls",
+    "scale": "Prescribed effective axial material properties and annular geometry",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i"
+    ]
+   },
+   {
+    "name": "local_quadratic_profile",
+    "scale": "Matched radial profile and finite-coefficient local elastic constitutive kernels",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa",
+     "a": "m",
+     "b": "m",
+     "h": "m",
+     "Delta": "Pa",
+     "E_w": "Pa",
+     "q_i": "Pa/m**2",
+     "q_o": "Pa/m**2",
+     "W_i0": "Pa",
+     "W_i2": "Pa/m**2",
+     "W_o0": "Pa",
+     "W_o2": "Pa/m**2"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ],
+     "a": [
+      0,
+      "inf"
+     ],
+     "b": [
+      0,
+      "inf"
+     ],
+     "h": [
+      0,
+      "inf"
+     ],
+     "Delta": [
+      0,
+      "inf"
+     ],
+     "E_w": [
+      0,
+      "inf"
+     ],
+     "q_i": [
+      0,
+      "inf"
+     ],
+     "q_o": [
+      0,
+      "inf"
+     ],
+     "W_i0": [
+      0,
+      "inf"
+     ],
+     "W_i2": [
+      0,
+      "inf"
+     ],
+     "W_o0": [
+      0,
+      "inf"
+     ],
+     "W_o2": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i",
+     "a == r_w-r_i",
+     "b == r_o-r_w",
+     "h == a+b",
+     "a > 0",
+     "b > 0",
+     "h > 0",
+     "Delta == E_o-E_i",
+     "h*E_w == b*E_i+a*E_o",
+     "a*h*q_i == Delta",
+     "b*h*q_o == Delta",
+     "E_w == E_i+q_i*a**2",
+     "E_w == E_o-q_o*b**2",
+     "q_i*a == q_o*b",
+     "E_w >= E_i",
+     "E_w <= E_o",
+     "2*W_i0 == E_i",
+     "2*W_i2 == q_i",
+     "2*W_o0 == E_o",
+     "2*W_o2 == q_o"
+    ]
+   },
+   {
+    "name": "parallel_radial_contributions",
+    "scale": "Product of inner-region and outer-region radial stress-resultant and energy contributions",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa",
+     "a": "m",
+     "b": "m",
+     "h": "m",
+     "Delta": "Pa",
+     "E_w": "Pa",
+     "q_i": "Pa/m**2",
+     "q_o": "Pa/m**2",
+     "W_i0": "Pa",
+     "W_i2": "Pa/m**2",
+     "W_o0": "Pa",
+     "W_o2": "Pa/m**2",
+     "J1_i": "N",
+     "J1_o": "N",
+     "J3_i": "N*m**2",
+     "J3_o": "N*m**2",
+     "H_i_over_pi": "N*m**2",
+     "H_o_over_pi": "N*m**2"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ],
+     "a": [
+      0,
+      "inf"
+     ],
+     "b": [
+      0,
+      "inf"
+     ],
+     "h": [
+      0,
+      "inf"
+     ],
+     "Delta": [
+      0,
+      "inf"
+     ],
+     "E_w": [
+      0,
+      "inf"
+     ],
+     "q_i": [
+      0,
+      "inf"
+     ],
+     "q_o": [
+      0,
+      "inf"
+     ],
+     "W_i0": [
+      0,
+      "inf"
+     ],
+     "W_i2": [
+      0,
+      "inf"
+     ],
+     "W_o0": [
+      0,
+      "inf"
+     ],
+     "W_o2": [
+      0,
+      "inf"
+     ],
+     "J1_i": [
+      0,
+      "inf"
+     ],
+     "J1_o": [
+      0,
+      "inf"
+     ],
+     "J3_i": [
+      0,
+      "inf"
+     ],
+     "J3_o": [
+      0,
+      "inf"
+     ],
+     "H_i_over_pi": [
+      0,
+      "inf"
+     ],
+     "H_o_over_pi": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i",
+     "a == r_w-r_i",
+     "b == r_o-r_w",
+     "h == a+b",
+     "a > 0",
+     "b > 0",
+     "h > 0",
+     "Delta == E_o-E_i",
+     "h*E_w == b*E_i+a*E_o",
+     "a*h*q_i == Delta",
+     "b*h*q_o == Delta",
+     "E_w == E_i+q_i*a**2",
+     "E_w == E_o-q_o*b**2",
+     "q_i*a == q_o*b",
+     "E_w >= E_i",
+     "E_w <= E_o",
+     "2*W_i0 == E_i",
+     "2*W_i2 == q_i",
+     "2*W_o0 == E_o",
+     "2*W_o2 == q_o",
+     "12*J1_i == 6*E_i*(r_w**2-r_i**2)+q_i*(4*r_i*a**3+3*a**4)",
+     "12*J1_o == 6*E_o*(r_o**2-r_w**2)-q_o*(4*r_o*b**3-3*b**4)",
+     "60*J3_i == 15*E_i*(r_w**4-r_i**4)+q_i*(20*r_i**3*a**3+45*r_i**2*a**4+36*r_i*a**5+10*a**6)",
+     "60*J3_o == 15*E_o*(r_o**4-r_w**4)-q_o*(20*r_o**3*b**3-45*r_o**2*b**4+36*r_o*b**5-10*b**6)",
+     "2*H_i_over_pi == J3_i",
+     "2*H_o_over_pi == J3_o",
+     "J1_i > 0",
+     "J1_o > 0",
+     "J3_i > 0",
+     "J3_o > 0"
+    ]
+   },
+   {
+    "name": "integrated_radial_moments",
+    "scale": "Exact additive radial homogenization, retaining primitive moments and bending-energy coefficient",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa",
+     "a": "m",
+     "b": "m",
+     "h": "m",
+     "Delta": "Pa",
+     "P1": "m**3",
+     "P3": "m**5",
+     "J1": "N",
+     "J3": "N*m**2",
+     "H_g_over_pi": "N*m**2",
+     "Q_gain": "m**5"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ],
+     "a": [
+      0,
+      "inf"
+     ],
+     "b": [
+      0,
+      "inf"
+     ],
+     "h": [
+      0,
+      "inf"
+     ],
+     "Delta": [
+      0,
+      "inf"
+     ],
+     "P1": [
+      "-inf",
+      "inf"
+     ],
+     "P3": [
+      "-inf",
+      "inf"
+     ],
+     "J1": [
+      0,
+      "inf"
+     ],
+     "J3": [
+      0,
+      "inf"
+     ],
+     "H_g_over_pi": [
+      0,
+      "inf"
+     ],
+     "Q_gain": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i",
+     "a == r_w-r_i",
+     "b == r_o-r_w",
+     "h == a+b",
+     "a > 0",
+     "b > 0",
+     "h > 0",
+     "Delta == E_o-E_i",
+     "12*P1 == 4*r_i*a**2+3*a**3-4*r_o*b**2+3*b**3",
+     "60*P3 == 20*r_i**3*a**2+45*r_i**2*a**3+36*r_i*a**4+10*a**5-20*r_o**3*b**2+45*r_o**2*b**3-36*r_o*b**4+10*b**5",
+     "2*h*J1 == h*(E_i*(r_w**2-r_i**2)+E_o*(r_o**2-r_w**2))+2*Delta*P1",
+     "4*h*J3 == h*(E_i*(r_w**4-r_i**4)+E_o*(r_o**4-r_w**4))+4*Delta*P3",
+     "2*H_g_over_pi == J3",
+     "Q_gain == 20*r_i**2*(a**3+4*a**2*b+4*a*b**2+b**3)+r_i*(22*a**4+110*a**3*b+160*a**2*b**2+90*a*b**3+18*b**4)+5*a**5+30*a**4*b+55*a**3*b**2+45*a**2*b**3+18*a*b**4+3*b**5",
+     "60*h*(2*J3-(r_o**2+r_i**2)*J1) == Delta*Q_gain",
+     "Q_gain > 0",
+     "J1 > 0",
+     "J3 > 0",
+     "2*J1 >= E_i*(r_o**2-r_i**2)",
+     "4*J3 >= E_i*(r_o**4-r_i**4)",
+     "2*J3 >= (r_o**2+r_i**2)*J1"
+    ]
+   },
+   {
+    "name": "matched_section_pair",
+    "scale": "Product of graded-section and equal-mean-modulus homogeneous-section constitutive kernels",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa",
+     "a": "m",
+     "b": "m",
+     "h": "m",
+     "Delta": "Pa",
+     "P1": "m**3",
+     "P3": "m**5",
+     "J1": "N",
+     "J3": "N*m**2",
+     "H_g_over_pi": "N*m**2",
+     "Q_gain": "m**5",
+     "D2": "m**2",
+     "D4": "m**4",
+     "R": "m**2",
+     "E_bar": "Pa",
+     "I_over_pi": "m**4",
+     "A_E_over_pi": "N",
+     "C_E_over_pi": "N*m",
+     "B_h_over_pi": "N*m**2",
+     "H_h_over_pi": "N*m**2"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ],
+     "a": [
+      0,
+      "inf"
+     ],
+     "b": [
+      0,
+      "inf"
+     ],
+     "h": [
+      0,
+      "inf"
+     ],
+     "Delta": [
+      0,
+      "inf"
+     ],
+     "P1": [
+      "-inf",
+      "inf"
+     ],
+     "P3": [
+      "-inf",
+      "inf"
+     ],
+     "J1": [
+      0,
+      "inf"
+     ],
+     "J3": [
+      0,
+      "inf"
+     ],
+     "H_g_over_pi": [
+      0,
+      "inf"
+     ],
+     "Q_gain": [
+      0,
+      "inf"
+     ],
+     "D2": [
+      0,
+      "inf"
+     ],
+     "D4": [
+      0,
+      "inf"
+     ],
+     "R": [
+      0,
+      "inf"
+     ],
+     "E_bar": [
+      0,
+      "inf"
+     ],
+     "I_over_pi": [
+      0,
+      "inf"
+     ],
+     "A_E_over_pi": [
+      0,
+      "inf"
+     ],
+     "C_E_over_pi": [
+      0,
+      0
+     ],
+     "B_h_over_pi": [
+      0,
+      "inf"
+     ],
+     "H_h_over_pi": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i",
+     "a == r_w-r_i",
+     "b == r_o-r_w",
+     "h == a+b",
+     "a > 0",
+     "b > 0",
+     "h > 0",
+     "Delta == E_o-E_i",
+     "12*P1 == 4*r_i*a**2+3*a**3-4*r_o*b**2+3*b**3",
+     "60*P3 == 20*r_i**3*a**2+45*r_i**2*a**3+36*r_i*a**4+10*a**5-20*r_o**3*b**2+45*r_o**2*b**3-36*r_o*b**4+10*b**5",
+     "2*h*J1 == h*(E_i*(r_w**2-r_i**2)+E_o*(r_o**2-r_w**2))+2*Delta*P1",
+     "4*h*J3 == h*(E_i*(r_w**4-r_i**4)+E_o*(r_o**4-r_w**4))+4*Delta*P3",
+     "2*H_g_over_pi == J3",
+     "Q_gain == 20*r_i**2*(a**3+4*a**2*b+4*a*b**2+b**3)+r_i*(22*a**4+110*a**3*b+160*a**2*b**2+90*a*b**3+18*b**4)+5*a**5+30*a**4*b+55*a**3*b**2+45*a**2*b**3+18*a*b**4+3*b**5",
+     "60*h*(2*J3-(r_o**2+r_i**2)*J1) == Delta*Q_gain",
+     "Q_gain > 0",
+     "J1 > 0",
+     "J3 > 0",
+     "2*J1 >= E_i*(r_o**2-r_i**2)",
+     "4*J3 >= E_i*(r_o**4-r_i**4)",
+     "D2 == r_o**2-r_i**2",
+     "D4 == r_o**4-r_i**4",
+     "R == r_o**2+r_i**2",
+     "D4 == D2*R",
+     "D2 > 0",
+     "D4 > 0",
+     "R > 0",
+     "E_bar*D2 == 2*J1",
+     "E_bar >= E_i",
+     "E_bar <= E_o",
+     "4*I_over_pi == D4",
+     "I_over_pi > 0",
+     "A_E_over_pi == 2*J1",
+     "A_E_over_pi == E_bar*D2",
+     "C_E_over_pi == 0",
+     "B_h_over_pi == E_bar*I_over_pi",
+     "2*B_h_over_pi == R*J1",
+     "B_h_over_pi > 0",
+     "2*H_h_over_pi == B_h_over_pi",
+     "J3 >= B_h_over_pi",
+     "H_g_over_pi >= H_h_over_pi"
+    ]
+   },
+   {
+    "name": "matched_static_test",
+    "scale": "Shared equilibrium-test port and parallel graded/comparator compliance, energy and stiffness kernels",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa",
+     "a": "m",
+     "b": "m",
+     "h": "m",
+     "Delta": "Pa",
+     "P1": "m**3",
+     "P3": "m**5",
+     "J1": "N",
+     "J3": "N*m**2",
+     "H_g_over_pi": "N*m**2",
+     "Q_gain": "m**5",
+     "D2": "m**2",
+     "D4": "m**4",
+     "R": "m**2",
+     "E_bar": "Pa",
+     "I_over_pi": "m**4",
+     "A_E_over_pi": "N",
+     "C_E_over_pi": "N*m",
+     "B_h_over_pi": "N*m**2",
+     "H_h_over_pi": "N*m**2",
+     "K_BC": "1",
+     "C_g_times_pi": "m/N",
+     "C_h_times_pi": "m/N",
+     "H_Fg_times_pi": "m/N",
+     "H_Fh_times_pi": "m/N",
+     "S_g_over_pi": "N/m",
+     "S_h_over_pi": "N/m",
+     "chi": "1"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ],
+     "a": [
+      0,
+      "inf"
+     ],
+     "b": [
+      0,
+      "inf"
+     ],
+     "h": [
+      0,
+      "inf"
+     ],
+     "Delta": [
+      0,
+      "inf"
+     ],
+     "P1": [
+      "-inf",
+      "inf"
+     ],
+     "P3": [
+      "-inf",
+      "inf"
+     ],
+     "J1": [
+      0,
+      "inf"
+     ],
+     "J3": [
+      0,
+      "inf"
+     ],
+     "H_g_over_pi": [
+      0,
+      "inf"
+     ],
+     "Q_gain": [
+      0,
+      "inf"
+     ],
+     "D2": [
+      0,
+      "inf"
+     ],
+     "D4": [
+      0,
+      "inf"
+     ],
+     "R": [
+      0,
+      "inf"
+     ],
+     "E_bar": [
+      0,
+      "inf"
+     ],
+     "I_over_pi": [
+      0,
+      "inf"
+     ],
+     "A_E_over_pi": [
+      0,
+      "inf"
+     ],
+     "C_E_over_pi": [
+      0,
+      0
+     ],
+     "B_h_over_pi": [
+      0,
+      "inf"
+     ],
+     "H_h_over_pi": [
+      0,
+      "inf"
+     ],
+     "K_BC": [
+      0,
+      "inf"
+     ],
+     "C_g_times_pi": [
+      0,
+      "inf"
+     ],
+     "C_h_times_pi": [
+      0,
+      "inf"
+     ],
+     "H_Fg_times_pi": [
+      0,
+      "inf"
+     ],
+     "H_Fh_times_pi": [
+      0,
+      "inf"
+     ],
+     "S_g_over_pi": [
+      0,
+      "inf"
+     ],
+     "S_h_over_pi": [
+      0,
+      "inf"
+     ],
+     "chi": [
+      1,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i",
+     "a == r_w-r_i",
+     "b == r_o-r_w",
+     "h == a+b",
+     "a > 0",
+     "b > 0",
+     "h > 0",
+     "Delta == E_o-E_i",
+     "12*P1 == 4*r_i*a**2+3*a**3-4*r_o*b**2+3*b**3",
+     "60*P3 == 20*r_i**3*a**2+45*r_i**2*a**3+36*r_i*a**4+10*a**5-20*r_o**3*b**2+45*r_o**2*b**3-36*r_o*b**4+10*b**5",
+     "2*h*J1 == h*(E_i*(r_w**2-r_i**2)+E_o*(r_o**2-r_w**2))+2*Delta*P1",
+     "4*h*J3 == h*(E_i*(r_w**4-r_i**4)+E_o*(r_o**4-r_w**4))+4*Delta*P3",
+     "2*H_g_over_pi == J3",
+     "Q_gain == 20*r_i**2*(a**3+4*a**2*b+4*a*b**2+b**3)+r_i*(22*a**4+110*a**3*b+160*a**2*b**2+90*a*b**3+18*b**4)+5*a**5+30*a**4*b+55*a**3*b**2+45*a**2*b**3+18*a*b**4+3*b**5",
+     "60*h*(2*J3-(r_o**2+r_i**2)*J1) == Delta*Q_gain",
+     "Q_gain > 0",
+     "J1 > 0",
+     "J3 > 0",
+     "2*J1 >= E_i*(r_o**2-r_i**2)",
+     "4*J3 >= E_i*(r_o**4-r_i**4)",
+     "D2 == r_o**2-r_i**2",
+     "D4 == r_o**4-r_i**4",
+     "R == r_o**2+r_i**2",
+     "D4 == D2*R",
+     "D2 > 0",
+     "D4 > 0",
+     "R > 0",
+     "E_bar*D2 == 2*J1",
+     "E_bar >= E_i",
+     "E_bar <= E_o",
+     "4*I_over_pi == D4",
+     "I_over_pi > 0",
+     "A_E_over_pi == 2*J1",
+     "A_E_over_pi == E_bar*D2",
+     "C_E_over_pi == 0",
+     "B_h_over_pi == E_bar*I_over_pi",
+     "2*B_h_over_pi == R*J1",
+     "B_h_over_pi > 0",
+     "2*H_h_over_pi == B_h_over_pi",
+     "J3 >= B_h_over_pi",
+     "H_g_over_pi >= H_h_over_pi",
+     "c2*K_BC == 1",
+     "K_BC > 0",
+     "J3*C_g_times_pi == K_BC*ell**3",
+     "B_h_over_pi*C_h_times_pi == K_BC*ell**3",
+     "C_g_times_pi > 0",
+     "C_h_times_pi > 0",
+     "2*H_Fg_times_pi == C_g_times_pi",
+     "2*H_Fh_times_pi == C_h_times_pi",
+     "ell**3*S_g_over_pi == c2*J3",
+     "ell**3*S_h_over_pi == c2*B_h_over_pi",
+     "S_g_over_pi > 0",
+     "S_h_over_pi > 0",
+     "S_g_over_pi*C_g_times_pi == 1",
+     "S_h_over_pi*C_h_times_pi == 1",
+     "chi*B_h_over_pi == J3",
+     "chi*S_h_over_pi == S_g_over_pi",
+     "S_g_over_pi >= S_h_over_pi"
+    ]
+   },
+   {
+    "name": "bending_readouts",
+    "scale": "Terminal observation type for the six requested source-defined quantities",
+    "fields": {
+     "E_bar": "Pa",
+     "J3": "N*m**2",
+     "B_g": "N*m**2",
+     "B_h": "N*m**2",
+     "chi": "1",
+     "S_g": "N/m"
+    },
+    "bounds": {
+     "E_bar": [
+      0,
+      "inf"
+     ],
+     "J3": [
+      0,
+      "inf"
+     ],
+     "B_g": [
+      0,
+      "inf"
+     ],
+     "B_h": [
+      0,
+      "inf"
+     ],
+     "chi": [
+      1,
+      "inf"
+     ],
+     "S_g": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "E_bar > 0",
+     "J3 > 0",
+     "B_g > 0",
+     "B_h > 0",
+     "S_g > 0",
+     "B_g == chi*B_h",
+     "ell**3*S_g == c2*B_g"
+    ]
+   }
+  ],
+  "params": {
+   "ell": {
+    "unit": "m",
+    "bounds": [
+     0,
+     "inf"
+    ]
+   },
+   "c2": {
+    "unit": "1",
+    "bounds": [
+     0,
+     "inf"
+    ]
+   },
+   "n": {
+    "unit": "1",
+    "bounds": [
+     2,
+     2
+    ]
+   }
+  },
+  "conditions": [
+   "ell > 0",
+   "c2 > 0",
+   "n == 2"
+  ],
+  "maps": [
+   {
+    "name": "f_profile",
+    "src": "design_controls",
+    "dst": "local_quadratic_profile",
+    "assignments": {
+     "r_i": "r_i",
+     "r_w": "r_w",
+     "r_o": "r_o",
+     "E_i": "E_i",
+     "E_o": "E_o",
+     "a": "r_w-r_i",
+     "b": "r_o-r_w",
+     "h": "r_o-r_i",
+     "Delta": "E_o-E_i",
+     "E_w": "((r_o-r_w)*E_i+(r_w-r_i)*E_o)/(r_o-r_i)",
+     "q_i": "(E_o-E_i)/((r_w-r_i)*(r_o-r_i))",
+     "q_o": "(E_o-E_i)/((r_o-r_w)*(r_o-r_i))",
+     "W_i0": "E_i/2",
+     "W_i2": "(E_o-E_i)/(2*(r_w-r_i)*(r_o-r_i))",
+     "W_o0": "E_o/2",
+     "W_o2": "(E_o-E_i)/(2*(r_o-r_w)*(r_o-r_i))"
+    }
+   },
+   {
+    "name": "f_region_integrals",
+    "src": "local_quadratic_profile",
+    "dst": "parallel_radial_contributions",
+    "assignments": {
+     "r_i": "r_i",
+     "r_w": "r_w",
+     "r_o": "r_o",
+     "E_i": "E_i",
+     "E_o": "E_o",
+     "a": "a",
+     "b": "b",
+     "h": "h",
+     "Delta": "Delta",
+     "E_w": "E_w",
+     "q_i": "q_i",
+     "q_o": "q_o",
+     "W_i0": "W_i0",
+     "W_i2": "W_i2",
+     "W_o0": "W_o0",
+     "W_o2": "W_o2",
+     "J1_i": "E_i*(r_i*a+a**2/2)+q_i*(r_i*a**3/3+a**4/4)",
+     "J1_o": "E_w*(r_w*b+b**2/2)+q_o*(2*r_w*b**3/3+5*b**4/12)",
+     "J3_i": "E_i*(r_i**3*a+3*r_i**2*a**2/2+r_i*a**3+a**4/4)+q_i*(r_i**3*a**3/3+3*r_i**2*a**4/4+3*r_i*a**5/5+a**6/6)",
+     "J3_o": "E_w*(r_w**3*b+3*r_w**2*b**2/2+r_w*b**3+b**4/4)+q_o*(2*r_w**3*b**3/3+5*r_w**2*b**4/4+9*r_w*b**5/10+7*b**6/30)",
+     "H_i_over_pi": "W_i0*(r_i**3*a+3*r_i**2*a**2/2+r_i*a**3+a**4/4)+W_i2*(r_i**3*a**3/3+3*r_i**2*a**4/4+3*r_i*a**5/5+a**6/6)",
+     "H_o_over_pi": "(W_o0-W_o2*b**2)*(r_w**3*b+3*r_w**2*b**2/2+r_w*b**3+b**4/4)+W_o2*(2*r_w**3*b**3/3+5*r_w**2*b**4/4+9*r_w*b**5/10+7*b**6/30)"
+    }
+   },
+   {
+    "name": "f_radial_assembly",
+    "src": "parallel_radial_contributions",
+    "dst": "integrated_radial_moments",
+    "assignments": {
+     "r_i": "r_i",
+     "r_w": "r_w",
+     "r_o": "r_o",
+     "E_i": "E_i",
+     "E_o": "E_o",
+     "a": "a",
+     "b": "b",
+     "h": "h",
+     "Delta": "Delta",
+     "P1": "r_i*a**2/3+a**3/4-r_o*b**2/3+b**3/4",
+     "P3": "r_i**3*a**2/3+3*r_i**2*a**3/4+3*r_i*a**4/5+a**5/6-r_o**3*b**2/3+3*r_o**2*b**3/4-3*r_o*b**4/5+b**5/6",
+     "J1": "J1_i+J1_o",
+     "J3": "J3_i+J3_o",
+     "H_g_over_pi": "H_i_over_pi+H_o_over_pi",
+     "Q_gain": "20*r_i**2*(a**3+4*a**2*b+4*a*b**2+b**3)+r_i*(22*a**4+110*a**3*b+160*a**2*b**2+90*a*b**3+18*b**4)+5*a**5+30*a**4*b+55*a**3*b**2+45*a**2*b**3+18*a*b**4+3*b**5"
+    }
+   },
+   {
+    "name": "f_section_pair",
+    "src": "integrated_radial_moments",
+    "dst": "matched_section_pair",
+    "assignments": {
+     "r_i": "r_i",
+     "r_w": "r_w",
+     "r_o": "r_o",
+     "E_i": "E_i",
+     "E_o": "E_o",
+     "a": "a",
+     "b": "b",
+     "h": "h",
+     "Delta": "Delta",
+     "P1": "P1",
+     "P3": "P3",
+     "J1": "J1",
+     "J3": "J3",
+     "H_g_over_pi": "H_g_over_pi",
+     "Q_gain": "Q_gain",
+     "D2": "h*(r_o+r_i)",
+     "D4": "h*(r_o+r_i)*(r_o**2+r_i**2)",
+     "R": "r_o**2+r_i**2",
+     "E_bar": "2*J1/(h*(r_o+r_i))",
+     "I_over_pi": "h*(r_o+r_i)*(r_o**2+r_i**2)/4",
+     "A_E_over_pi": "2*J1",
+     "C_E_over_pi": "0*r_o*J1",
+     "B_h_over_pi": "(r_o**2+r_i**2)*J1/2",
+     "H_h_over_pi": "(r_o**2+r_i**2)*J1/4"
+    }
+   },
+   {
+    "name": "f_static_test",
+    "src": "matched_section_pair",
+    "dst": "matched_static_test",
+    "assignments": {
+     "r_i": "r_i",
+     "r_w": "r_w",
+     "r_o": "r_o",
+     "E_i": "E_i",
+     "E_o": "E_o",
+     "a": "a",
+     "b": "b",
+     "h": "h",
+     "Delta": "Delta",
+     "P1": "P1",
+     "P3": "P3",
+     "J1": "J1",
+     "J3": "J3",
+     "H_g_over_pi": "H_g_over_pi",
+     "Q_gain": "Q_gain",
+     "D2": "D2",
+     "D4": "D4",
+     "R": "R",
+     "E_bar": "E_bar",
+     "I_over_pi": "I_over_pi",
+     "A_E_over_pi": "A_E_over_pi",
+     "C_E_over_pi": "C_E_over_pi",
+     "B_h_over_pi": "B_h_over_pi",
+     "H_h_over_pi": "H_h_over_pi",
+     "K_BC": "1/c2",
+     "C_g_times_pi": "ell**3/(c2*J3)",
+     "C_h_times_pi": "ell**3/(c2*B_h_over_pi)",
+     "H_Fg_times_pi": "ell**3/(2*c2*J3)",
+     "H_Fh_times_pi": "ell**3/(2*c2*B_h_over_pi)",
+     "S_g_over_pi": "c2*J3/ell**3",
+     "S_h_over_pi": "c2*B_h_over_pi/ell**3",
+     "chi": "1+Delta*Q_gain/(60*h*R*J1)"
+    }
+   },
+   {
+    "name": "f_readout",
+    "src": "matched_static_test",
+    "dst": "bending_readouts",
+    "assignments": {
+     "E_bar": "E_bar",
+     "J3": "J3",
+     "B_g": "pi*J3",
+     "B_h": "pi*B_h_over_pi",
+     "chi": "chi",
+     "S_g": "pi*S_g_over_pi"
+    }
+   }
+  ],
+  "outputs": {
+   "E_bar": "2*(E_i*(r_w**2-r_i**2)/2+E_o*(r_o**2-r_w**2)/2+(E_o-E_i)/(r_o-r_i)*(r_i*(r_w-r_i)**2/3+(r_w-r_i)**3/4-r_o*(r_o-r_w)**2/3+(r_o-r_w)**3/4))/(r_o**2-r_i**2)",
+   "J3": "E_i*(r_w**4-r_i**4)/4+E_o*(r_o**4-r_w**4)/4+(E_o-E_i)/(r_o-r_i)*(r_i**3*(r_w-r_i)**2/3+3*r_i**2*(r_w-r_i)**3/4+3*r_i*(r_w-r_i)**4/5+(r_w-r_i)**5/6-r_o**3*(r_o-r_w)**2/3+3*r_o**2*(r_o-r_w)**3/4-3*r_o*(r_o-r_w)**4/5+(r_o-r_w)**5/6)",
+   "B_g": "pi*(E_i*(r_w**4-r_i**4)/4+E_o*(r_o**4-r_w**4)/4+(E_o-E_i)/(r_o-r_i)*(r_i**3*(r_w-r_i)**2/3+3*r_i**2*(r_w-r_i)**3/4+3*r_i*(r_w-r_i)**4/5+(r_w-r_i)**5/6-r_o**3*(r_o-r_w)**2/3+3*r_o**2*(r_o-r_w)**3/4-3*r_o*(r_o-r_w)**4/5+(r_o-r_w)**5/6))",
+   "B_h": "pi*(r_o**2+r_i**2)*(E_i*(r_w**2-r_i**2)/2+E_o*(r_o**2-r_w**2)/2+(E_o-E_i)/(r_o-r_i)*(r_i*(r_w-r_i)**2/3+(r_w-r_i)**3/4-r_o*(r_o-r_w)**2/3+(r_o-r_w)**3/4))/2",
+   "chi": "2*(E_i*(r_w**4-r_i**4)/4+E_o*(r_o**4-r_w**4)/4+(E_o-E_i)/(r_o-r_i)*(r_i**3*(r_w-r_i)**2/3+3*r_i**2*(r_w-r_i)**3/4+3*r_i*(r_w-r_i)**4/5+(r_w-r_i)**5/6-r_o**3*(r_o-r_w)**2/3+3*r_o**2*(r_o-r_w)**3/4-3*r_o*(r_o-r_w)**4/5+(r_o-r_w)**5/6))/((r_o**2+r_i**2)*(E_i*(r_w**2-r_i**2)/2+E_o*(r_o**2-r_w**2)/2+(E_o-E_i)/(r_o-r_i)*(r_i*(r_w-r_i)**2/3+(r_w-r_i)**3/4-r_o*(r_o-r_w)**2/3+(r_o-r_w)**3/4)))",
+   "S_g": "c2*pi*(E_i*(r_w**4-r_i**4)/4+E_o*(r_o**4-r_w**4)/4+(E_o-E_i)/(r_o-r_i)*(r_i**3*(r_w-r_i)**2/3+3*r_i**2*(r_w-r_i)**3/4+3*r_i*(r_w-r_i)**4/5+(r_w-r_i)**5/6-r_o**3*(r_o-r_w)**2/3+3*r_o**2*(r_o-r_w)**3/4-3*r_o*(r_o-r_w)**4/5+(r_o-r_w)**5/6))/ell**3"
+  },
+  "files": {
+   "diagram": "compositions/bamboo_radial_gradient/composition.png",
+   "equations": "compositions/bamboo_radial_gradient/composition_laws.pdf",
+   "certificate": "compositions/bamboo_radial_gradient/certificate.lean",
+   "supplement_13": "compositions/bamboo_radial_gradient/static_supplement/radial_certificate.lean"
+  }
+ },
+ {
+  "name": "plant_phototropism",
+  "title": "Delayed phototropic bending of an unloaded planar rod",
+  "representation": "history_relations",
+  "quota_group": "bioinspired",
+  "mechanism_type": "source_composition",
+  "mutation": false,
+  "scales": [
+   "apical optical sensing",
+   "auxin transport",
+   "cell growth strain",
+   "section mechanics",
+   "organ geometry and feedback"
+  ],
+  "objects": [
+   {
+    "name": "H0",
+    "scale": "shared_spatiotemporal_history",
+    "ports": {
+     "H": {
+      "type": "Moulton.History",
+      "fields": {
+       "e(t)": {
+        "units": "dimensionless",
+        "meaning": "transverse component of unit direction from actual rod tip to light source",
+        "domain": "Continuous carrier extension. Constant prescribed initial signal on [-L/U,0]. Shared tip feedback on [0,T]. Differentiability is only assumed at a point when invoking the classical transport PDE."
+       },
+       "q(s,t)": {
+        "units": "auxin signal concentration/length",
+        "meaning": "coefficient of signed differential auxin field A(x,s,t)=-x*q(s,t)"
+       },
+       "b(s,t)": {
+        "units": "1/length",
+        "meaning": "coefficient of growth strain g(x,s,t)=-x*b(s,t)"
+       },
+       "k(s,t)": {
+        "units": "1/length",
+        "meaning": "intrinsic and unloaded actual curvature about d2"
+       },
+       "theta(s,t)": {
+        "units": "rad",
+        "meaning": "local tangent inclination from vertical"
+       },
+       "x(s,t),z(s,t)": {
+        "units": "length",
+        "meaning": "actual centreline coordinates"
+       },
+       "y(t)": {
+        "units": "rad",
+        "meaning": "tip inclination history theta(L,t)"
+       },
+       "u,nX,nZ,m": {
+        "units": "1/length, force, force, force*length",
+        "meaning": "actual curvature, internal force components and bending moment in the full planar source relation"
+       },
+       "K": {
+        "units": "force*length^2",
+        "meaning": "E*I with I=pi*R^4/4"
+       }
+      }
+     }
+    }
+   },
+   {
+    "name": "H1",
+    "scale": "shared_spatiotemporal_history",
+    "ports": {
+     "H": {
+      "type": "Moulton.History",
+      "fields": {
+       "e(t)": {
+        "units": "dimensionless",
+        "meaning": "transverse component of unit direction from actual rod tip to light source",
+        "domain": "Continuous carrier extension. Constant prescribed initial signal on [-L/U,0]. Shared tip feedback on [0,T]. Differentiability is only assumed at a point when invoking the classical transport PDE."
+       },
+       "q(s,t)": {
+        "units": "auxin signal concentration/length",
+        "meaning": "coefficient of signed differential auxin field A(x,s,t)=-x*q(s,t)"
+       },
+       "b(s,t)": {
+        "units": "1/length",
+        "meaning": "coefficient of growth strain g(x,s,t)=-x*b(s,t)"
+       },
+       "k(s,t)": {
+        "units": "1/length",
+        "meaning": "intrinsic and unloaded actual curvature about d2"
+       },
+       "theta(s,t)": {
+        "units": "rad",
+        "meaning": "local tangent inclination from vertical"
+       },
+       "x(s,t),z(s,t)": {
+        "units": "length",
+        "meaning": "actual centreline coordinates"
+       },
+       "y(t)": {
+        "units": "rad",
+        "meaning": "tip inclination history theta(L,t)"
+       },
+       "u,nX,nZ,m": {
+        "units": "1/length, force, force, force*length",
+        "meaning": "actual curvature, internal force components and bending moment in the full planar source relation"
+       },
+       "K": {
+        "units": "force*length^2",
+        "meaning": "E*I with I=pi*R^4/4"
+       }
+      }
+     }
+    }
+   },
+   {
+    "name": "H2",
+    "scale": "shared_spatiotemporal_history",
+    "ports": {
+     "H": {
+      "type": "Moulton.History",
+      "fields": {
+       "e(t)": {
+        "units": "dimensionless",
+        "meaning": "transverse component of unit direction from actual rod tip to light source",
+        "domain": "Continuous carrier extension. Constant prescribed initial signal on [-L/U,0]. Shared tip feedback on [0,T]. Differentiability is only assumed at a point when invoking the classical transport PDE."
+       },
+       "q(s,t)": {
+        "units": "auxin signal concentration/length",
+        "meaning": "coefficient of signed differential auxin field A(x,s,t)=-x*q(s,t)"
+       },
+       "b(s,t)": {
+        "units": "1/length",
+        "meaning": "coefficient of growth strain g(x,s,t)=-x*b(s,t)"
+       },
+       "k(s,t)": {
+        "units": "1/length",
+        "meaning": "intrinsic and unloaded actual curvature about d2"
+       },
+       "theta(s,t)": {
+        "units": "rad",
+        "meaning": "local tangent inclination from vertical"
+       },
+       "x(s,t),z(s,t)": {
+        "units": "length",
+        "meaning": "actual centreline coordinates"
+       },
+       "y(t)": {
+        "units": "rad",
+        "meaning": "tip inclination history theta(L,t)"
+       },
+       "u,nX,nZ,m": {
+        "units": "1/length, force, force, force*length",
+        "meaning": "actual curvature, internal force components and bending moment in the full planar source relation"
+       },
+       "K": {
+        "units": "force*length^2",
+        "meaning": "E*I with I=pi*R^4/4"
+       }
+      }
+     }
+    }
+   },
+   {
+    "name": "H3",
+    "scale": "shared_spatiotemporal_history",
+    "ports": {
+     "H": {
+      "type": "Moulton.History",
+      "fields": {
+       "e(t)": {
+        "units": "dimensionless",
+        "meaning": "transverse component of unit direction from actual rod tip to light source",
+        "domain": "Continuous carrier extension. Constant prescribed initial signal on [-L/U,0]. Shared tip feedback on [0,T]. Differentiability is only assumed at a point when invoking the classical transport PDE."
+       },
+       "q(s,t)": {
+        "units": "auxin signal concentration/length",
+        "meaning": "coefficient of signed differential auxin field A(x,s,t)=-x*q(s,t)"
+       },
+       "b(s,t)": {
+        "units": "1/length",
+        "meaning": "coefficient of growth strain g(x,s,t)=-x*b(s,t)"
+       },
+       "k(s,t)": {
+        "units": "1/length",
+        "meaning": "intrinsic and unloaded actual curvature about d2"
+       },
+       "theta(s,t)": {
+        "units": "rad",
+        "meaning": "local tangent inclination from vertical"
+       },
+       "x(s,t),z(s,t)": {
+        "units": "length",
+        "meaning": "actual centreline coordinates"
+       },
+       "y(t)": {
+        "units": "rad",
+        "meaning": "tip inclination history theta(L,t)"
+       },
+       "u,nX,nZ,m": {
+        "units": "1/length, force, force, force*length",
+        "meaning": "actual curvature, internal force components and bending moment in the full planar source relation"
+       },
+       "K": {
+        "units": "force*length^2",
+        "meaning": "E*I with I=pi*R^4/4"
+       }
+      }
+     }
+    }
+   },
+   {
+    "name": "H4",
+    "scale": "shared_spatiotemporal_history",
+    "ports": {
+     "H": {
+      "type": "Moulton.History",
+      "fields": {
+       "e(t)": {
+        "units": "dimensionless",
+        "meaning": "transverse component of unit direction from actual rod tip to light source",
+        "domain": "Continuous carrier extension. Constant prescribed initial signal on [-L/U,0]. Shared tip feedback on [0,T]. Differentiability is only assumed at a point when invoking the classical transport PDE."
+       },
+       "q(s,t)": {
+        "units": "auxin signal concentration/length",
+        "meaning": "coefficient of signed differential auxin field A(x,s,t)=-x*q(s,t)"
+       },
+       "b(s,t)": {
+        "units": "1/length",
+        "meaning": "coefficient of growth strain g(x,s,t)=-x*b(s,t)"
+       },
+       "k(s,t)": {
+        "units": "1/length",
+        "meaning": "intrinsic and unloaded actual curvature about d2"
+       },
+       "theta(s,t)": {
+        "units": "rad",
+        "meaning": "local tangent inclination from vertical"
+       },
+       "x(s,t),z(s,t)": {
+        "units": "length",
+        "meaning": "actual centreline coordinates"
+       },
+       "y(t)": {
+        "units": "rad",
+        "meaning": "tip inclination history theta(L,t)"
+       },
+       "u,nX,nZ,m": {
+        "units": "1/length, force, force, force*length",
+        "meaning": "actual curvature, internal force components and bending moment in the full planar source relation"
+       },
+       "K": {
+        "units": "force*length^2",
+        "meaning": "E*I with I=pi*R^4/4"
+       }
+      }
+     }
+    }
+   },
+   {
+    "name": "H5",
+    "scale": "shared_spatiotemporal_history",
+    "ports": {
+     "H": {
+      "type": "Moulton.History",
+      "fields": {
+       "e(t)": {
+        "units": "dimensionless",
+        "meaning": "transverse component of unit direction from actual rod tip to light source",
+        "domain": "Continuous carrier extension. Constant prescribed initial signal on [-L/U,0]. Shared tip feedback on [0,T]. Differentiability is only assumed at a point when invoking the classical transport PDE."
+       },
+       "q(s,t)": {
+        "units": "auxin signal concentration/length",
+        "meaning": "coefficient of signed differential auxin field A(x,s,t)=-x*q(s,t)"
+       },
+       "b(s,t)": {
+        "units": "1/length",
+        "meaning": "coefficient of growth strain g(x,s,t)=-x*b(s,t)"
+       },
+       "k(s,t)": {
+        "units": "1/length",
+        "meaning": "intrinsic and unloaded actual curvature about d2"
+       },
+       "theta(s,t)": {
+        "units": "rad",
+        "meaning": "local tangent inclination from vertical"
+       },
+       "x(s,t),z(s,t)": {
+        "units": "length",
+        "meaning": "actual centreline coordinates"
+       },
+       "y(t)": {
+        "units": "rad",
+        "meaning": "tip inclination history theta(L,t)"
+       },
+       "u,nX,nZ,m": {
+        "units": "1/length, force, force, force*length",
+        "meaning": "actual curvature, internal force components and bending moment in the full planar source relation"
+       },
+       "K": {
+        "units": "force*length^2",
+        "meaning": "E*I with I=pi*R^4/4"
+       }
+      }
+     }
+    }
+   },
+   {
+    "name": "H6",
+    "scale": "shared_spatiotemporal_history",
+    "ports": {
+     "H": {
+      "type": "Moulton.History",
+      "fields": {
+       "e(t)": {
+        "units": "dimensionless",
+        "meaning": "transverse component of unit direction from actual rod tip to light source",
+        "domain": "Continuous carrier extension. Constant prescribed initial signal on [-L/U,0]. Shared tip feedback on [0,T]. Differentiability is only assumed at a point when invoking the classical transport PDE."
+       },
+       "q(s,t)": {
+        "units": "auxin signal concentration/length",
+        "meaning": "coefficient of signed differential auxin field A(x,s,t)=-x*q(s,t)"
+       },
+       "b(s,t)": {
+        "units": "1/length",
+        "meaning": "coefficient of growth strain g(x,s,t)=-x*b(s,t)"
+       },
+       "k(s,t)": {
+        "units": "1/length",
+        "meaning": "intrinsic and unloaded actual curvature about d2"
+       },
+       "theta(s,t)": {
+        "units": "rad",
+        "meaning": "local tangent inclination from vertical"
+       },
+       "x(s,t),z(s,t)": {
+        "units": "length",
+        "meaning": "actual centreline coordinates"
+       },
+       "y(t)": {
+        "units": "rad",
+        "meaning": "tip inclination history theta(L,t)"
+       },
+       "u,nX,nZ,m": {
+        "units": "1/length, force, force, force*length",
+        "meaning": "actual curvature, internal force components and bending moment in the full planar source relation"
+       },
+       "K": {
+        "units": "force*length^2",
+        "meaning": "E*I with I=pi*R^4/4"
+       }
+      }
+     }
+    }
+   },
+   {
+    "name": "H7",
+    "scale": "shared_spatiotemporal_history",
+    "ports": {
+     "H": {
+      "type": "Moulton.History",
+      "fields": {
+       "e(t)": {
+        "units": "dimensionless",
+        "meaning": "transverse component of unit direction from actual rod tip to light source",
+        "domain": "Continuous carrier extension. Constant prescribed initial signal on [-L/U,0]. Shared tip feedback on [0,T]. Differentiability is only assumed at a point when invoking the classical transport PDE."
+       },
+       "q(s,t)": {
+        "units": "auxin signal concentration/length",
+        "meaning": "coefficient of signed differential auxin field A(x,s,t)=-x*q(s,t)"
+       },
+       "b(s,t)": {
+        "units": "1/length",
+        "meaning": "coefficient of growth strain g(x,s,t)=-x*b(s,t)"
+       },
+       "k(s,t)": {
+        "units": "1/length",
+        "meaning": "intrinsic and unloaded actual curvature about d2"
+       },
+       "theta(s,t)": {
+        "units": "rad",
+        "meaning": "local tangent inclination from vertical"
+       },
+       "x(s,t),z(s,t)": {
+        "units": "length",
+        "meaning": "actual centreline coordinates"
+       },
+       "y(t)": {
+        "units": "rad",
+        "meaning": "tip inclination history theta(L,t)"
+       },
+       "u,nX,nZ,m": {
+        "units": "1/length, force, force, force*length",
+        "meaning": "actual curvature, internal force components and bending moment in the full planar source relation"
+       },
+       "K": {
+        "units": "force*length^2",
+        "meaning": "E*I with I=pi*R^4/4"
+       }
+      }
+     }
+    }
+   },
+   {
+    "name": "H8",
+    "scale": "shared_spatiotemporal_history",
+    "ports": {
+     "H": {
+      "type": "Moulton.History",
+      "fields": {
+       "e(t)": {
+        "units": "dimensionless",
+        "meaning": "transverse component of unit direction from actual rod tip to light source",
+        "domain": "Continuous carrier extension. Constant prescribed initial signal on [-L/U,0]. Shared tip feedback on [0,T]. Differentiability is only assumed at a point when invoking the classical transport PDE."
+       },
+       "q(s,t)": {
+        "units": "auxin signal concentration/length",
+        "meaning": "coefficient of signed differential auxin field A(x,s,t)=-x*q(s,t)"
+       },
+       "b(s,t)": {
+        "units": "1/length",
+        "meaning": "coefficient of growth strain g(x,s,t)=-x*b(s,t)"
+       },
+       "k(s,t)": {
+        "units": "1/length",
+        "meaning": "intrinsic and unloaded actual curvature about d2"
+       },
+       "theta(s,t)": {
+        "units": "rad",
+        "meaning": "local tangent inclination from vertical"
+       },
+       "x(s,t),z(s,t)": {
+        "units": "length",
+        "meaning": "actual centreline coordinates"
+       },
+       "y(t)": {
+        "units": "rad",
+        "meaning": "tip inclination history theta(L,t)"
+       },
+       "u,nX,nZ,m": {
+        "units": "1/length, force, force, force*length",
+        "meaning": "actual curvature, internal force components and bending moment in the full planar source relation"
+       },
+       "K": {
+        "units": "force*length^2",
+        "meaning": "E*I with I=pi*R^4/4"
+       }
+      }
+     }
+    }
+   },
+   {
+    "name": "H9",
+    "scale": "shared_spatiotemporal_history",
+    "ports": {
+     "H": {
+      "type": "Moulton.History",
+      "fields": {
+       "e(t)": {
+        "units": "dimensionless",
+        "meaning": "transverse component of unit direction from actual rod tip to light source",
+        "domain": "Continuous carrier extension. Constant prescribed initial signal on [-L/U,0]. Shared tip feedback on [0,T]. Differentiability is only assumed at a point when invoking the classical transport PDE."
+       },
+       "q(s,t)": {
+        "units": "auxin signal concentration/length",
+        "meaning": "coefficient of signed differential auxin field A(x,s,t)=-x*q(s,t)"
+       },
+       "b(s,t)": {
+        "units": "1/length",
+        "meaning": "coefficient of growth strain g(x,s,t)=-x*b(s,t)"
+       },
+       "k(s,t)": {
+        "units": "1/length",
+        "meaning": "intrinsic and unloaded actual curvature about d2"
+       },
+       "theta(s,t)": {
+        "units": "rad",
+        "meaning": "local tangent inclination from vertical"
+       },
+       "x(s,t),z(s,t)": {
+        "units": "length",
+        "meaning": "actual centreline coordinates"
+       },
+       "y(t)": {
+        "units": "rad",
+        "meaning": "tip inclination history theta(L,t)"
+       },
+       "u,nX,nZ,m": {
+        "units": "1/length, force, force, force*length",
+        "meaning": "actual curvature, internal force components and bending moment in the full planar source relation"
+       },
+       "K": {
+        "units": "force*length^2",
+        "meaning": "E*I with I=pi*R^4/4"
+       }
+      }
+     }
+    }
+   },
+   {
+    "name": "Y",
+    "scale": "organ",
+    "ports": {
+     "y": {
+      "type": "Real → Real",
+      "units": "rad",
+      "domain": "t in [0,T]"
+     }
+    }
+   }
+  ],
+  "params": {
+   "L,R": {
+    "units": "length",
+    "domain": "strictly positive"
+   },
+   "U": {
+    "units": "length/time",
+    "domain": "strictly positive"
+   },
+   "Q": {
+    "units": "1/time",
+    "domain": "nonnegative"
+   },
+   "eta": {
+    "units": "auxin signal concentration/length",
+    "meaning": "kappa_photo times fixed intensity",
+    "domain": "nonnegative"
+   },
+   "beta": {
+    "units": "1/(auxin signal concentration*time)",
+    "domain": "strictly positive"
+   },
+   "theta0": {
+    "units": "rad",
+    "meaning": "fixed base angle from the positive vertical toward positive x"
+   },
+   "px,pz": {
+    "units": "length",
+    "meaning": "fixed point light-source location"
+   },
+   "b0(s)": {
+    "units": "1/length",
+    "meaning": "initial affine axial-growth coefficient"
+   },
+   "E": {
+    "units": "force/length^2",
+    "domain": "strictly positive",
+    "meaning": "constant Young modulus in the selected unloaded rod"
+   }
+  },
+  "conditions": [
+   "Physical evolution and feedback are restricted to s in [0,L] and t in [0,T].",
+   "e(t)=initialSignal on [-L/U,0], where initialSignal is computed from the initial orientation reconstructed from b0.",
+   "Positive L,R,U,beta,E,T; nonnegative Q,eta.",
+   "Source-tip separation and positive local stretch hold on the physical domain.",
+   "Signal and spatial fields have continuous carrier extensions. No biological law is imposed outside the stated physical intervals.",
+   "Force and moment fields admit differentiable spatial carrier extensions at physical boundaries. No ancient temporal evolution or feedback is imposed.",
+   "The classical PDE applies where the delayed input is differentiable. Characteristic transport is unconditional and remains valid across a corner in prescribed/evolving input."
+  ],
+  "maps": [
+   {
+    "name": "alpha1",
+    "src": "H0",
+    "dst": "H1",
+    "reads": [
+     "H"
+    ],
+    "writes": [
+     "H"
+    ],
+    "passes": [],
+    "relation": "FiniteMoulton.guard (FiniteMoulton.admissible p T)",
+    "description": "Physical domain and regularity"
+   },
+   {
+    "name": "alpha2",
+    "src": "H1",
+    "dst": "H2",
+    "reads": [
+     "H"
+    ],
+    "writes": [
+     "H"
+    ],
+    "passes": [],
+    "relation": "FiniteMoulton.guard (FiniteMoulton.prehistory p)",
+    "description": "Initial optical history"
+   },
+   {
+    "name": "alpha3",
+    "src": "H2",
+    "dst": "H3",
+    "reads": [
+     "H"
+    ],
+    "writes": [
+     "H"
+    ],
+    "passes": [],
+    "relation": "FiniteMoulton.guard (FiniteMoulton.transport p T)",
+    "description": "Auxin transport and turnover"
+   },
+   {
+    "name": "alpha4",
+    "src": "H3",
+    "dst": "H4",
+    "reads": [
+     "H"
+    ],
+    "writes": [
+     "H"
+    ],
+    "passes": [],
+    "relation": "FiniteMoulton.guard (FiniteMoulton.growth p T)",
+    "description": "Local growth and retained initial state"
+   },
+   {
+    "name": "alpha5",
+    "src": "H4",
+    "dst": "H5",
+    "reads": [
+     "H"
+    ],
+    "writes": [
+     "H"
+    ],
+    "passes": [],
+    "relation": "FiniteMoulton.guard (FiniteMoulton.moments p T)",
+    "description": "Section moments and intrinsic curvature"
+   },
+   {
+    "name": "alpha6",
+    "src": "H5",
+    "dst": "H6",
+    "reads": [
+     "H"
+    ],
+    "writes": [
+     "H"
+    ],
+    "passes": [],
+    "relation": "FiniteMoulton.guard (FiniteMoulton.orientation p T)",
+    "description": "Unloaded equilibrium and tangent angle"
+   },
+   {
+    "name": "alpha7",
+    "src": "H6",
+    "dst": "H7",
+    "reads": [
+     "H"
+    ],
+    "writes": [
+     "H"
+    ],
+    "passes": [],
+    "relation": "FiniteMoulton.guard (FiniteMoulton.positionX p T)",
+    "description": "Centreline horizontal coordinate"
+   },
+   {
+    "name": "alpha8",
+    "src": "H7",
+    "dst": "H8",
+    "reads": [
+     "H"
+    ],
+    "writes": [
+     "H"
+    ],
+    "passes": [],
+    "relation": "FiniteMoulton.guard (FiniteMoulton.positionZ p T)",
+    "description": "Centreline vertical coordinate"
+   },
+   {
+    "name": "alpha9",
+    "src": "H8",
+    "dst": "H9",
+    "reads": [
+     "H"
+    ],
+    "writes": [
+     "H"
+    ],
+    "passes": [],
+    "relation": "FiniteMoulton.guard (FiniteMoulton.feedback p T)",
+    "description": "Shared tip-to-light feedback"
+   },
+   {
+    "name": "alpha10",
+    "src": "H9",
+    "dst": "Y",
+    "reads": [
+     "H"
+    ],
+    "writes": [
+     "y"
+    ],
+    "passes": [],
+    "relation": "FiniteMoulton.readout p T",
+    "description": "Tip inclination readout"
+   }
+  ],
+  "outputs": [
+   "y"
+  ],
+  "files": {
+   "diagram": "compositions/plant_phototropism/composition.png",
+   "equations": "compositions/plant_phototropism/composition_laws.pdf",
+   "certificate": "compositions/plant_phototropism/certificate.lean",
+   "provenance": "compositions/plant_phototropism/provenance.json",
+   "physical_ports": "compositions/plant_phototropism/physical_ports.json",
+   "constraint_diagram": "compositions/plant_phototropism/constraint_composition.png"
+  },
+  "scope": "Complete selected phototropism realization. Constant light intensity, fixed length, planar affine section signal, no autotropism, no external load, fixed disk cross-section.",
+  "binding_theorem": "MoultonRegistry.diagram_equals_full_source",
+  "binding_hypothesis": "FiniteMoulton.stiffness p ≠ 0; positivity follows from the admitted regime",
+  "feedback": "All guard arrows constrain one shared history. The diagram order is relational composition, not temporal sequencing.",
+  "diagram_representation": "Physical-port factorization equivalent to the stored history-relation assembly",
+  "diagram_binding_theorem": "MoultonPorts.physical_ports_equal_full_source"
+ }
+]

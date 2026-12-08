@@ -1,0 +1,30 @@
+{
+  "kind": "archived_composition",
+  "name": "Sunflower and bamboo internal-reorientation laminate",
+  "archived_run": "sunflower_bamboo_laminate/5b410eaa30dc/attempt_01",
+  "archived_verification_schema": "formalgen.composition_verification.v1",
+  "archived_claim_sha256": "22b1264d55fdddf72a09e7ebd5e0fccd36590a1a6001c730f2a509db79849682",
+  "candidate_sha256": "c15a239bca1976c07fce7c2564c6533d102186861ec523e6b0f872a4ca365314",
+  "reference_sha256": "654db673b159b0bbeb594815ab8fed68a61a70bdfc56697878aec04dfb8ffe9d",
+  "independent_mutation_certificate": false,
+  "physical_validation": false,
+  "files": {
+    "candidate.json": "8cad7401e1b97ffe7af5ebb5f59a48af2f9ced77eb7be0dc87f1d3bc2703d52f",
+    "certificate.lean": "3fa1af9bfb633d2684e61239c2b3fc523ef067fc0a78e776372a8e44633cb9dc",
+    "evidence.json": "04adf87fdc60afa7c02636a537a317a6513df225dd8662d091e790707387774b",
+    "point.json": "5ed259a8f2844c45798c378841c43bf7e3e2b339d7c2cf9deb5710d08d6ea611",
+    "reference.json": "631742631c7addaa4a6750bbb28c95d4dc036e8c009363ea3d29809478ae55be",
+    "solver/flax_aligned_coarse.dat": "70d24acfcc9b92a05573fee842472a8ee58b728bee4cd2713afa25f8a68d48f5",
+    "solver/flax_aligned_fine.dat": "87b5759ebe83e49c92646b40903dd2712ce48308e966313c1c69158f1d64cf7d",
+    "solver/flax_aligned_medium.dat": "a27e57a43e9bccd6f7f6ea263a9356ca4b3d976bea58cae9e2a6800bfad7d53e",
+    "solver/flax_diagonal_coarse.dat": "42afc9aaa546b93baa9bce4be457f7990b84a2d39d61ead377cb33128aa2894c",
+    "solver/flax_diagonal_fine.dat": "45f72286f9559a1f713462a598b3647074bfba27bd4722e797bcb92a962e0be8",
+    "solver/flax_diagonal_medium.dat": "dd7293efcb3abeff71d1d8018c37f9cf4c35374030ea3cbdbd2ed6bcea0ae532",
+    "test.json": "ed31c8c8a4ed2a2d0602eb393899adecb9eca9570ec2d60d082a00c3a456f37f",
+    "workflow.json": "5251dee0c92449bee8be2e01369300804c89052d453814353e31fe0582e66745",
+    "live.json": "6713121fe704f183c6f6d1f04c1b0461d6c57e23bfe7f00f89fed2771dc4f0f4",
+    "provenance.json": "c61cd84e0b0dd8d1719caf0f99de6ce1dacb2d88065c41070bf09cb7150e5564",
+    "proofs.json": "10b5f9d157ceb5e6589a29b9cd65d7f39844f19f156ba86a0da4a115641b1305"
+  },
+  "archived_composition_accepted": true
+}

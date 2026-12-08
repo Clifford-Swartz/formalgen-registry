@@ -1,0 +1,39 @@
+{
+  "candidate_sha256": "c15a239bca1976c07fce7c2564c6533d102186861ec523e6b0f872a4ca365314",
+  "roles": {
+    "f_tendon": "added",
+    "f_transmission_endpoints": "added",
+    "f_rotated_laminae": "transferred",
+    "f_balanced_wall": "added",
+    "f_relaxed_wall": "added",
+    "f_radial_profiles": "retained",
+    "f_radial_contributions": "retained",
+    "f_radial_assembly": "retained",
+    "f_section_comparators": "retained",
+    "f_beam_tests": "retained",
+    "f_endpoint_export": "retained"
+  },
+  "basis": {
+    "basis": "Recorded scientific provenance of the accepted maps. This annotation supplies colours only.",
+    "source": "export_sunflower_bamboo.py",
+    "source_sha256": "a278c1b41cc8876b84e47d888f1d1e6f21d18d5a0d0383793a68e03b94010b95",
+    "parent_entries": [
+      "plant_phototropism",
+      "bamboo_radial_gradient"
+    ],
+    "scope": "The bamboo laws are instantiated for both endpoints with changed modulus inputs. Colours do not assert identical object domains or a separate mutation-lineage certificate."
+  },
+  "meanings": {
+    "f_tendon": "Offset-tendon adapter attached to the inherited phototropic angle.",
+    "f_transmission_endpoints": "Transmission, fixed unit geometry, and guarded endpoint assumptions.",
+    "f_rotated_laminae": "Transferred laminate rotation law at the two endpoint orientations.",
+    "f_balanced_wall": "Balanced families and matched coupling bind the wall law to the bamboo modulus controls.",
+    "f_relaxed_wall": "Balanced families and matched coupling bind the wall law to the bamboo modulus controls.",
+    "f_radial_profiles": "Inherited bamboo profile and radial integrals, evaluated at both endpoint moduli.",
+    "f_radial_contributions": "Inherited bamboo profile and radial integrals, evaluated at both endpoint moduli.",
+    "f_radial_assembly": "Inherited bamboo profile and radial integrals, evaluated at both endpoint moduli.",
+    "f_section_comparators": "Inherited bamboo comparator and beam laws applied to both endpoint sections.",
+    "f_beam_tests": "Inherited bamboo comparator and beam laws applied to both endpoint sections.",
+    "f_endpoint_export": "Terminal projection retains the two endpoint readouts and their parent-recovery quantities."
+  }
+}

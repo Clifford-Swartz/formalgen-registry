@@ -1,0 +1,82 @@
+[
+ {
+  "source": "angle",
+  "target": "length"
+ },
+ {
+  "source": "axial_rigidity",
+  "target": "bending_rigidity"
+ },
+ {
+  "source": "axial_rigidity",
+  "target": "coupling_rigidity"
+ },
+ {
+  "source": "axial_rigidity",
+  "target": "elastic_modulus"
+ },
+ {
+  "source": "axial_rigidity",
+  "target": "rigidity_ratio"
+ },
+ {
+  "source": "bending_rigidity",
+  "target": "compliance"
+ },
+ {
+  "source": "bending_rigidity",
+  "target": "stiffness"
+ },
+ {
+  "source": "direction_cosine",
+  "target": "elastic_modulus"
+ },
+ {
+  "source": "elastic_modulus",
+  "target": "axial_rigidity"
+ },
+ {
+  "source": "elastic_modulus",
+  "target": "bending_rigidity"
+ },
+ {
+  "source": "elastic_modulus",
+  "target": "modulus_gradient"
+ },
+ {
+  "source": "elastic_modulus",
+  "target": "rigidity_ratio"
+ },
+ {
+  "source": "length",
+  "target": "axial_rigidity"
+ },
+ {
+  "source": "length",
+  "target": "bending_rigidity"
+ },
+ {
+  "source": "length",
+  "target": "elastic_modulus"
+ },
+ {
+  "source": "length",
+  "target": "rigidity_ratio"
+ },
+ {
+  "source": "length",
+  "target": "section_geometry"
+ },
+ {
+  "source": "modulus_gradient",
+  "target": "axial_rigidity"
+ },
+ {
+  "source": "modulus_gradient",
+  "target": "bending_rigidity"
+ },
+ {
+  "source": "section_geometry",
+  "target": "rigidity_ratio"
+ }
+]

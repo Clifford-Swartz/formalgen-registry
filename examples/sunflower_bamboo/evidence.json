@@ -1,0 +1,672 @@
+{
+  "checked_on": "2026-11-23",
+  "accepted_record": {
+    "candidate_sha256": "c15a239bca1976c07fce7c2564c6533d102186861ec523e6b0f872a4ca365314",
+    "claim_sha256": "22b1264d55fdddf72a09e7ebd5e0fccd36590a1a6001c730f2a509db79849682",
+    "source_review": "accepted",
+    "composition_verification": "passed",
+    "verification_scope": "Nonempty declared domains, original expression definedness, dimensions, admissible arrows, identities, associativity and composition"
+  },
+  "figure": {
+    "name": "Fig. 4, finite-element simulations of the light-driven stem with reorientable wall fibers",
+    "pdf_sha256": "824bdb90b1052162711d565b15da857a73514ef41d14cb1a8c03ea719f00cc00",
+    "generator_sha256": "46899a46ddfbb05795a88e85e7eb6470a6145e2641e107cf1aa4d00d3eb1da16"
+  },
+  "source_sha256": {
+    "README.md": "c1a9ac73373c55aee123d0158e345f9a2d1dfa14f1c24dfb824207e9d7a7ce45",
+    "light.json": "ce8634ddefac2e5f1681a9311455d55e13d362b4aa53a62ad05a2d780216676e",
+    "profile.json": "10ac6a3254355d11a92f747df4acf039d0a0afd08933be73e9f50654629e3bdd",
+    "parity.json": "88c05925c11303abb9095ae165902677a94a6c63080d2efe780b61293ceab3fb",
+    "beam.json": "7a7793d867f3307b8c9d674f6de1e44625fe96886a608d0ab5c7508514249924",
+    "whole_coarse.json": "3da743808508be12274764b8a675d7b6125b93af35e2ab87dc9fb1de7aa4b57a",
+    "whole_coarse_fibre.json": "2b3db5f74c150b957b20ef04079caff46f1b733d807dafeb9dd748557fce0f7d",
+    "fibers.json": "60f9753b3e0601a277863d3758c6b9fea2c42318ec2ea2e91af9fc6e1a339718",
+    "unit_strip/h0.05_history.json": "6385a28a83a3d76312bf204329611ff2b8e5db2ba05118f257328cdd1158b4ee",
+    "angle/flax_050_medium.dat": "1efe8aac34a6d64a0e41adbb71120bcc94c74330702bf36ad3f62b3455dda69b",
+    "angle/flax_100_medium.dat": "fcb5fe34112b0e0159ec1d0b2389b800459bb9e264b4955036b4a9e96bdef648",
+    "angle/flax_162_medium.dat": "fd840ab1f31896b53c02ef803a3b1a59640d29304de9de9aff213fab19b33ec7",
+    "angle/flax_181_medium.dat": "a9aea1c13a18e31aed4fa8c9e466ba69ce27094f5aa464555ed0f2d3b2216d54",
+    "angle/flax_250_medium.dat": "c4f630c78dc2f237dddabf482fe81d16a8ca1eda6ef8dbf60e229ea8e64acf5d",
+    "angle/flax_300_medium.dat": "66078703b80a4dbf2ae7b90e5fcf9d93993cddd959c37a8d7a3f1341b3dfdc1e",
+    "angle/flax_350_medium.dat": "e01994253631807baf7d6881ba80af21964acefd859c28bdb1b3af9e8fbf5aab",
+    "angle/flax_400_medium.dat": "d571ce60d57e3a83841066a662c290e85f1bad3c8a31367ef288394bb2eac2ab",
+    "angle/flax_450_medium.dat": "4376d286064209e20f076b16aeb6f78b8a015091b76c069381be478d056ffd5c"
+  },
+  "tests": {
+    "T1": {
+      "status": "failed",
+      "scope": "Original tip-plane rotation readout",
+      "checks": {
+        "rule1": false,
+        "rule2": false,
+        "max_ratio_miss": 0.06030413985106753
+      }
+    },
+    "T1b": {
+      "status": "passed",
+      "scope": "Rotation read at the fiber anchors",
+      "checks": {
+        "n": 12,
+        "rule1": true,
+        "rule2": true,
+        "ratios": {
+          "rampdown_e0.035_coarse": 1.0048745962684742,
+          "rampdown_e0.045_coarse": 1.0062526896117239,
+          "random2_e0.045_coarse": 1.0053144793916375,
+          "random2_e0.045_medium": 1.0053156337582525,
+          "random3_e0.035_coarse": 1.0040456165928568,
+          "reverse_e0.015_coarse": 1.0035400414106828,
+          "reverse_e0.035_coarse": 1.0082002494030589,
+          "sbend26_e0.035_coarse": 1.0095413712771057,
+          "sbend62_e0.035_coarse": 1.0078462856922887,
+          "tipband_e0.045_coarse": 1.0071656440100196,
+          "uniform_e0.035_coarse": 1.0082002494030589
+        },
+        "small_miss_mm": {
+          "checker_e0.035_coarse": -0.006765691939773534,
+          "checker_e0.035_medium": -0.006821810343178246,
+          "random1_e0.035_coarse": 0.0020352302034161163
+        },
+        "mesh_change_mm": {
+          "checker_e0.035_medium": 0.00834073970713689,
+          "random2_e0.045_medium": -0.010745101701957083
+        },
+        "rule3": true
+      }
+    },
+    "T5": {
+      "status": "passed",
+      "scope": "Radial modulus profile in both prescribed endpoint states",
+      "max_relative_error": 0.015567615461336004,
+      "layer_means": 16
+    },
+    "T6": {
+      "status": "passed",
+      "scope": "Rigidity and endpoint ordering at 24 sampled designs",
+      "design_count": 24,
+      "checks": {
+        "rule1": true,
+        "rule2": true,
+        "rule3": true,
+        "worst": [
+          "p04",
+          "p07",
+          "p15"
+        ],
+        "max_err_D": 0.0177255201629809,
+        "max_err_A": 0.004888522416598429,
+        "max_err_ratio": 0.017284289856684065,
+        "rule4": true
+      },
+      "rows": {
+        "p00": {
+          "B_fem": {
+            "diagonal": 5168772000.0,
+            "aligned": 14219904000.0
+          },
+          "B_law": {
+            "diagonal": 5103047854.149278,
+            "aligned": 14212814109.894705
+          },
+          "err_D": 0.012879390460209361,
+          "err_A": 0.0004988378832282425,
+          "ratio_fem": 2.7511184474764994,
+          "ratio_law": 2.7851618319311457,
+          "err_ratio": -0.012223126162490106
+        },
+        "p01": {
+          "B_fem": {
+            "diagonal": 9485888000.0,
+            "aligned": 26860076000.0
+          },
+          "B_law": {
+            "diagonal": 9514874298.37745,
+            "aligned": 26910843415.526463
+          },
+          "err_D": -0.0030464194763344388,
+          "err_A": -0.00188650406613311,
+          "ratio_fem": 2.831582662582565,
+          "ratio_law": 2.828292058478955,
+          "err_ratio": 0.001163459796786226
+        },
+        "p02": {
+          "B_fem": {
+            "diagonal": 8600676000.0,
+            "aligned": 27787916000.0
+          },
+          "B_law": {
+            "diagonal": 8625810715.166405,
+            "aligned": 27819423910.261257
+          },
+          "err_D": -0.0029138959799119846,
+          "err_A": -0.001132586726558138,
+          "ratio_fem": 3.230899059562295,
+          "ratio_law": 3.225137303482387,
+          "err_ratio": 0.0017865149721492113
+        },
+        "p03": {
+          "B_fem": {
+            "diagonal": 11234488000.0,
+            "aligned": 32018132000.0
+          },
+          "B_law": {
+            "diagonal": 11294186756.564566,
+            "aligned": 32063673669.234123
+          },
+          "err_D": -0.0052857950599999315,
+          "err_A": -0.0014203509461806485,
+          "ratio_fem": 2.8499858649544154,
+          "ratio_law": 2.8389537343711466,
+          "err_ratio": 0.003885984632191475
+        },
+        "p04": {
+          "B_fem": {
+            "diagonal": 5893040000.0,
+            "aligned": 17072836000.0
+          },
+          "B_law": {
+            "diagonal": 5790402110.636152,
+            "aligned": 17041059119.115154
+          },
+          "err_D": 0.0177255201629809,
+          "err_A": 0.0018647245257896738,
+          "ratio_fem": 2.897118634864179,
+          "ratio_law": 2.9429837157272947,
+          "err_ratio": -0.015584551357866183,
+          "fine": {
+            "diagonal": 5900676000.0,
+            "aligned": 17085388000.0
+          },
+          "mesh_change": 0.0012957658525989402
+        },
+        "p05": {
+          "B_fem": {
+            "diagonal": 8582572000.0,
+            "aligned": 23433280000.0
+          },
+          "B_law": {
+            "diagonal": 8595496456.80304,
+            "aligned": 23461083093.75535
+          },
+          "err_D": -0.0015036312175791267,
+          "err_A": -0.0011850728989893922,
+          "ratio_fem": 2.730333051677283,
+          "ratio_law": 2.72946224940698,
+          "err_ratio": 0.0003190380341373533
+        },
+        "p06": {
+          "B_fem": {
+            "diagonal": 9135064000.0,
+            "aligned": 34873376000.0
+          },
+          "B_law": {
+            "diagonal": 9051128687.394867,
+            "aligned": 34869326476.9205
+          },
+          "err_D": 0.009273463620291578,
+          "err_A": 0.00011613425003154099,
+          "ratio_fem": 3.8175294666791606,
+          "ratio_law": 3.8524837819930204,
+          "err_ratio": -0.009073189477718402
+        },
+        "p07": {
+          "B_fem": {
+            "diagonal": 8840032000.0,
+            "aligned": 38833808000.0
+          },
+          "B_law": {
+            "diagonal": 8688814329.07069,
+            "aligned": 38840853076.227264
+          },
+          "err_D": 0.01740371760774906,
+          "err_A": -0.0001813831486512374,
+          "ratio_fem": 4.392948803805235,
+          "ratio_law": 4.470213265609219,
+          "err_ratio": -0.017284289856684065,
+          "fine": {
+            "diagonal": 8863160000.0,
+            "aligned": 38881976000.0
+          },
+          "mesh_change": 0.0026162801220628307
+        },
+        "p08": {
+          "B_fem": {
+            "diagonal": 5855151999.999999,
+            "aligned": 9697444000.0
+          },
+          "B_law": {
+            "diagonal": 5816602339.324479,
+            "aligned": 9677417902.98423
+          },
+          "err_D": 0.0066275221214446844,
+          "err_A": 0.002069363668752544,
+          "ratio_fem": 1.6562241253514856,
+          "ratio_law": 1.6637578672961393,
+          "err_ratio": -0.0045281480513130745
+        },
+        "p09": {
+          "B_fem": {
+            "diagonal": 11105952000.0,
+            "aligned": 44900160000.0
+          },
+          "B_law": {
+            "diagonal": 10995275592.650883,
+            "aligned": 44913334110.778465
+          },
+          "err_D": 0.010065814759849356,
+          "err_A": -0.0002933229304680207,
+          "ratio_fem": 4.042891595425588,
+          "ratio_law": 4.084784754353772,
+          "err_ratio": -0.010255903663842325
+        },
+        "p10": {
+          "B_fem": {
+            "diagonal": 6323368000.000001,
+            "aligned": 17903192000.0
+          },
+          "B_law": {
+            "diagonal": 6291422644.561297,
+            "aligned": 17899375373.43641
+          },
+          "err_D": 0.005077604421683368,
+          "err_A": 0.00021322680171587116,
+          "ratio_fem": 2.831274725747418,
+          "ratio_law": 2.845044179142814,
+          "err_ratio": -0.004839803014779487
+        },
+        "p11": {
+          "B_fem": {
+            "diagonal": 1653724000.0,
+            "aligned": 3803716000.0
+          },
+          "B_law": {
+            "diagonal": 1641170713.9070845,
+            "aligned": 3797177847.7595406
+          },
+          "err_D": 0.007648982513848601,
+          "err_A": 0.0017218451446294747,
+          "ratio_fem": 2.3000911881305464,
+          "ratio_law": 2.3137007110733268,
+          "err_ratio": -0.005882144945387968
+        },
+        "p12": {
+          "B_fem": {
+            "diagonal": 6868000000.0,
+            "aligned": 19495052000.0
+          },
+          "B_law": {
+            "diagonal": 6803842763.531187,
+            "aligned": 19477009216.916264
+          },
+          "err_D": 0.00942955895640285,
+          "err_A": 0.0009263631229412539,
+          "ratio_fem": 2.8385340710541644,
+          "ratio_law": 2.8626483435674985,
+          "err_ratio": -0.008423763459287636
+        },
+        "p13": {
+          "B_fem": {
+            "diagonal": 4126684000.0,
+            "aligned": 11518840000.0
+          },
+          "B_law": {
+            "diagonal": 4133128256.4690437,
+            "aligned": 11532454371.67184
+          },
+          "err_D": -0.001559171665906467,
+          "err_A": -0.0011805268187562445,
+          "ratio_fem": 2.7913065308610983,
+          "ratio_law": 2.7902483678365417,
+          "err_ratio": 0.00037923614139656614
+        },
+        "p14": {
+          "B_fem": {
+            "diagonal": 4239392000.0,
+            "aligned": 7556440000.0
+          },
+          "B_law": {
+            "diagonal": 4228345799.416332,
+            "aligned": 7549333315.093881
+          },
+          "err_D": 0.0026124165590224457,
+          "err_A": 0.0009413658941128666,
+          "ratio_fem": 1.7824348397128644,
+          "ratio_law": 1.785410577378976,
+          "err_ratio": -0.0016666965592193606
+        },
+        "p15": {
+          "B_fem": {
+            "diagonal": 6176040000.0,
+            "aligned": 11482623999.999998
+          },
+          "B_law": {
+            "diagonal": 6071241266.8640175,
+            "aligned": 11426764007.99772
+          },
+          "err_D": 0.017261500330741253,
+          "err_A": 0.004888522416598429,
+          "ratio_fem": 1.8592211190342027,
+          "ratio_law": 1.8821133118796307,
+          "err_ratio": -0.012163025839589836,
+          "fine": {
+            "diagonal": 6179076000.0,
+            "aligned": 11491283999.999998
+          },
+          "mesh_change": 0.0007541830160073815
+        },
+        "p16": {
+          "B_fem": {
+            "diagonal": 11185743999.999998,
+            "aligned": 25606384000.0
+          },
+          "B_law": {
+            "diagonal": 11172799655.937775,
+            "aligned": 25620165082.49601
+          },
+          "err_D": 0.0011585586836637685,
+          "err_A": -0.000537899832090627,
+          "ratio_fem": 2.2891981078773127,
+          "ratio_law": 2.293083727575854,
+          "err_ratio": -0.0016944953434600007
+        },
+        "p17": {
+          "B_fem": {
+            "diagonal": 10624232000.0,
+            "aligned": 28036552000.0
+          },
+          "B_law": {
+            "diagonal": 10604549551.102245,
+            "aligned": 28081012150.32034
+          },
+          "err_D": 0.0018560381846401963,
+          "err_A": -0.0015832816168569463,
+          "ratio_fem": 2.638925053594462,
+          "ratio_law": 2.6480155536075154,
+          "err_ratio": -0.003432948118702983
+        },
+        "p18": {
+          "B_fem": {
+            "diagonal": 4908304000.0,
+            "aligned": 12482576000.000002
+          },
+          "B_law": {
+            "diagonal": 4844790961.31403,
+            "aligned": 12457971108.33217
+          },
+          "err_D": 0.013109551927652952,
+          "err_A": 0.001975032005923971,
+          "ratio_fem": 2.543154621229655,
+          "ratio_law": 2.5714156106651203,
+          "err_ratio": -0.010990440175540184
+        },
+        "p19": {
+          "B_fem": {
+            "diagonal": 7968788000.0,
+            "aligned": 26461120000.0
+          },
+          "B_law": {
+            "diagonal": 8020612912.2755995,
+            "aligned": 26523592251.038292
+          },
+          "err_D": -0.00646146533219194,
+          "err_A": -0.0023553465325137912,
+          "ratio_fem": 3.3205953025729884,
+          "ratio_law": 3.306928353373564,
+          "err_ratio": 0.0041328228915156195
+        },
+        "p20": {
+          "B_fem": {
+            "diagonal": 4045468000.0,
+            "aligned": 10382552000.0
+          },
+          "B_law": {
+            "diagonal": 4047419123.8146167,
+            "aligned": 10399608943.705366
+          },
+          "err_D": -0.00048206616486456966,
+          "err_A": -0.0016401524132011458,
+          "ratio_fem": 2.5664649924310363,
+          "ratio_law": 2.5694420630952424,
+          "err_ratio": -0.001158644791787844
+        },
+        "p21": {
+          "B_fem": {
+            "diagonal": 5482151999.999999,
+            "aligned": 24901356000.0
+          },
+          "B_law": {
+            "diagonal": 5424741235.896047,
+            "aligned": 24911075743.874744
+          },
+          "err_D": 0.010583134127036375,
+          "err_A": -0.0003901776051215,
+          "ratio_fem": 4.5422593171440715,
+          "ratio_law": 4.592122400057666,
+          "err_ratio": -0.010858395872237248
+        },
+        "p22": {
+          "B_fem": {
+            "diagonal": 12066336000.000002,
+            "aligned": 47331760000.0
+          },
+          "B_law": {
+            "diagonal": 12050760785.5156,
+            "aligned": 47412850704.58798
+          },
+          "err_D": 0.001292467319002899,
+          "err_A": -0.0017103106728011408,
+          "ratio_fem": 3.9226290400002117,
+          "ratio_law": 3.934428004045671,
+          "err_ratio": -0.002998902008964577
+        },
+        "p23": {
+          "B_fem": {
+            "diagonal": 9907312000.0,
+            "aligned": 25436287999.999996
+          },
+          "B_law": {
+            "diagonal": 9873861101.848269,
+            "aligned": 25428083575.431248
+          },
+          "err_D": 0.003387823446844962,
+          "err_A": 0.0003226521001635785,
+          "ratio_fem": 2.567425755845783,
+          "ratio_law": 2.575292817383406,
+          "err_ratio": -0.0030548221485804383
+        }
+      }
+    },
+    "T7": {
+      "status": "passed",
+      "scope": "Beam stiffness under the specified slenderness limits",
+      "checks": {
+        "rule1": true,
+        "rule2": true,
+        "mesh_change": 0.001058370450092383,
+        "rule3": true
+      }
+    },
+    "T8": {
+      "status": "failed",
+      "scope": "Fixed-direction fiber tension",
+      "failed_rule": 2
+    },
+    "T8b": {
+      "status": "passed",
+      "scope": "Series member with fiber tension following its channel",
+      "probe_force_N": 100,
+      "working_tension_N": 20,
+      "required_stroke_mm": 2,
+      "checks": {
+        "rule1": true,
+        "rule2": true,
+        "rule3": true,
+        "rule4": true,
+        "rule5": true,
+        "rule6": null
+      },
+      "results": {
+        "step1": {
+          "theta": 0.2272347,
+          "delta_q": 13.725619116150483,
+          "ratio": 1.0067138452116162
+        },
+        "step2": {
+          "slope_mm_per_N": -0.0415431304804812,
+          "slope_law": -0.04244131815783876,
+          "tension_at_guard_N": 41.704496215449105
+        },
+        "step3": {
+          "delta_q": 12.89996080633955,
+          "x_mm": 2.149993467723258
+        },
+        "step4": {
+          "delta_D_mm": 2.847461411790399,
+          "S_fem": 35.11900094095497,
+          "S_law": 35.44353993175651
+        },
+        "step5": {
+          "delta_A_mm": 1.1801379683380178,
+          "ratio": 2.412820778743747,
+          "ratio_law": 2.4602914671175613
+        }
+      },
+      "open_check": "No completed fine-mesh result is present in the checked local archive."
+    },
+    "T9": {
+      "status": "partial",
+      "scope": "Discrete bundles in prescribed endpoint states",
+      "results": {
+        "S_N_per_mm": {
+          "diagonal_n1": 35.282167369428635,
+          "aligned_n1": 84.91206082420742,
+          "aligned_n2": 84.91407968846723
+        },
+        "S_T7_N_per_mm": {
+          "diagonal": 35.29575370905428,
+          "aligned": 85.05643494458575
+        },
+        "ratio_to_T7": {
+          "diagonal": 0.9996150715539994,
+          "aligned": 0.9983026079041241
+        },
+        "switch": 2.406656596096253,
+        "switch_T7": 2.409820615978702,
+        "count_change": {
+          "aligned": 2.3775942312731502e-05
+        },
+        "rule1": true,
+        "rule2": true,
+        "rule3": null
+      },
+      "open_check": "Bundle-count refinement at 53 degrees has no result after a solver crash."
+    },
+    "strip": {
+      "status": "failed",
+      "scope": "Finite-strain bonded strip with twelve pinned fiber units, turned toward alignment",
+      "solver": "JAX, four-node plane-stress quadrilaterals",
+      "elements": 202400,
+      "matrix_modulus_MPa": 44.7,
+      "matrix_strength_MPa": 7.9,
+      "checks": {
+        "rule1": false,
+        "rule2": false
+      },
+      "rules": [
+        "Every unit ends within 2 degrees of the axis.",
+        "Matrix principal stress stays below the strength limit at every step."
+      ],
+      "results": {
+        "final_angle_deg": [
+          16.168523814990984,
+          18.082093555085144
+        ],
+        "final_matrix_stress_MPa": 107.90233301769138,
+        "first_failure_cosine": 0.6599999999999999
+      }
+    },
+    "angle_sweep": {
+      "status": "exploratory",
+      "scope": "Fiber angle prescribed between the two states in the intact graded wall, medium mesh of 12,960 elements",
+      "angle_count": 11,
+      "max_relative_error": 0.005280205654293768,
+      "rows": {
+        "0.0": {
+          "B_fem_Nm2": 14887.36,
+          "B_law_Nm2": 14882.378911561958,
+          "ratio_to_53_deg": 2.449023638502781,
+          "share_of_0_deg": 1.0
+        },
+        "5.0": {
+          "B_fem_Nm2": 14722.836,
+          "B_law_Nm2": 14721.857076933817,
+          "ratio_to_53_deg": 2.421958855686954,
+          "share_of_0_deg": 0.9889487457816563
+        },
+        "10.0": {
+          "B_fem_Nm2": 14241.568,
+          "B_law_Nm2": 14248.567496713202,
+          "ratio_to_53_deg": 2.3427885589751822,
+          "share_of_0_deg": 0.9566214560539947
+        },
+        "16.2": {
+          "B_fem_Nm2": 13262.023999999998,
+          "B_law_Nm2": 13271.853316255681,
+          "ratio_to_53_deg": 2.181650089095125,
+          "share_of_0_deg": 0.8908244309266382
+        },
+        "18.1": {
+          "B_fem_Nm2": 12892.956000000002,
+          "B_law_Nm2": 12900.489449581111,
+          "ratio_to_53_deg": 2.1209370912086674,
+          "share_of_0_deg": 0.8660337360015478
+        },
+        "25.0": {
+          "B_fem_Nm2": 11377.248,
+          "B_law_Nm2": 11365.68384204418,
+          "ratio_to_53_deg": 1.8715977374839117,
+          "share_of_0_deg": 0.764221997721557
+        },
+        "30.0": {
+          "B_fem_Nm2": 10206.096,
+          "B_law_Nm2": 10177.979583357326,
+          "ratio_to_53_deg": 1.6789390705154357,
+          "share_of_0_deg": 0.6855544569352793
+        },
+        "35.0": {
+          "B_fem_Nm2": 9072.416,
+          "B_law_Nm2": 9033.542767331803,
+          "ratio_to_53_deg": 1.4924446807446614,
+          "share_of_0_deg": 0.6094039507340454
+        },
+        "40.0": {
+          "B_fem_Nm2": 8044.924,
+          "B_law_Nm2": 8003.626379434555,
+          "ratio_to_53_deg": 1.3234185944289885,
+          "share_of_0_deg": 0.5403862068224319
+        },
+        "45.0": {
+          "B_fem_Nm2": 7165.24,
+          "B_law_Nm2": 7127.604780934141,
+          "ratio_to_53_deg": 1.178707449510569,
+          "share_of_0_deg": 0.48129688541151683
+        },
+        "53.13": {
+          "B_fem_Nm2": 6078.896,
+          "B_law_Nm2": 6049.030819539893,
+          "ratio_to_53_deg": 1.0,
+          "share_of_0_deg": 0.4083259892956172
+        }
+      },
+      "note": "The composition certifies the wall law at 53.13 and 0 degrees only. Matched coupling holds only at these two states."
+    }
+  },
+  "limits": [
+    "The light-responsive tip and graded base are arranged in series.",
+    "The sliding-fiber angle is measured at its anchors.",
+    "The wall orientation is prescribed. No rotating linkage or lock is simulated.",
+    "The whole-member probe acts perpendicular to the plane of the two sliding fibers.",
+    "The held-load endpoint comparison does not simulate physical stiffening during a transition.",
+    "The evidence is numerical. No fabricated specimen or experimental validation is claimed."
+  ]
+}

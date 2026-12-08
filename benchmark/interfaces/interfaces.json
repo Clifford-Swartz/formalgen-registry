@@ -1,0 +1,3410 @@
+{
+ "nodes": {
+  "bamboo_radial_gradient:design_controls": {
+   "owner": "bamboo_radial_gradient",
+   "object": {
+    "name": "design_controls",
+    "scale": "Prescribed effective axial material properties and annular geometry",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i"
+    ]
+   },
+   "mutation": false,
+   "changed": false
+  },
+  "bamboo_radial_gradient:local_quadratic_profile": {
+   "owner": "bamboo_radial_gradient",
+   "object": {
+    "name": "local_quadratic_profile",
+    "scale": "Matched radial profile and finite-coefficient local elastic constitutive kernels",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa",
+     "a": "m",
+     "b": "m",
+     "h": "m",
+     "Delta": "Pa",
+     "E_w": "Pa",
+     "q_i": "Pa/m**2",
+     "q_o": "Pa/m**2",
+     "W_i0": "Pa",
+     "W_i2": "Pa/m**2",
+     "W_o0": "Pa",
+     "W_o2": "Pa/m**2"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ],
+     "a": [
+      0,
+      "inf"
+     ],
+     "b": [
+      0,
+      "inf"
+     ],
+     "h": [
+      0,
+      "inf"
+     ],
+     "Delta": [
+      0,
+      "inf"
+     ],
+     "E_w": [
+      0,
+      "inf"
+     ],
+     "q_i": [
+      0,
+      "inf"
+     ],
+     "q_o": [
+      0,
+      "inf"
+     ],
+     "W_i0": [
+      0,
+      "inf"
+     ],
+     "W_i2": [
+      0,
+      "inf"
+     ],
+     "W_o0": [
+      0,
+      "inf"
+     ],
+     "W_o2": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i",
+     "a == r_w-r_i",
+     "b == r_o-r_w",
+     "h == a+b",
+     "a > 0",
+     "b > 0",
+     "h > 0",
+     "Delta == E_o-E_i",
+     "h*E_w == b*E_i+a*E_o",
+     "a*h*q_i == Delta",
+     "b*h*q_o == Delta",
+     "E_w == E_i+q_i*a**2",
+     "E_w == E_o-q_o*b**2",
+     "q_i*a == q_o*b",
+     "E_w >= E_i",
+     "E_w <= E_o",
+     "2*W_i0 == E_i",
+     "2*W_i2 == q_i",
+     "2*W_o0 == E_o",
+     "2*W_o2 == q_o"
+    ]
+   },
+   "mutation": false,
+   "changed": false
+  },
+  "bamboo_radial_gradient:parallel_radial_contributions": {
+   "owner": "bamboo_radial_gradient",
+   "object": {
+    "name": "parallel_radial_contributions",
+    "scale": "Product of inner-region and outer-region radial stress-resultant and energy contributions",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa",
+     "a": "m",
+     "b": "m",
+     "h": "m",
+     "Delta": "Pa",
+     "E_w": "Pa",
+     "q_i": "Pa/m**2",
+     "q_o": "Pa/m**2",
+     "W_i0": "Pa",
+     "W_i2": "Pa/m**2",
+     "W_o0": "Pa",
+     "W_o2": "Pa/m**2",
+     "J1_i": "N",
+     "J1_o": "N",
+     "J3_i": "N*m**2",
+     "J3_o": "N*m**2",
+     "H_i_over_pi": "N*m**2",
+     "H_o_over_pi": "N*m**2"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ],
+     "a": [
+      0,
+      "inf"
+     ],
+     "b": [
+      0,
+      "inf"
+     ],
+     "h": [
+      0,
+      "inf"
+     ],
+     "Delta": [
+      0,
+      "inf"
+     ],
+     "E_w": [
+      0,
+      "inf"
+     ],
+     "q_i": [
+      0,
+      "inf"
+     ],
+     "q_o": [
+      0,
+      "inf"
+     ],
+     "W_i0": [
+      0,
+      "inf"
+     ],
+     "W_i2": [
+      0,
+      "inf"
+     ],
+     "W_o0": [
+      0,
+      "inf"
+     ],
+     "W_o2": [
+      0,
+      "inf"
+     ],
+     "J1_i": [
+      0,
+      "inf"
+     ],
+     "J1_o": [
+      0,
+      "inf"
+     ],
+     "J3_i": [
+      0,
+      "inf"
+     ],
+     "J3_o": [
+      0,
+      "inf"
+     ],
+     "H_i_over_pi": [
+      0,
+      "inf"
+     ],
+     "H_o_over_pi": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i",
+     "a == r_w-r_i",
+     "b == r_o-r_w",
+     "h == a+b",
+     "a > 0",
+     "b > 0",
+     "h > 0",
+     "Delta == E_o-E_i",
+     "h*E_w == b*E_i+a*E_o",
+     "a*h*q_i == Delta",
+     "b*h*q_o == Delta",
+     "E_w == E_i+q_i*a**2",
+     "E_w == E_o-q_o*b**2",
+     "q_i*a == q_o*b",
+     "E_w >= E_i",
+     "E_w <= E_o",
+     "2*W_i0 == E_i",
+     "2*W_i2 == q_i",
+     "2*W_o0 == E_o",
+     "2*W_o2 == q_o",
+     "12*J1_i == 6*E_i*(r_w**2-r_i**2)+q_i*(4*r_i*a**3+3*a**4)",
+     "12*J1_o == 6*E_o*(r_o**2-r_w**2)-q_o*(4*r_o*b**3-3*b**4)",
+     "60*J3_i == 15*E_i*(r_w**4-r_i**4)+q_i*(20*r_i**3*a**3+45*r_i**2*a**4+36*r_i*a**5+10*a**6)",
+     "60*J3_o == 15*E_o*(r_o**4-r_w**4)-q_o*(20*r_o**3*b**3-45*r_o**2*b**4+36*r_o*b**5-10*b**6)",
+     "2*H_i_over_pi == J3_i",
+     "2*H_o_over_pi == J3_o",
+     "J1_i > 0",
+     "J1_o > 0",
+     "J3_i > 0",
+     "J3_o > 0"
+    ]
+   },
+   "mutation": false,
+   "changed": false
+  },
+  "bamboo_radial_gradient:integrated_radial_moments": {
+   "owner": "bamboo_radial_gradient",
+   "object": {
+    "name": "integrated_radial_moments",
+    "scale": "Exact additive radial homogenization, retaining primitive moments and bending-energy coefficient",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa",
+     "a": "m",
+     "b": "m",
+     "h": "m",
+     "Delta": "Pa",
+     "P1": "m**3",
+     "P3": "m**5",
+     "J1": "N",
+     "J3": "N*m**2",
+     "H_g_over_pi": "N*m**2",
+     "Q_gain": "m**5"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ],
+     "a": [
+      0,
+      "inf"
+     ],
+     "b": [
+      0,
+      "inf"
+     ],
+     "h": [
+      0,
+      "inf"
+     ],
+     "Delta": [
+      0,
+      "inf"
+     ],
+     "P1": [
+      "-inf",
+      "inf"
+     ],
+     "P3": [
+      "-inf",
+      "inf"
+     ],
+     "J1": [
+      0,
+      "inf"
+     ],
+     "J3": [
+      0,
+      "inf"
+     ],
+     "H_g_over_pi": [
+      0,
+      "inf"
+     ],
+     "Q_gain": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i",
+     "a == r_w-r_i",
+     "b == r_o-r_w",
+     "h == a+b",
+     "a > 0",
+     "b > 0",
+     "h > 0",
+     "Delta == E_o-E_i",
+     "12*P1 == 4*r_i*a**2+3*a**3-4*r_o*b**2+3*b**3",
+     "60*P3 == 20*r_i**3*a**2+45*r_i**2*a**3+36*r_i*a**4+10*a**5-20*r_o**3*b**2+45*r_o**2*b**3-36*r_o*b**4+10*b**5",
+     "2*h*J1 == h*(E_i*(r_w**2-r_i**2)+E_o*(r_o**2-r_w**2))+2*Delta*P1",
+     "4*h*J3 == h*(E_i*(r_w**4-r_i**4)+E_o*(r_o**4-r_w**4))+4*Delta*P3",
+     "2*H_g_over_pi == J3",
+     "Q_gain == 20*r_i**2*(a**3+4*a**2*b+4*a*b**2+b**3)+r_i*(22*a**4+110*a**3*b+160*a**2*b**2+90*a*b**3+18*b**4)+5*a**5+30*a**4*b+55*a**3*b**2+45*a**2*b**3+18*a*b**4+3*b**5",
+     "60*h*(2*J3-(r_o**2+r_i**2)*J1) == Delta*Q_gain",
+     "Q_gain > 0",
+     "J1 > 0",
+     "J3 > 0",
+     "2*J1 >= E_i*(r_o**2-r_i**2)",
+     "4*J3 >= E_i*(r_o**4-r_i**4)",
+     "2*J3 >= (r_o**2+r_i**2)*J1"
+    ]
+   },
+   "mutation": false,
+   "changed": false
+  },
+  "bamboo_radial_gradient:matched_section_pair": {
+   "owner": "bamboo_radial_gradient",
+   "object": {
+    "name": "matched_section_pair",
+    "scale": "Product of graded-section and equal-mean-modulus homogeneous-section constitutive kernels",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa",
+     "a": "m",
+     "b": "m",
+     "h": "m",
+     "Delta": "Pa",
+     "P1": "m**3",
+     "P3": "m**5",
+     "J1": "N",
+     "J3": "N*m**2",
+     "H_g_over_pi": "N*m**2",
+     "Q_gain": "m**5",
+     "D2": "m**2",
+     "D4": "m**4",
+     "R": "m**2",
+     "E_bar": "Pa",
+     "I_over_pi": "m**4",
+     "A_E_over_pi": "N",
+     "C_E_over_pi": "N*m",
+     "B_h_over_pi": "N*m**2",
+     "H_h_over_pi": "N*m**2"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ],
+     "a": [
+      0,
+      "inf"
+     ],
+     "b": [
+      0,
+      "inf"
+     ],
+     "h": [
+      0,
+      "inf"
+     ],
+     "Delta": [
+      0,
+      "inf"
+     ],
+     "P1": [
+      "-inf",
+      "inf"
+     ],
+     "P3": [
+      "-inf",
+      "inf"
+     ],
+     "J1": [
+      0,
+      "inf"
+     ],
+     "J3": [
+      0,
+      "inf"
+     ],
+     "H_g_over_pi": [
+      0,
+      "inf"
+     ],
+     "Q_gain": [
+      0,
+      "inf"
+     ],
+     "D2": [
+      0,
+      "inf"
+     ],
+     "D4": [
+      0,
+      "inf"
+     ],
+     "R": [
+      0,
+      "inf"
+     ],
+     "E_bar": [
+      0,
+      "inf"
+     ],
+     "I_over_pi": [
+      0,
+      "inf"
+     ],
+     "A_E_over_pi": [
+      0,
+      "inf"
+     ],
+     "C_E_over_pi": [
+      0,
+      0
+     ],
+     "B_h_over_pi": [
+      0,
+      "inf"
+     ],
+     "H_h_over_pi": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i",
+     "a == r_w-r_i",
+     "b == r_o-r_w",
+     "h == a+b",
+     "a > 0",
+     "b > 0",
+     "h > 0",
+     "Delta == E_o-E_i",
+     "12*P1 == 4*r_i*a**2+3*a**3-4*r_o*b**2+3*b**3",
+     "60*P3 == 20*r_i**3*a**2+45*r_i**2*a**3+36*r_i*a**4+10*a**5-20*r_o**3*b**2+45*r_o**2*b**3-36*r_o*b**4+10*b**5",
+     "2*h*J1 == h*(E_i*(r_w**2-r_i**2)+E_o*(r_o**2-r_w**2))+2*Delta*P1",
+     "4*h*J3 == h*(E_i*(r_w**4-r_i**4)+E_o*(r_o**4-r_w**4))+4*Delta*P3",
+     "2*H_g_over_pi == J3",
+     "Q_gain == 20*r_i**2*(a**3+4*a**2*b+4*a*b**2+b**3)+r_i*(22*a**4+110*a**3*b+160*a**2*b**2+90*a*b**3+18*b**4)+5*a**5+30*a**4*b+55*a**3*b**2+45*a**2*b**3+18*a*b**4+3*b**5",
+     "60*h*(2*J3-(r_o**2+r_i**2)*J1) == Delta*Q_gain",
+     "Q_gain > 0",
+     "J1 > 0",
+     "J3 > 0",
+     "2*J1 >= E_i*(r_o**2-r_i**2)",
+     "4*J3 >= E_i*(r_o**4-r_i**4)",
+     "D2 == r_o**2-r_i**2",
+     "D4 == r_o**4-r_i**4",
+     "R == r_o**2+r_i**2",
+     "D4 == D2*R",
+     "D2 > 0",
+     "D4 > 0",
+     "R > 0",
+     "E_bar*D2 == 2*J1",
+     "E_bar >= E_i",
+     "E_bar <= E_o",
+     "4*I_over_pi == D4",
+     "I_over_pi > 0",
+     "A_E_over_pi == 2*J1",
+     "A_E_over_pi == E_bar*D2",
+     "C_E_over_pi == 0",
+     "B_h_over_pi == E_bar*I_over_pi",
+     "2*B_h_over_pi == R*J1",
+     "B_h_over_pi > 0",
+     "2*H_h_over_pi == B_h_over_pi",
+     "J3 >= B_h_over_pi",
+     "H_g_over_pi >= H_h_over_pi"
+    ]
+   },
+   "mutation": false,
+   "changed": false
+  },
+  "bamboo_radial_gradient:matched_static_test": {
+   "owner": "bamboo_radial_gradient",
+   "object": {
+    "name": "matched_static_test",
+    "scale": "Shared equilibrium-test port and parallel graded/comparator compliance, energy and stiffness kernels",
+    "fields": {
+     "r_i": "m",
+     "r_w": "m",
+     "r_o": "m",
+     "E_i": "Pa",
+     "E_o": "Pa",
+     "a": "m",
+     "b": "m",
+     "h": "m",
+     "Delta": "Pa",
+     "P1": "m**3",
+     "P3": "m**5",
+     "J1": "N",
+     "J3": "N*m**2",
+     "H_g_over_pi": "N*m**2",
+     "Q_gain": "m**5",
+     "D2": "m**2",
+     "D4": "m**4",
+     "R": "m**2",
+     "E_bar": "Pa",
+     "I_over_pi": "m**4",
+     "A_E_over_pi": "N",
+     "C_E_over_pi": "N*m",
+     "B_h_over_pi": "N*m**2",
+     "H_h_over_pi": "N*m**2",
+     "K_BC": "1",
+     "C_g_times_pi": "m/N",
+     "C_h_times_pi": "m/N",
+     "H_Fg_times_pi": "m/N",
+     "H_Fh_times_pi": "m/N",
+     "S_g_over_pi": "N/m",
+     "S_h_over_pi": "N/m",
+     "chi": "1"
+    },
+    "bounds": {
+     "r_i": [
+      0,
+      "inf"
+     ],
+     "r_w": [
+      0,
+      "inf"
+     ],
+     "r_o": [
+      0,
+      "inf"
+     ],
+     "E_i": [
+      0,
+      "inf"
+     ],
+     "E_o": [
+      0,
+      "inf"
+     ],
+     "a": [
+      0,
+      "inf"
+     ],
+     "b": [
+      0,
+      "inf"
+     ],
+     "h": [
+      0,
+      "inf"
+     ],
+     "Delta": [
+      0,
+      "inf"
+     ],
+     "P1": [
+      "-inf",
+      "inf"
+     ],
+     "P3": [
+      "-inf",
+      "inf"
+     ],
+     "J1": [
+      0,
+      "inf"
+     ],
+     "J3": [
+      0,
+      "inf"
+     ],
+     "H_g_over_pi": [
+      0,
+      "inf"
+     ],
+     "Q_gain": [
+      0,
+      "inf"
+     ],
+     "D2": [
+      0,
+      "inf"
+     ],
+     "D4": [
+      0,
+      "inf"
+     ],
+     "R": [
+      0,
+      "inf"
+     ],
+     "E_bar": [
+      0,
+      "inf"
+     ],
+     "I_over_pi": [
+      0,
+      "inf"
+     ],
+     "A_E_over_pi": [
+      0,
+      "inf"
+     ],
+     "C_E_over_pi": [
+      0,
+      0
+     ],
+     "B_h_over_pi": [
+      0,
+      "inf"
+     ],
+     "H_h_over_pi": [
+      0,
+      "inf"
+     ],
+     "K_BC": [
+      0,
+      "inf"
+     ],
+     "C_g_times_pi": [
+      0,
+      "inf"
+     ],
+     "C_h_times_pi": [
+      0,
+      "inf"
+     ],
+     "H_Fg_times_pi": [
+      0,
+      "inf"
+     ],
+     "H_Fh_times_pi": [
+      0,
+      "inf"
+     ],
+     "S_g_over_pi": [
+      0,
+      "inf"
+     ],
+     "S_h_over_pi": [
+      0,
+      "inf"
+     ],
+     "chi": [
+      1,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "r_w > r_i",
+     "r_o > r_w",
+     "E_i > 0",
+     "E_o >= E_i",
+     "a == r_w-r_i",
+     "b == r_o-r_w",
+     "h == a+b",
+     "a > 0",
+     "b > 0",
+     "h > 0",
+     "Delta == E_o-E_i",
+     "12*P1 == 4*r_i*a**2+3*a**3-4*r_o*b**2+3*b**3",
+     "60*P3 == 20*r_i**3*a**2+45*r_i**2*a**3+36*r_i*a**4+10*a**5-20*r_o**3*b**2+45*r_o**2*b**3-36*r_o*b**4+10*b**5",
+     "2*h*J1 == h*(E_i*(r_w**2-r_i**2)+E_o*(r_o**2-r_w**2))+2*Delta*P1",
+     "4*h*J3 == h*(E_i*(r_w**4-r_i**4)+E_o*(r_o**4-r_w**4))+4*Delta*P3",
+     "2*H_g_over_pi == J3",
+     "Q_gain == 20*r_i**2*(a**3+4*a**2*b+4*a*b**2+b**3)+r_i*(22*a**4+110*a**3*b+160*a**2*b**2+90*a*b**3+18*b**4)+5*a**5+30*a**4*b+55*a**3*b**2+45*a**2*b**3+18*a*b**4+3*b**5",
+     "60*h*(2*J3-(r_o**2+r_i**2)*J1) == Delta*Q_gain",
+     "Q_gain > 0",
+     "J1 > 0",
+     "J3 > 0",
+     "2*J1 >= E_i*(r_o**2-r_i**2)",
+     "4*J3 >= E_i*(r_o**4-r_i**4)",
+     "D2 == r_o**2-r_i**2",
+     "D4 == r_o**4-r_i**4",
+     "R == r_o**2+r_i**2",
+     "D4 == D2*R",
+     "D2 > 0",
+     "D4 > 0",
+     "R > 0",
+     "E_bar*D2 == 2*J1",
+     "E_bar >= E_i",
+     "E_bar <= E_o",
+     "4*I_over_pi == D4",
+     "I_over_pi > 0",
+     "A_E_over_pi == 2*J1",
+     "A_E_over_pi == E_bar*D2",
+     "C_E_over_pi == 0",
+     "B_h_over_pi == E_bar*I_over_pi",
+     "2*B_h_over_pi == R*J1",
+     "B_h_over_pi > 0",
+     "2*H_h_over_pi == B_h_over_pi",
+     "J3 >= B_h_over_pi",
+     "H_g_over_pi >= H_h_over_pi",
+     "c2*K_BC == 1",
+     "K_BC > 0",
+     "J3*C_g_times_pi == K_BC*ell**3",
+     "B_h_over_pi*C_h_times_pi == K_BC*ell**3",
+     "C_g_times_pi > 0",
+     "C_h_times_pi > 0",
+     "2*H_Fg_times_pi == C_g_times_pi",
+     "2*H_Fh_times_pi == C_h_times_pi",
+     "ell**3*S_g_over_pi == c2*J3",
+     "ell**3*S_h_over_pi == c2*B_h_over_pi",
+     "S_g_over_pi > 0",
+     "S_h_over_pi > 0",
+     "S_g_over_pi*C_g_times_pi == 1",
+     "S_h_over_pi*C_h_times_pi == 1",
+     "chi*B_h_over_pi == J3",
+     "chi*S_h_over_pi == S_g_over_pi",
+     "S_g_over_pi >= S_h_over_pi"
+    ]
+   },
+   "mutation": false,
+   "changed": false
+  },
+  "bamboo_radial_gradient:bending_readouts": {
+   "owner": "bamboo_radial_gradient",
+   "object": {
+    "name": "bending_readouts",
+    "scale": "Terminal observation type for the six requested source-defined quantities",
+    "fields": {
+     "E_bar": "Pa",
+     "J3": "N*m**2",
+     "B_g": "N*m**2",
+     "B_h": "N*m**2",
+     "chi": "1",
+     "S_g": "N/m"
+    },
+    "bounds": {
+     "E_bar": [
+      0,
+      "inf"
+     ],
+     "J3": [
+      0,
+      "inf"
+     ],
+     "B_g": [
+      0,
+      "inf"
+     ],
+     "B_h": [
+      0,
+      "inf"
+     ],
+     "chi": [
+      1,
+      "inf"
+     ],
+     "S_g": [
+      0,
+      "inf"
+     ]
+    },
+    "conditions": [
+     "E_bar > 0",
+     "J3 > 0",
+     "B_g > 0",
+     "B_h > 0",
+     "S_g > 0",
+     "B_g == chi*B_h",
+     "ell**3*S_g == c2*B_g"
+    ]
+   },
+   "mutation": false,
+   "changed": false
+  },
+  "plant_phototropism:transportPort:input": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "transportPort:input",
+    "ports": {
+     "e": {
+      "kind": "light_direction",
+      "unit": "1",
+      "dimension": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:transportPort:output": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "transportPort:output",
+    "ports": {
+     "q": {
+      "kind": "auxin_gradient",
+      "unit": "auxin concentration / m",
+      "dimension": [
+       "auxin_gradient"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:growthPort:input": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "growthPort:input",
+    "ports": {
+     "q": {
+      "kind": "auxin_gradient",
+      "unit": "auxin concentration / m",
+      "dimension": [
+       "auxin_gradient"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     },
+     "b_0": {
+      "kind": "growth_strain_gradient",
+      "unit": "1 / m",
+      "dimension": [
+       "-1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:growthPort:output": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "growthPort:output",
+    "ports": {
+     "b": {
+      "kind": "growth_strain_gradient",
+      "unit": "1 / m",
+      "dimension": [
+       "-1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:momentPort:input": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "momentPort:input",
+    "ports": {
+     "b": {
+      "kind": "growth_strain_gradient",
+      "unit": "1 / m",
+      "dimension": [
+       "-1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     },
+     "R": {
+      "kind": "length",
+      "unit": "m",
+      "dimension": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:momentPort:output": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "momentPort:output",
+    "ports": {
+     "k": {
+      "kind": "curvature",
+      "unit": "1 / m",
+      "dimension": [
+       "-1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:anglePort:input": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "anglePort:input",
+    "ports": {
+     "k": {
+      "kind": "curvature",
+      "unit": "1 / m",
+      "dimension": [
+       "-1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     },
+     "theta_0": {
+      "kind": "angle",
+      "unit": "rad",
+      "dimension": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:anglePort:output": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "anglePort:output",
+    "ports": {
+     "theta": {
+      "kind": "angle",
+      "unit": "rad",
+      "dimension": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:horizontalPort:input": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "horizontalPort:input",
+    "ports": {
+     "theta": {
+      "kind": "angle",
+      "unit": "rad",
+      "dimension": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:horizontalPort:output": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "horizontalPort:output",
+    "ports": {
+     "x": {
+      "kind": "position",
+      "unit": "m",
+      "dimension": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:verticalPort:input": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "verticalPort:input",
+    "ports": {
+     "theta": {
+      "kind": "angle",
+      "unit": "rad",
+      "dimension": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:verticalPort:output": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "verticalPort:output",
+    "ports": {
+     "z": {
+      "kind": "position",
+      "unit": "m",
+      "dimension": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:tipPort:input": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "tipPort:input",
+    "ports": {
+     "theta": {
+      "kind": "angle",
+      "unit": "rad",
+      "dimension": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:tipPort:output": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "tipPort:output",
+    "ports": {
+     "y": {
+      "kind": "angle",
+      "unit": "rad",
+      "dimension": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:lightPort:input": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "lightPort:input",
+    "ports": {
+     "x": {
+      "kind": "position",
+      "unit": "m",
+      "dimension": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     },
+     "z": {
+      "kind": "position",
+      "unit": "m",
+      "dimension": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     },
+     "y": {
+      "kind": "angle",
+      "unit": "rad",
+      "dimension": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  },
+  "plant_phototropism:lightPort:output": {
+   "owner": "plant_phototropism",
+   "object": {
+    "name": "lightPort:output",
+    "ports": {
+     "e": {
+      "kind": "light_direction",
+      "unit": "1",
+      "dimension": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "carrier": "Real -> Real",
+      "role": "declared_physical_port",
+      "unit_scale_to_SI": "1"
+     }
+    }
+   },
+   "mutation": false,
+   "changed": false,
+   "source": "repository/examples/compositions/plant_phototropism/physical_ports.json"
+  }
+ },
+ "maps": [
+  {
+   "source": "bamboo_radial_gradient:design_controls",
+   "target": "bamboo_radial_gradient:local_quadratic_profile",
+   "name": "f_profile",
+   "record": {
+    "assignments": {
+     "r_i": "r_i",
+     "r_w": "r_w",
+     "r_o": "r_o",
+     "E_i": "E_i",
+     "E_o": "E_o",
+     "a": "r_w-r_i",
+     "b": "r_o-r_w",
+     "h": "r_o-r_i",
+     "Delta": "E_o-E_i",
+     "E_w": "((r_o-r_w)*E_i+(r_w-r_i)*E_o)/(r_o-r_i)",
+     "q_i": "(E_o-E_i)/((r_w-r_i)*(r_o-r_i))",
+     "q_o": "(E_o-E_i)/((r_o-r_w)*(r_o-r_i))",
+     "W_i0": "E_i/2",
+     "W_i2": "(E_o-E_i)/(2*(r_w-r_i)*(r_o-r_i))",
+     "W_o0": "E_o/2",
+     "W_o2": "(E_o-E_i)/(2*(r_o-r_w)*(r_o-r_i))"
+    }
+   }
+  },
+  {
+   "source": "bamboo_radial_gradient:local_quadratic_profile",
+   "target": "bamboo_radial_gradient:parallel_radial_contributions",
+   "name": "f_region_integrals",
+   "record": {
+    "assignments": {
+     "r_i": "r_i",
+     "r_w": "r_w",
+     "r_o": "r_o",
+     "E_i": "E_i",
+     "E_o": "E_o",
+     "a": "a",
+     "b": "b",
+     "h": "h",
+     "Delta": "Delta",
+     "E_w": "E_w",
+     "q_i": "q_i",
+     "q_o": "q_o",
+     "W_i0": "W_i0",
+     "W_i2": "W_i2",
+     "W_o0": "W_o0",
+     "W_o2": "W_o2",
+     "J1_i": "E_i*(r_i*a+a**2/2)+q_i*(r_i*a**3/3+a**4/4)",
+     "J1_o": "E_w*(r_w*b+b**2/2)+q_o*(2*r_w*b**3/3+5*b**4/12)",
+     "J3_i": "E_i*(r_i**3*a+3*r_i**2*a**2/2+r_i*a**3+a**4/4)+q_i*(r_i**3*a**3/3+3*r_i**2*a**4/4+3*r_i*a**5/5+a**6/6)",
+     "J3_o": "E_w*(r_w**3*b+3*r_w**2*b**2/2+r_w*b**3+b**4/4)+q_o*(2*r_w**3*b**3/3+5*r_w**2*b**4/4+9*r_w*b**5/10+7*b**6/30)",
+     "H_i_over_pi": "W_i0*(r_i**3*a+3*r_i**2*a**2/2+r_i*a**3+a**4/4)+W_i2*(r_i**3*a**3/3+3*r_i**2*a**4/4+3*r_i*a**5/5+a**6/6)",
+     "H_o_over_pi": "(W_o0-W_o2*b**2)*(r_w**3*b+3*r_w**2*b**2/2+r_w*b**3+b**4/4)+W_o2*(2*r_w**3*b**3/3+5*r_w**2*b**4/4+9*r_w*b**5/10+7*b**6/30)"
+    }
+   }
+  },
+  {
+   "source": "bamboo_radial_gradient:parallel_radial_contributions",
+   "target": "bamboo_radial_gradient:integrated_radial_moments",
+   "name": "f_radial_assembly",
+   "record": {
+    "assignments": {
+     "r_i": "r_i",
+     "r_w": "r_w",
+     "r_o": "r_o",
+     "E_i": "E_i",
+     "E_o": "E_o",
+     "a": "a",
+     "b": "b",
+     "h": "h",
+     "Delta": "Delta",
+     "P1": "r_i*a**2/3+a**3/4-r_o*b**2/3+b**3/4",
+     "P3": "r_i**3*a**2/3+3*r_i**2*a**3/4+3*r_i*a**4/5+a**5/6-r_o**3*b**2/3+3*r_o**2*b**3/4-3*r_o*b**4/5+b**5/6",
+     "J1": "J1_i+J1_o",
+     "J3": "J3_i+J3_o",
+     "H_g_over_pi": "H_i_over_pi+H_o_over_pi",
+     "Q_gain": "20*r_i**2*(a**3+4*a**2*b+4*a*b**2+b**3)+r_i*(22*a**4+110*a**3*b+160*a**2*b**2+90*a*b**3+18*b**4)+5*a**5+30*a**4*b+55*a**3*b**2+45*a**2*b**3+18*a*b**4+3*b**5"
+    }
+   }
+  },
+  {
+   "source": "bamboo_radial_gradient:integrated_radial_moments",
+   "target": "bamboo_radial_gradient:matched_section_pair",
+   "name": "f_section_pair",
+   "record": {
+    "assignments": {
+     "r_i": "r_i",
+     "r_w": "r_w",
+     "r_o": "r_o",
+     "E_i": "E_i",
+     "E_o": "E_o",
+     "a": "a",
+     "b": "b",
+     "h": "h",
+     "Delta": "Delta",
+     "P1": "P1",
+     "P3": "P3",
+     "J1": "J1",
+     "J3": "J3",
+     "H_g_over_pi": "H_g_over_pi",
+     "Q_gain": "Q_gain",
+     "D2": "h*(r_o+r_i)",
+     "D4": "h*(r_o+r_i)*(r_o**2+r_i**2)",
+     "R": "r_o**2+r_i**2",
+     "E_bar": "2*J1/(h*(r_o+r_i))",
+     "I_over_pi": "h*(r_o+r_i)*(r_o**2+r_i**2)/4",
+     "A_E_over_pi": "2*J1",
+     "C_E_over_pi": "0*r_o*J1",
+     "B_h_over_pi": "(r_o**2+r_i**2)*J1/2",
+     "H_h_over_pi": "(r_o**2+r_i**2)*J1/4"
+    }
+   }
+  },
+  {
+   "source": "bamboo_radial_gradient:matched_section_pair",
+   "target": "bamboo_radial_gradient:matched_static_test",
+   "name": "f_static_test",
+   "record": {
+    "assignments": {
+     "r_i": "r_i",
+     "r_w": "r_w",
+     "r_o": "r_o",
+     "E_i": "E_i",
+     "E_o": "E_o",
+     "a": "a",
+     "b": "b",
+     "h": "h",
+     "Delta": "Delta",
+     "P1": "P1",
+     "P3": "P3",
+     "J1": "J1",
+     "J3": "J3",
+     "H_g_over_pi": "H_g_over_pi",
+     "Q_gain": "Q_gain",
+     "D2": "D2",
+     "D4": "D4",
+     "R": "R",
+     "E_bar": "E_bar",
+     "I_over_pi": "I_over_pi",
+     "A_E_over_pi": "A_E_over_pi",
+     "C_E_over_pi": "C_E_over_pi",
+     "B_h_over_pi": "B_h_over_pi",
+     "H_h_over_pi": "H_h_over_pi",
+     "K_BC": "1/c2",
+     "C_g_times_pi": "ell**3/(c2*J3)",
+     "C_h_times_pi": "ell**3/(c2*B_h_over_pi)",
+     "H_Fg_times_pi": "ell**3/(2*c2*J3)",
+     "H_Fh_times_pi": "ell**3/(2*c2*B_h_over_pi)",
+     "S_g_over_pi": "c2*J3/ell**3",
+     "S_h_over_pi": "c2*B_h_over_pi/ell**3",
+     "chi": "1+Delta*Q_gain/(60*h*R*J1)"
+    }
+   }
+  },
+  {
+   "source": "bamboo_radial_gradient:matched_static_test",
+   "target": "bamboo_radial_gradient:bending_readouts",
+   "name": "f_readout",
+   "record": {
+    "assignments": {
+     "E_bar": "E_bar",
+     "J3": "J3",
+     "B_g": "pi*J3",
+     "B_h": "pi*B_h_over_pi",
+     "chi": "chi",
+     "S_g": "pi*S_g_over_pi"
+    }
+   }
+  },
+  {
+   "source": "plant_phototropism:transportPort:input",
+   "target": "plant_phototropism:transportPort:output",
+   "name": "transportPort",
+   "record": {
+    "relation": "MoultonPorts.transportPort p T",
+    "reads": [
+     "e"
+    ],
+    "writes": [
+     "q"
+    ]
+   }
+  },
+  {
+   "source": "plant_phototropism:growthPort:input",
+   "target": "plant_phototropism:growthPort:output",
+   "name": "growthPort",
+   "record": {
+    "relation": "MoultonPorts.growthPort p T",
+    "reads": [
+     "q",
+     "b_0"
+    ],
+    "writes": [
+     "b"
+    ]
+   }
+  },
+  {
+   "source": "plant_phototropism:momentPort:input",
+   "target": "plant_phototropism:momentPort:output",
+   "name": "momentPort",
+   "record": {
+    "relation": "MoultonPorts.momentPort p T",
+    "reads": [
+     "b",
+     "R"
+    ],
+    "writes": [
+     "k"
+    ]
+   }
+  },
+  {
+   "source": "plant_phototropism:anglePort:input",
+   "target": "plant_phototropism:anglePort:output",
+   "name": "anglePort",
+   "record": {
+    "relation": "MoultonPorts.anglePort p T",
+    "reads": [
+     "k",
+     "theta_0"
+    ],
+    "writes": [
+     "theta"
+    ]
+   }
+  },
+  {
+   "source": "plant_phototropism:horizontalPort:input",
+   "target": "plant_phototropism:horizontalPort:output",
+   "name": "horizontalPort",
+   "record": {
+    "relation": "MoultonPorts.horizontalPort p T",
+    "reads": [
+     "theta"
+    ],
+    "writes": [
+     "x"
+    ]
+   }
+  },
+  {
+   "source": "plant_phototropism:verticalPort:input",
+   "target": "plant_phototropism:verticalPort:output",
+   "name": "verticalPort",
+   "record": {
+    "relation": "MoultonPorts.verticalPort p T",
+    "reads": [
+     "theta"
+    ],
+    "writes": [
+     "z"
+    ]
+   }
+  },
+  {
+   "source": "plant_phototropism:tipPort:input",
+   "target": "plant_phototropism:tipPort:output",
+   "name": "tipPort",
+   "record": {
+    "relation": "MoultonPorts.tipPort p T",
+    "reads": [
+     "theta"
+    ],
+    "writes": [
+     "y"
+    ]
+   }
+  },
+  {
+   "source": "plant_phototropism:lightPort:input",
+   "target": "plant_phototropism:lightPort:output",
+   "name": "lightPort",
+   "record": {
+    "relation": "MoultonPorts.lightPort p T",
+    "reads": [
+     "x",
+     "z",
+     "y"
+    ],
+    "writes": [
+     "e"
+    ]
+   }
+  }
+ ],
+ "port_wires": [
+  {
+   "source": "plant_phototropism:transportPort:output",
+   "target": "plant_phototropism:growthPort:input",
+   "fields": [
+    "q"
+   ]
+  },
+  {
+   "source": "plant_phototropism:growthPort:output",
+   "target": "plant_phototropism:momentPort:input",
+   "fields": [
+    "b"
+   ]
+  },
+  {
+   "source": "plant_phototropism:momentPort:output",
+   "target": "plant_phototropism:anglePort:input",
+   "fields": [
+    "k"
+   ]
+  },
+  {
+   "source": "plant_phototropism:anglePort:output",
+   "target": "plant_phototropism:horizontalPort:input",
+   "fields": [
+    "theta"
+   ]
+  },
+  {
+   "source": "plant_phototropism:anglePort:output",
+   "target": "plant_phototropism:verticalPort:input",
+   "fields": [
+    "theta"
+   ]
+  },
+  {
+   "source": "plant_phototropism:anglePort:output",
+   "target": "plant_phototropism:tipPort:input",
+   "fields": [
+    "theta"
+   ]
+  },
+  {
+   "source": "plant_phototropism:horizontalPort:output",
+   "target": "plant_phototropism:lightPort:input",
+   "fields": [
+    "x"
+   ]
+  },
+  {
+   "source": "plant_phototropism:verticalPort:output",
+   "target": "plant_phototropism:lightPort:input",
+   "fields": [
+    "z"
+   ]
+  },
+  {
+   "source": "plant_phototropism:tipPort:output",
+   "target": "plant_phototropism:lightPort:input",
+   "fields": [
+    "y"
+   ]
+  },
+  {
+   "source": "plant_phototropism:lightPort:output",
+   "target": "plant_phototropism:transportPort:input",
+   "fields": [
+    "e"
+   ]
+  }
+ ],
+ "incoming": {
+  "bamboo_radial_gradient:design_controls": {
+   "E_i": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "material",
+    "map": "f_profile"
+   },
+   "E_o": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "material",
+    "map": "f_profile"
+   },
+   "r_i": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "geometry",
+    "map": "f_profile"
+   },
+   "r_o": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "geometry",
+    "map": "f_profile"
+   },
+   "r_w": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "geometry",
+    "map": "f_profile"
+   }
+  },
+  "bamboo_radial_gradient:local_quadratic_profile": {
+   "E_i": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "material",
+    "map": "f_region_integrals"
+   },
+   "E_w": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "W_i0": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "W_i2": {
+    "kind": "other: modulus profile quadratic coefficient",
+    "unit": "Pa/m**2",
+    "dimension": [
+     "-3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "W_o0": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "W_o2": {
+    "kind": "other: modulus profile quadratic coefficient",
+    "unit": "Pa/m**2",
+    "dimension": [
+     "-3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "a": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "b": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "q_i": {
+    "kind": "other: modulus profile second derivative",
+    "unit": "Pa/m**2",
+    "dimension": [
+     "-3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "q_o": {
+    "kind": "other: modulus profile second derivative",
+    "unit": "Pa/m**2",
+    "dimension": [
+     "-3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "r_i": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "geometry",
+    "map": "f_region_integrals"
+   },
+   "r_w": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "geometry",
+    "map": "f_region_integrals"
+   }
+  },
+  "bamboo_radial_gradient:parallel_radial_contributions": {
+   "H_i_over_pi": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "H_o_over_pi": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "J1_i": {
+    "kind": "stiffness",
+    "unit": "N",
+    "dimension": [
+     "1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "J1_o": {
+    "kind": "stiffness",
+    "unit": "N",
+    "dimension": [
+     "1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "J3_i": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "J3_o": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "a": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "b": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "r_i": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "geometry",
+    "map": "f_radial_assembly"
+   },
+   "r_o": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "geometry",
+    "map": "f_radial_assembly"
+   }
+  },
+  "bamboo_radial_gradient:integrated_radial_moments": {
+   "J1": {
+    "kind": "stiffness",
+    "unit": "N",
+    "dimension": [
+     "1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   },
+   "h": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   },
+   "r_i": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "geometry",
+    "map": "f_section_pair"
+   },
+   "r_o": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "geometry",
+    "map": "f_section_pair"
+   }
+  },
+  "bamboo_radial_gradient:matched_section_pair": {
+   "B_h_over_pi": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "Delta": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "J1": {
+    "kind": "stiffness",
+    "unit": "N",
+    "dimension": [
+     "1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "J3": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "Q_gain": {
+    "kind": "other: radial geometric moment",
+    "unit": "m**5",
+    "dimension": [
+     "5",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "R": {
+    "kind": "area",
+    "unit": "m**2",
+    "dimension": [
+     "2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "h": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   }
+  },
+  "bamboo_radial_gradient:matched_static_test": {
+   "B_h_over_pi": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_readout"
+   },
+   "J3": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_readout"
+   },
+   "S_g_over_pi": {
+    "kind": "stiffness",
+    "unit": "N/m",
+    "dimension": [
+     "0",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_readout"
+   }
+  },
+  "bamboo_radial_gradient:bending_readouts": {},
+  "plant_phototropism:transportPort:input": {
+   "e": {
+    "kind": "light_direction",
+    "unit": "1",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "transportPort"
+   }
+  },
+  "plant_phototropism:transportPort:output": {},
+  "plant_phototropism:growthPort:input": {
+   "q": {
+    "kind": "auxin_gradient",
+    "unit": "auxin concentration / m",
+    "dimension": [
+     "auxin_gradient"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "growthPort"
+   },
+   "b_0": {
+    "kind": "growth_strain_gradient",
+    "unit": "1 / m",
+    "dimension": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "growthPort"
+   }
+  },
+  "plant_phototropism:growthPort:output": {},
+  "plant_phototropism:momentPort:input": {
+   "b": {
+    "kind": "growth_strain_gradient",
+    "unit": "1 / m",
+    "dimension": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "momentPort"
+   },
+   "R": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "momentPort"
+   }
+  },
+  "plant_phototropism:momentPort:output": {},
+  "plant_phototropism:anglePort:input": {
+   "k": {
+    "kind": "curvature",
+    "unit": "1 / m",
+    "dimension": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "anglePort"
+   },
+   "theta_0": {
+    "kind": "angle",
+    "unit": "rad",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "anglePort"
+   }
+  },
+  "plant_phototropism:anglePort:output": {},
+  "plant_phototropism:horizontalPort:input": {
+   "theta": {
+    "kind": "angle",
+    "unit": "rad",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "horizontalPort"
+   }
+  },
+  "plant_phototropism:horizontalPort:output": {},
+  "plant_phototropism:verticalPort:input": {
+   "theta": {
+    "kind": "angle",
+    "unit": "rad",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "verticalPort"
+   }
+  },
+  "plant_phototropism:verticalPort:output": {},
+  "plant_phototropism:tipPort:input": {
+   "theta": {
+    "kind": "angle",
+    "unit": "rad",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "tipPort"
+   }
+  },
+  "plant_phototropism:tipPort:output": {},
+  "plant_phototropism:lightPort:input": {
+   "x": {
+    "kind": "position",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "lightPort"
+   },
+   "z": {
+    "kind": "position",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "lightPort"
+   },
+   "y": {
+    "kind": "angle",
+    "unit": "rad",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "lightPort"
+   }
+  },
+  "plant_phototropism:lightPort:output": {}
+ },
+ "outgoing": {
+  "bamboo_radial_gradient:design_controls": {},
+  "bamboo_radial_gradient:local_quadratic_profile": {
+   "Delta": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   },
+   "E_w": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   },
+   "W_i0": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   },
+   "W_i2": {
+    "kind": "other: modulus profile quadratic coefficient",
+    "unit": "Pa/m**2",
+    "dimension": [
+     "-3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   },
+   "W_o0": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   },
+   "W_o2": {
+    "kind": "other: modulus profile quadratic coefficient",
+    "unit": "Pa/m**2",
+    "dimension": [
+     "-3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   },
+   "a": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   },
+   "b": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   },
+   "h": {
+    "kind": "length",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   },
+   "q_i": {
+    "kind": "other: modulus profile second derivative",
+    "unit": "Pa/m**2",
+    "dimension": [
+     "-3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   },
+   "q_o": {
+    "kind": "other: modulus profile second derivative",
+    "unit": "Pa/m**2",
+    "dimension": [
+     "-3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_profile"
+   }
+  },
+  "bamboo_radial_gradient:parallel_radial_contributions": {
+   "H_i_over_pi": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "H_o_over_pi": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "J1_i": {
+    "kind": "stiffness",
+    "unit": "N",
+    "dimension": [
+     "1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "J1_o": {
+    "kind": "stiffness",
+    "unit": "N",
+    "dimension": [
+     "1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "J3_i": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   },
+   "J3_o": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_region_integrals"
+   }
+  },
+  "bamboo_radial_gradient:integrated_radial_moments": {
+   "H_g_over_pi": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "J1": {
+    "kind": "stiffness",
+    "unit": "N",
+    "dimension": [
+     "1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "J3": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "P1": {
+    "kind": "other: radial geometric moment",
+    "unit": "m**3",
+    "dimension": [
+     "3",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "P3": {
+    "kind": "other: radial geometric moment",
+    "unit": "m**5",
+    "dimension": [
+     "5",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   },
+   "Q_gain": {
+    "kind": "other: radial geometric moment",
+    "unit": "m**5",
+    "dimension": [
+     "5",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_radial_assembly"
+   }
+  },
+  "bamboo_radial_gradient:matched_section_pair": {
+   "A_E_over_pi": {
+    "kind": "stiffness",
+    "unit": "N",
+    "dimension": [
+     "1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   },
+   "B_h_over_pi": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   },
+   "C_E_over_pi": {
+    "kind": "stiffness",
+    "unit": "N*m",
+    "dimension": [
+     "2",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   },
+   "D2": {
+    "kind": "area",
+    "unit": "m**2",
+    "dimension": [
+     "2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   },
+   "D4": {
+    "kind": "other: second moment of area",
+    "unit": "m**4",
+    "dimension": [
+     "4",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   },
+   "E_bar": {
+    "kind": "elastic_modulus",
+    "unit": "Pa",
+    "dimension": [
+     "-1",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   },
+   "H_h_over_pi": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   },
+   "I_over_pi": {
+    "kind": "other: second moment of area",
+    "unit": "m**4",
+    "dimension": [
+     "4",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   },
+   "R": {
+    "kind": "area",
+    "unit": "m**2",
+    "dimension": [
+     "2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_section_pair"
+   }
+  },
+  "bamboo_radial_gradient:matched_static_test": {
+   "C_g_times_pi": {
+    "kind": "compliance",
+    "unit": "m/N",
+    "dimension": [
+     "0",
+     "-1",
+     "2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "C_h_times_pi": {
+    "kind": "compliance",
+    "unit": "m/N",
+    "dimension": [
+     "0",
+     "-1",
+     "2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "H_Fg_times_pi": {
+    "kind": "compliance",
+    "unit": "m/N",
+    "dimension": [
+     "0",
+     "-1",
+     "2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "H_Fh_times_pi": {
+    "kind": "compliance",
+    "unit": "m/N",
+    "dimension": [
+     "0",
+     "-1",
+     "2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "K_BC": {
+    "kind": "ratio",
+    "unit": "1",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "S_g_over_pi": {
+    "kind": "stiffness",
+    "unit": "N/m",
+    "dimension": [
+     "0",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "S_h_over_pi": {
+    "kind": "stiffness",
+    "unit": "N/m",
+    "dimension": [
+     "0",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   },
+   "chi": {
+    "kind": "ratio",
+    "unit": "1",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_static_test"
+   }
+  },
+  "bamboo_radial_gradient:bending_readouts": {
+   "B_g": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_readout"
+   },
+   "B_h": {
+    "kind": "stiffness",
+    "unit": "N*m**2",
+    "dimension": [
+     "3",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_readout"
+   },
+   "S_g": {
+    "kind": "stiffness",
+    "unit": "N/m",
+    "dimension": [
+     "0",
+     "1",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real",
+    "role": null,
+    "map": "f_readout"
+   }
+  },
+  "plant_phototropism:transportPort:input": {},
+  "plant_phototropism:transportPort:output": {
+   "q": {
+    "kind": "auxin_gradient",
+    "unit": "auxin concentration / m",
+    "dimension": [
+     "auxin_gradient"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "transportPort"
+   }
+  },
+  "plant_phototropism:growthPort:input": {},
+  "plant_phototropism:growthPort:output": {
+   "b": {
+    "kind": "growth_strain_gradient",
+    "unit": "1 / m",
+    "dimension": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "growthPort"
+   }
+  },
+  "plant_phototropism:momentPort:input": {},
+  "plant_phototropism:momentPort:output": {
+   "k": {
+    "kind": "curvature",
+    "unit": "1 / m",
+    "dimension": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "momentPort"
+   }
+  },
+  "plant_phototropism:anglePort:input": {},
+  "plant_phototropism:anglePort:output": {
+   "theta": {
+    "kind": "angle",
+    "unit": "rad",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "anglePort"
+   }
+  },
+  "plant_phototropism:horizontalPort:input": {},
+  "plant_phototropism:horizontalPort:output": {
+   "x": {
+    "kind": "position",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "horizontalPort"
+   }
+  },
+  "plant_phototropism:verticalPort:input": {},
+  "plant_phototropism:verticalPort:output": {
+   "z": {
+    "kind": "position",
+    "unit": "m",
+    "dimension": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "verticalPort"
+   }
+  },
+  "plant_phototropism:tipPort:input": {},
+  "plant_phototropism:tipPort:output": {
+   "y": {
+    "kind": "angle",
+    "unit": "rad",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "tipPort"
+   }
+  },
+  "plant_phototropism:lightPort:input": {},
+  "plant_phototropism:lightPort:output": {
+   "e": {
+    "kind": "light_direction",
+    "unit": "1",
+    "dimension": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "carrier": "Real -> Real",
+    "role": "declared_physical_port",
+    "unit_scale_to_SI": "1",
+    "map": "lightPort"
+   }
+  }
+ }
+}

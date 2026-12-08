@@ -1,0 +1,51 @@
+name: Verify FormalGen Mechanisms (Lean 4.12)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install sympy==1.14.0 numpy==2.4.6 matplotlib==3.11.2 networkx==3.6.1 z3-solver==5.1.0.0
+          pip install --no-deps -e .
+
+      - name: Install elan & pinned Lean 4.12.0 toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean/lean-toolchain)"
+
+      - name: Cache Lean mathlib build
+        uses: actions/cache@v4
+        with:
+          path: |
+            lean/.lake
+          key: lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.lean', 'lean/*.lean') }}
+          restore-keys: |
+            lean-${{ runner.os }}-
+
+      - name: Fetch mathlib oleans & build FormalGen Lean library
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build
+
+      - name: Run deterministic Lean 4.12 + axiom audit on registry
+        run: |
+          python scripts/verify_registry.py --strict

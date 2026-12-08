@@ -1,0 +1,3610 @@
+{
+  "objects": [
+    {
+      "name": "snapshot_controls",
+      "scale": "Inherited unloaded phototropic snapshot port and independently certified mechanical interface inputs",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "25*a**2*eta**2*Theta_A**2 >= l_u**2"
+      ]
+    },
+    {
+      "name": "tendon_product",
+      "scale": "Ideal opposing offset tendons, with identity carries of the snapshot and accessibility inputs",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_L_plus": "m",
+        "Delta_L_minus": "m",
+        "Delta_q": "m"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_L_plus": [
+          "-inf",
+          "inf"
+        ],
+        "Delta_L_minus": [
+          "-inf",
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "25*a**2*eta**2*Theta_A**2 >= l_u**2",
+        "Delta_L_plus == a*Theta_A",
+        "Delta_L_minus == -a*Theta_A",
+        "Delta_q == Delta_L_plus-Delta_L_minus"
+      ]
+    },
+    {
+      "name": "stroke_endpoint_product",
+      "scale": "Displacement transmission and the two restrained orientations of the fixed reinforcement units",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_q": "m",
+        "x": "m",
+        "Delta_L_R": "m",
+        "c_D": "1",
+        "s_D": "1",
+        "c_A": "1",
+        "s_A": "1",
+        "p_z_D": "m",
+        "p_h_D": "m",
+        "p_z_A": "m",
+        "p_h_A": "m"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ],
+        "x": [
+          0,
+          "inf"
+        ],
+        "Delta_L_R": [
+          0,
+          "inf"
+        ],
+        "c_D": [
+          0,
+          1
+        ],
+        "s_D": [
+          0,
+          1
+        ],
+        "c_A": [
+          1,
+          1
+        ],
+        "s_A": [
+          0,
+          0
+        ],
+        "p_z_D": [
+          0,
+          "inf"
+        ],
+        "p_h_D": [
+          0,
+          "inf"
+        ],
+        "p_z_A": [
+          0,
+          "inf"
+        ],
+        "p_h_A": [
+          0,
+          0
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "Delta_q == 2*a*Theta_A",
+        "x**2 == eta**2*Delta_q**2",
+        "5*Delta_L_R == 2*l_u",
+        "Delta_L_R > 0",
+        "x >= Delta_L_R",
+        "5*c_D == 3",
+        "5*s_D == 4",
+        "c_D > 0",
+        "s_D >= 0",
+        "c_D**2+s_D**2 == 1",
+        "c_A == 1",
+        "s_A == 0",
+        "c_A**2+s_A**2 == 1",
+        "p_z_D == l_u*c_D",
+        "p_h_D == l_u*s_D",
+        "p_z_A == l_u*c_A",
+        "p_h_A == l_u*s_A",
+        "p_z_D**2+p_h_D**2 == l_u**2",
+        "p_z_A**2+p_h_A**2 == l_u**2",
+        "Delta_L_R == p_z_A-p_z_D"
+      ]
+    },
+    {
+      "name": "rotated_lamina_product",
+      "scale": "Principal plane-stress material law, isotropic matrix law, and both signed reinforcement-family rotations",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_q": "m",
+        "x": "m",
+        "Delta_L_R": "m",
+        "c_D": "1",
+        "s_D": "1",
+        "c_A": "1",
+        "s_A": "1",
+        "E1_layer": "Pa",
+        "E2_layer": "Pa",
+        "nu12_layer": "1",
+        "nu21_layer": "1",
+        "M11": "Pa",
+        "M12": "Pa",
+        "M22": "Pa",
+        "M66": "Pa",
+        "Qb11_D": "Pa",
+        "Qb12_D": "Pa",
+        "Qb22_D": "Pa",
+        "Qb16_D": "Pa",
+        "Qb26_D": "Pa",
+        "Qb66_D": "Pa",
+        "Qb16_minus_D": "Pa",
+        "Qb26_minus_D": "Pa",
+        "Qb11_A": "Pa",
+        "Qb12_A": "Pa",
+        "Qb22_A": "Pa",
+        "Qb16_A": "Pa",
+        "Qb26_A": "Pa",
+        "Qb66_A": "Pa",
+        "Qb16_minus_A": "Pa",
+        "Qb26_minus_A": "Pa"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ],
+        "x": [
+          0,
+          "inf"
+        ],
+        "Delta_L_R": [
+          0,
+          "inf"
+        ],
+        "c_D": [
+          0,
+          1
+        ],
+        "s_D": [
+          0,
+          1
+        ],
+        "c_A": [
+          1,
+          1
+        ],
+        "s_A": [
+          0,
+          0
+        ],
+        "E1_layer": [
+          0,
+          "inf"
+        ],
+        "E2_layer": [
+          0,
+          "inf"
+        ],
+        "nu12_layer": [
+          0,
+          "inf"
+        ],
+        "nu21_layer": [
+          0,
+          "inf"
+        ],
+        "M11": [
+          0,
+          "inf"
+        ],
+        "M12": [
+          0,
+          "inf"
+        ],
+        "M22": [
+          0,
+          "inf"
+        ],
+        "M66": [
+          0,
+          "inf"
+        ],
+        "Qb11_D": [
+          0,
+          "inf"
+        ],
+        "Qb12_D": [
+          0,
+          "inf"
+        ],
+        "Qb22_D": [
+          0,
+          "inf"
+        ],
+        "Qb16_D": [
+          "-inf",
+          "inf"
+        ],
+        "Qb26_D": [
+          "-inf",
+          "inf"
+        ],
+        "Qb66_D": [
+          0,
+          "inf"
+        ],
+        "Qb16_minus_D": [
+          "-inf",
+          "inf"
+        ],
+        "Qb26_minus_D": [
+          "-inf",
+          "inf"
+        ],
+        "Qb11_A": [
+          0,
+          "inf"
+        ],
+        "Qb12_A": [
+          0,
+          "inf"
+        ],
+        "Qb22_A": [
+          0,
+          "inf"
+        ],
+        "Qb16_A": [
+          0,
+          0
+        ],
+        "Qb26_A": [
+          0,
+          0
+        ],
+        "Qb66_A": [
+          0,
+          "inf"
+        ],
+        "Qb16_minus_A": [
+          0,
+          0
+        ],
+        "Qb26_minus_A": [
+          0,
+          0
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "Delta_q == 2*a*Theta_A",
+        "x**2 == eta**2*Delta_q**2",
+        "5*Delta_L_R == 2*l_u",
+        "x >= Delta_L_R",
+        "5*c_D == 3",
+        "5*s_D == 4",
+        "c_D**2+s_D**2 == 1",
+        "c_A == 1",
+        "s_A == 0",
+        "c_A**2+s_A**2 == 1",
+        "nu12_layer*Q22 == Q12",
+        "nu21_layer*Q11 == Q12",
+        "E1_layer*Q22 == Q11*Q22-Q12**2",
+        "E2_layer*Q11 == Q11*Q22-Q12**2",
+        "E1_layer > 0",
+        "E2_layer > 0",
+        "nu12_layer*nu21_layer < 1",
+        "Q11*(1-nu12_layer*nu21_layer) == E1_layer",
+        "Q22*(1-nu12_layer*nu21_layer) == E2_layer",
+        "Q12*(1-nu12_layer*nu21_layer) == nu12_layer*E2_layer",
+        "(1-nu_m**2)*M11 == E_m",
+        "M22 == M11",
+        "M12 == nu_m*M22",
+        "2*(1+nu_m)*M66 == E_m",
+        "Qb11_D == Q11*c_D**4+2*(Q12+2*Q66)*s_D**2*c_D**2+Q22*s_D**4",
+        "Qb22_D == Q11*s_D**4+2*(Q12+2*Q66)*s_D**2*c_D**2+Q22*c_D**4",
+        "Qb12_D == (Q11+Q22-4*Q66)*s_D**2*c_D**2+Q12*(s_D**4+c_D**4)",
+        "Qb16_D == (Q11-Q12-2*Q66)*s_D*c_D**3+(Q12-Q22+2*Q66)*s_D**3*c_D",
+        "Qb26_D == (Q11-Q12-2*Q66)*s_D**3*c_D+(Q12-Q22+2*Q66)*s_D*c_D**3",
+        "Qb66_D == (Q11+Q22-2*Q12-2*Q66)*s_D**2*c_D**2+Q66*(s_D**4+c_D**4)",
+        "Qb16_minus_D == -Qb16_D",
+        "Qb26_minus_D == -Qb26_D",
+        "Qb11_A == Q11",
+        "Qb12_A == Q12",
+        "Qb22_A == Q22",
+        "Qb16_A == 0",
+        "Qb26_A == 0",
+        "Qb66_A == Q66",
+        "Qb16_minus_A == -Qb16_A",
+        "Qb26_minus_A == -Qb26_A",
+        "Qb12_D == nu_m*Qb22_D",
+        "Qb12_A == nu_m*Qb22_A",
+        "Qb22_D > 0",
+        "Qb22_A > 0",
+        "Qb66_D > 0",
+        "Qb66_A > 0",
+        "Qb11_D*Qb22_D > Qb12_D**2",
+        "Qb11_A*Qb22_A > Qb12_A**2"
+      ]
+    },
+    {
+      "name": "balanced_wall_product",
+      "scale": "Parallel matrix and equal plus/minus reinforcement families sharing in-plane strain; finite affine stiffness kernels",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_q": "m",
+        "x": "m",
+        "Delta_L_R": "m",
+        "Qb11_D": "Pa",
+        "Qb12_D": "Pa",
+        "Qb22_D": "Pa",
+        "Qb11_A": "Pa",
+        "Qb12_A": "Pa",
+        "Qb22_A": "Pa",
+        "M11": "Pa",
+        "M12": "Pa",
+        "M22": "Pa",
+        "M66": "Pa",
+        "Av11_D": "Pa",
+        "Av12_D": "Pa",
+        "Av22_D": "Pa",
+        "Av66_D": "Pa",
+        "Av11_A": "Pa",
+        "Av12_A": "Pa",
+        "Av22_A": "Pa",
+        "Av66_A": "Pa",
+        "A16_D": "Pa",
+        "A26_D": "Pa",
+        "A16_A": "Pa",
+        "A26_A": "Pa"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ],
+        "x": [
+          0,
+          "inf"
+        ],
+        "Delta_L_R": [
+          0,
+          "inf"
+        ],
+        "Qb11_D": [
+          0,
+          "inf"
+        ],
+        "Qb12_D": [
+          0,
+          "inf"
+        ],
+        "Qb22_D": [
+          0,
+          "inf"
+        ],
+        "Qb11_A": [
+          0,
+          "inf"
+        ],
+        "Qb12_A": [
+          0,
+          "inf"
+        ],
+        "Qb22_A": [
+          0,
+          "inf"
+        ],
+        "M11": [
+          0,
+          "inf"
+        ],
+        "M12": [
+          0,
+          "inf"
+        ],
+        "M22": [
+          0,
+          "inf"
+        ],
+        "M66": [
+          0,
+          "inf"
+        ],
+        "Av11_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av66_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av11_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av66_A": [
+          "-inf",
+          "inf"
+        ],
+        "A16_D": [
+          0,
+          0
+        ],
+        "A26_D": [
+          0,
+          0
+        ],
+        "A16_A": [
+          0,
+          0
+        ],
+        "A26_A": [
+          0,
+          0
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "Delta_q == 2*a*Theta_A",
+        "x**2 == eta**2*Delta_q**2",
+        "5*Delta_L_R == 2*l_u",
+        "x >= Delta_L_R",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22",
+        "625*Qb22_D == 256*Q11+288*(Q12+2*Q66)+81*Q22",
+        "625*Qb12_D == 144*(Q11+Q22-4*Q66)+337*Q12",
+        "Qb11_A == Q11",
+        "Qb12_A == Q12",
+        "Qb22_A == Q22",
+        "(1-nu_m**2)*M11 == E_m",
+        "M22 == M11",
+        "M12 == nu_m*M22",
+        "2*(1+nu_m)*M66 == E_m",
+        "Av11_D == Qb11_D-M11",
+        "Av12_D == Qb12_D-M12",
+        "Av22_D == Qb22_D-M22",
+        "625*(Av66_D+M66) == 144*(Q11+Q22-2*Q12-2*Q66)+337*Q66",
+        "Av11_A == Qb11_A-M11",
+        "Av12_A == Qb12_A-M12",
+        "Av22_A == Qb22_A-M22",
+        "Av66_A == Q66-M66",
+        "A16_D == 0",
+        "A26_D == 0",
+        "A16_A == 0",
+        "A26_A == 0",
+        "Av12_D == nu_m*Av22_D",
+        "Av12_A == nu_m*Av22_A",
+        "M22+V_o*Av22_D > 0",
+        "M22+V_o*Av22_A > 0",
+        "M66+V_o*Av66_D > 0",
+        "M66+V_o*Av66_A > 0",
+        "(M11+V_o*Av11_D)*(M22+V_o*Av22_D) > (M12+V_o*Av12_D)**2",
+        "(M11+V_o*Av11_A)*(M22+V_o*Av22_A) > (M12+V_o*Av12_A)**2"
+      ]
+    },
+    {
+      "name": "relaxed_wall_product",
+      "scale": "Zero-hoop-resultant reduction, outer-wall stiffness entries, and the two induced Parent-B material controls",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_q": "m",
+        "x": "m",
+        "Delta_L_R": "m",
+        "Qb11_D": "Pa",
+        "Qb12_D": "Pa",
+        "Qb22_D": "Pa",
+        "Qb11_A": "Pa",
+        "Qb12_A": "Pa",
+        "Qb22_A": "Pa",
+        "M11": "Pa",
+        "M12": "Pa",
+        "M22": "Pa",
+        "Av11_D": "Pa",
+        "Av12_D": "Pa",
+        "Av22_D": "Pa",
+        "Av11_A": "Pa",
+        "Av12_A": "Pa",
+        "Av22_A": "Pa",
+        "A11_D": "Pa",
+        "A12_D": "Pa",
+        "A22_D": "Pa",
+        "A11_A": "Pa",
+        "A12_A": "Pa",
+        "A22_A": "Pa",
+        "E_L_D": "Pa",
+        "E_L_A": "Pa",
+        "E_i": "Pa",
+        "E_o_D": "Pa",
+        "E_o_A": "Pa",
+        "Delta_D": "Pa",
+        "Delta_A": "Pa"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ],
+        "x": [
+          0,
+          "inf"
+        ],
+        "Delta_L_R": [
+          0,
+          "inf"
+        ],
+        "Qb11_D": [
+          0,
+          "inf"
+        ],
+        "Qb12_D": [
+          0,
+          "inf"
+        ],
+        "Qb22_D": [
+          0,
+          "inf"
+        ],
+        "Qb11_A": [
+          0,
+          "inf"
+        ],
+        "Qb12_A": [
+          0,
+          "inf"
+        ],
+        "Qb22_A": [
+          0,
+          "inf"
+        ],
+        "M11": [
+          0,
+          "inf"
+        ],
+        "M12": [
+          0,
+          "inf"
+        ],
+        "M22": [
+          0,
+          "inf"
+        ],
+        "Av11_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av11_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_A": [
+          "-inf",
+          "inf"
+        ],
+        "A11_D": [
+          0,
+          "inf"
+        ],
+        "A12_D": [
+          0,
+          "inf"
+        ],
+        "A22_D": [
+          0,
+          "inf"
+        ],
+        "A11_A": [
+          0,
+          "inf"
+        ],
+        "A12_A": [
+          0,
+          "inf"
+        ],
+        "A22_A": [
+          0,
+          "inf"
+        ],
+        "E_L_D": [
+          0,
+          "inf"
+        ],
+        "E_L_A": [
+          0,
+          "inf"
+        ],
+        "E_i": [
+          0,
+          "inf"
+        ],
+        "E_o_D": [
+          0,
+          "inf"
+        ],
+        "E_o_A": [
+          0,
+          "inf"
+        ],
+        "Delta_D": [
+          0,
+          "inf"
+        ],
+        "Delta_A": [
+          0,
+          "inf"
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "Delta_q == 2*a*Theta_A",
+        "x**2 == eta**2*Delta_q**2",
+        "5*Delta_L_R == 2*l_u",
+        "x >= Delta_L_R",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22",
+        "625*Qb22_D == 256*Q11+288*(Q12+2*Q66)+81*Q22",
+        "625*Qb12_D == 144*(Q11+Q22-4*Q66)+337*Q12",
+        "Qb11_A == Q11",
+        "Qb12_A == Q12",
+        "Qb22_A == Q22",
+        "(1-nu_m**2)*M11 == E_m",
+        "M22 == M11",
+        "M12 == nu_m*M22",
+        "Av11_D == Qb11_D-M11",
+        "Av12_D == Qb12_D-M12",
+        "Av22_D == Qb22_D-M22",
+        "Av11_A == Qb11_A-M11",
+        "Av12_A == Qb12_A-M12",
+        "Av22_A == Qb22_A-M22",
+        "A11_D == M11+V_o*Av11_D",
+        "A12_D == M12+V_o*Av12_D",
+        "A22_D == M22+V_o*Av22_D",
+        "A11_A == M11+V_o*Av11_A",
+        "A12_A == M12+V_o*Av12_A",
+        "A22_A == M22+V_o*Av22_A",
+        "Qb12_D == nu_m*Qb22_D",
+        "Qb12_A == nu_m*Qb22_A",
+        "A12_D == nu_m*A22_D",
+        "A12_A == nu_m*A22_A",
+        "Qb22_D > 0",
+        "Qb22_A > 0",
+        "A22_D > 0",
+        "A22_A > 0",
+        "E_L_D*Qb22_D == Qb11_D*Qb22_D-Qb12_D**2",
+        "E_L_A*Qb22_A == Qb11_A*Qb22_A-Qb12_A**2",
+        "E_L_D == Qb11_D-nu_m**2*Qb22_D",
+        "E_L_A == Qb11_A-nu_m**2*Qb22_A",
+        "E_i == E_m",
+        "E_o_D*A22_D == A11_D*A22_D-A12_D**2",
+        "E_o_A*A22_A == A11_A*A22_A-A12_A**2",
+        "E_o_D == E_m+V_o*(E_L_D-E_m)",
+        "E_o_A == E_m+V_o*(E_L_A-E_m)",
+        "Delta_D == E_o_D-E_i",
+        "Delta_A == E_o_A-E_i",
+        "E_L_D >= E_m",
+        "E_L_A > E_L_D",
+        "E_o_D >= E_i",
+        "E_o_A > E_o_D"
+      ]
+    },
+    {
+      "name": "matched_radial_product",
+      "scale": "Both endpoint wall profiles, fixed geometry-only reinforcement placement, and local stress/energy polynomial kernels",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_q": "m",
+        "x": "m",
+        "Delta_L_R": "m",
+        "Qb11_D": "Pa",
+        "Qb12_D": "Pa",
+        "Qb22_D": "Pa",
+        "Qb11_A": "Pa",
+        "Qb12_A": "Pa",
+        "Qb22_A": "Pa",
+        "M11": "Pa",
+        "M12": "Pa",
+        "M22": "Pa",
+        "Av11_D": "Pa",
+        "Av12_D": "Pa",
+        "Av22_D": "Pa",
+        "Av11_A": "Pa",
+        "Av12_A": "Pa",
+        "Av22_A": "Pa",
+        "A11_D": "Pa",
+        "A12_D": "Pa",
+        "A22_D": "Pa",
+        "A11_A": "Pa",
+        "A12_A": "Pa",
+        "A22_A": "Pa",
+        "E_i": "Pa",
+        "E_o_D": "Pa",
+        "E_o_A": "Pa",
+        "Delta_D": "Pa",
+        "Delta_A": "Pa",
+        "d_i": "m",
+        "d_o": "m",
+        "h": "m",
+        "g_i2": "1/m**2",
+        "g_o2": "1/m**2",
+        "E_w_D": "Pa",
+        "E_w_A": "Pa",
+        "q_i_D": "Pa/m**2",
+        "q_o_D": "Pa/m**2",
+        "q_i_A": "Pa/m**2",
+        "q_o_A": "Pa/m**2",
+        "W_i0": "Pa",
+        "W_i2_D": "Pa/m**2",
+        "W_o0_D": "Pa",
+        "W_o2_D": "Pa/m**2",
+        "W_i2_A": "Pa/m**2",
+        "W_o0_A": "Pa",
+        "W_o2_A": "Pa/m**2"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ],
+        "x": [
+          0,
+          "inf"
+        ],
+        "Delta_L_R": [
+          0,
+          "inf"
+        ],
+        "Qb11_D": [
+          0,
+          "inf"
+        ],
+        "Qb12_D": [
+          0,
+          "inf"
+        ],
+        "Qb22_D": [
+          0,
+          "inf"
+        ],
+        "Qb11_A": [
+          0,
+          "inf"
+        ],
+        "Qb12_A": [
+          0,
+          "inf"
+        ],
+        "Qb22_A": [
+          0,
+          "inf"
+        ],
+        "M11": [
+          0,
+          "inf"
+        ],
+        "M12": [
+          0,
+          "inf"
+        ],
+        "M22": [
+          0,
+          "inf"
+        ],
+        "Av11_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av11_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_A": [
+          "-inf",
+          "inf"
+        ],
+        "A11_D": [
+          0,
+          "inf"
+        ],
+        "A12_D": [
+          0,
+          "inf"
+        ],
+        "A22_D": [
+          0,
+          "inf"
+        ],
+        "A11_A": [
+          0,
+          "inf"
+        ],
+        "A12_A": [
+          0,
+          "inf"
+        ],
+        "A22_A": [
+          0,
+          "inf"
+        ],
+        "E_i": [
+          0,
+          "inf"
+        ],
+        "E_o_D": [
+          0,
+          "inf"
+        ],
+        "E_o_A": [
+          0,
+          "inf"
+        ],
+        "Delta_D": [
+          0,
+          "inf"
+        ],
+        "Delta_A": [
+          0,
+          "inf"
+        ],
+        "d_i": [
+          0,
+          "inf"
+        ],
+        "d_o": [
+          0,
+          "inf"
+        ],
+        "h": [
+          0,
+          "inf"
+        ],
+        "g_i2": [
+          0,
+          "inf"
+        ],
+        "g_o2": [
+          0,
+          "inf"
+        ],
+        "E_w_D": [
+          0,
+          "inf"
+        ],
+        "E_w_A": [
+          0,
+          "inf"
+        ],
+        "q_i_D": [
+          0,
+          "inf"
+        ],
+        "q_o_D": [
+          0,
+          "inf"
+        ],
+        "q_i_A": [
+          0,
+          "inf"
+        ],
+        "q_o_A": [
+          0,
+          "inf"
+        ],
+        "W_i0": [
+          0,
+          "inf"
+        ],
+        "W_i2_D": [
+          0,
+          "inf"
+        ],
+        "W_o0_D": [
+          0,
+          "inf"
+        ],
+        "W_o2_D": [
+          0,
+          "inf"
+        ],
+        "W_i2_A": [
+          0,
+          "inf"
+        ],
+        "W_o0_A": [
+          0,
+          "inf"
+        ],
+        "W_o2_A": [
+          0,
+          "inf"
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "Delta_q == 2*a*Theta_A",
+        "x**2 == eta**2*Delta_q**2",
+        "5*Delta_L_R == 2*l_u",
+        "x >= Delta_L_R",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22",
+        "625*Qb22_D == 256*Q11+288*(Q12+2*Q66)+81*Q22",
+        "625*Qb12_D == 144*(Q11+Q22-4*Q66)+337*Q12",
+        "Qb11_A == Q11",
+        "Qb12_A == Q12",
+        "Qb22_A == Q22",
+        "(1-nu_m**2)*M11 == E_m",
+        "M22 == M11",
+        "M12 == nu_m*M22",
+        "Av11_D == Qb11_D-M11",
+        "Av12_D == Qb12_D-M12",
+        "Av22_D == Qb22_D-M22",
+        "Av11_A == Qb11_A-M11",
+        "Av12_A == Qb12_A-M12",
+        "Av22_A == Qb22_A-M22",
+        "A11_D == M11+V_o*Av11_D",
+        "A12_D == M12+V_o*Av12_D",
+        "A22_D == M22+V_o*Av22_D",
+        "A11_A == M11+V_o*Av11_A",
+        "A12_A == M12+V_o*Av12_A",
+        "A22_A == M22+V_o*Av22_A",
+        "A12_D == nu_m*A22_D",
+        "A12_A == nu_m*A22_A",
+        "A22_D > 0",
+        "A22_A > 0",
+        "E_i == E_m",
+        "E_o_D*A22_D == A11_D*A22_D-A12_D**2",
+        "E_o_A*A22_A == A11_A*A22_A-A12_A**2",
+        "Delta_D == E_o_D-E_i",
+        "Delta_A == E_o_A-E_i",
+        "E_o_D >= E_i",
+        "E_o_A > E_o_D",
+        "d_i == r_w-r_i",
+        "d_o == r_o-r_w",
+        "h == d_i+d_o",
+        "d_i > 0",
+        "d_o > 0",
+        "h > 0",
+        "d_i*h*g_i2 == 1",
+        "d_o*h*g_o2 == 1",
+        "q_i_D == Delta_D*g_i2",
+        "q_o_D == Delta_D*g_o2",
+        "q_i_A == Delta_A*g_i2",
+        "q_o_A == Delta_A*g_o2",
+        "h*E_w_D == d_o*E_i+d_i*E_o_D",
+        "h*E_w_A == d_o*E_i+d_i*E_o_A",
+        "E_w_D == E_i+q_i_D*d_i**2",
+        "E_w_D == E_o_D-q_o_D*d_o**2",
+        "E_w_A == E_i+q_i_A*d_i**2",
+        "E_w_A == E_o_A-q_o_A*d_o**2",
+        "q_i_D*d_i == q_o_D*d_o",
+        "q_i_A*d_i == q_o_A*d_o",
+        "2*W_i0 == E_i",
+        "2*W_i2_D == q_i_D",
+        "2*W_o0_D == E_o_D",
+        "2*W_o2_D == q_o_D",
+        "2*W_i2_A == q_i_A",
+        "2*W_o0_A == E_o_A",
+        "2*W_o2_A == q_o_A"
+      ]
+    },
+    {
+      "name": "radial_contribution_product",
+      "scale": "Product of exact inner and outer spatial contributions to axial rigidity, bending rigidity, and bending energy, separately for D and A",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_q": "m",
+        "x": "m",
+        "Delta_L_R": "m",
+        "Qb11_D": "Pa",
+        "Qb12_D": "Pa",
+        "Qb22_D": "Pa",
+        "Qb11_A": "Pa",
+        "Qb12_A": "Pa",
+        "Qb22_A": "Pa",
+        "M11": "Pa",
+        "M12": "Pa",
+        "M22": "Pa",
+        "Av11_D": "Pa",
+        "Av12_D": "Pa",
+        "Av22_D": "Pa",
+        "Av11_A": "Pa",
+        "Av12_A": "Pa",
+        "Av22_A": "Pa",
+        "A11_D": "Pa",
+        "A12_D": "Pa",
+        "A22_D": "Pa",
+        "A11_A": "Pa",
+        "A12_A": "Pa",
+        "A22_A": "Pa",
+        "E_i": "Pa",
+        "E_o_D": "Pa",
+        "E_o_A": "Pa",
+        "Delta_D": "Pa",
+        "Delta_A": "Pa",
+        "d_i": "m",
+        "d_o": "m",
+        "h": "m",
+        "J1_i_D": "N",
+        "J1_o_D": "N",
+        "J3_i_D": "N*m**2",
+        "J3_o_D": "N*m**2",
+        "H_i_over_pi_D": "N*m**2",
+        "H_o_over_pi_D": "N*m**2",
+        "J1_i_A": "N",
+        "J1_o_A": "N",
+        "J3_i_A": "N*m**2",
+        "J3_o_A": "N*m**2",
+        "H_i_over_pi_A": "N*m**2",
+        "H_o_over_pi_A": "N*m**2"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ],
+        "x": [
+          0,
+          "inf"
+        ],
+        "Delta_L_R": [
+          0,
+          "inf"
+        ],
+        "Qb11_D": [
+          0,
+          "inf"
+        ],
+        "Qb12_D": [
+          0,
+          "inf"
+        ],
+        "Qb22_D": [
+          0,
+          "inf"
+        ],
+        "Qb11_A": [
+          0,
+          "inf"
+        ],
+        "Qb12_A": [
+          0,
+          "inf"
+        ],
+        "Qb22_A": [
+          0,
+          "inf"
+        ],
+        "M11": [
+          0,
+          "inf"
+        ],
+        "M12": [
+          0,
+          "inf"
+        ],
+        "M22": [
+          0,
+          "inf"
+        ],
+        "Av11_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av11_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_A": [
+          "-inf",
+          "inf"
+        ],
+        "A11_D": [
+          0,
+          "inf"
+        ],
+        "A12_D": [
+          0,
+          "inf"
+        ],
+        "A22_D": [
+          0,
+          "inf"
+        ],
+        "A11_A": [
+          0,
+          "inf"
+        ],
+        "A12_A": [
+          0,
+          "inf"
+        ],
+        "A22_A": [
+          0,
+          "inf"
+        ],
+        "E_i": [
+          0,
+          "inf"
+        ],
+        "E_o_D": [
+          0,
+          "inf"
+        ],
+        "E_o_A": [
+          0,
+          "inf"
+        ],
+        "Delta_D": [
+          0,
+          "inf"
+        ],
+        "Delta_A": [
+          0,
+          "inf"
+        ],
+        "d_i": [
+          0,
+          "inf"
+        ],
+        "d_o": [
+          0,
+          "inf"
+        ],
+        "h": [
+          0,
+          "inf"
+        ],
+        "J1_i_D": [
+          0,
+          "inf"
+        ],
+        "J1_o_D": [
+          0,
+          "inf"
+        ],
+        "J3_i_D": [
+          0,
+          "inf"
+        ],
+        "J3_o_D": [
+          0,
+          "inf"
+        ],
+        "H_i_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "H_o_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "J1_i_A": [
+          0,
+          "inf"
+        ],
+        "J1_o_A": [
+          0,
+          "inf"
+        ],
+        "J3_i_A": [
+          0,
+          "inf"
+        ],
+        "J3_o_A": [
+          0,
+          "inf"
+        ],
+        "H_i_over_pi_A": [
+          0,
+          "inf"
+        ],
+        "H_o_over_pi_A": [
+          0,
+          "inf"
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "Delta_q == 2*a*Theta_A",
+        "x**2 == eta**2*Delta_q**2",
+        "5*Delta_L_R == 2*l_u",
+        "x >= Delta_L_R",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22",
+        "625*Qb22_D == 256*Q11+288*(Q12+2*Q66)+81*Q22",
+        "625*Qb12_D == 144*(Q11+Q22-4*Q66)+337*Q12",
+        "Qb11_A == Q11",
+        "Qb12_A == Q12",
+        "Qb22_A == Q22",
+        "(1-nu_m**2)*M11 == E_m",
+        "M22 == M11",
+        "M12 == nu_m*M22",
+        "Av11_D == Qb11_D-M11",
+        "Av12_D == Qb12_D-M12",
+        "Av22_D == Qb22_D-M22",
+        "Av11_A == Qb11_A-M11",
+        "Av12_A == Qb12_A-M12",
+        "Av22_A == Qb22_A-M22",
+        "A11_D == M11+V_o*Av11_D",
+        "A12_D == M12+V_o*Av12_D",
+        "A22_D == M22+V_o*Av22_D",
+        "A11_A == M11+V_o*Av11_A",
+        "A12_A == M12+V_o*Av12_A",
+        "A22_A == M22+V_o*Av22_A",
+        "A12_D == nu_m*A22_D",
+        "A12_A == nu_m*A22_A",
+        "A22_D > 0",
+        "A22_A > 0",
+        "E_i == E_m",
+        "E_o_D*A22_D == A11_D*A22_D-A12_D**2",
+        "E_o_A*A22_A == A11_A*A22_A-A12_A**2",
+        "Delta_D == E_o_D-E_i",
+        "Delta_A == E_o_A-E_i",
+        "E_o_D >= E_i",
+        "E_o_A > E_o_D",
+        "d_i == r_w-r_i",
+        "d_o == r_o-r_w",
+        "h == d_i+d_o",
+        "d_i > 0",
+        "d_o > 0",
+        "h > 0",
+        "12*d_i*h*J1_i_D == 6*d_i*h*E_i*(r_w**2-r_i**2)+Delta_D*(4*r_i*d_i**3+3*d_i**4)",
+        "12*d_o*h*J1_o_D == 6*d_o*h*E_o_D*(r_o**2-r_w**2)-Delta_D*(4*r_o*d_o**3-3*d_o**4)",
+        "60*d_i*h*J3_i_D == 15*d_i*h*E_i*(r_w**4-r_i**4)+Delta_D*(20*r_i**3*d_i**3+45*r_i**2*d_i**4+36*r_i*d_i**5+10*d_i**6)",
+        "60*d_o*h*J3_o_D == 15*d_o*h*E_o_D*(r_o**4-r_w**4)-Delta_D*(20*r_o**3*d_o**3-45*r_o**2*d_o**4+36*r_o*d_o**5-10*d_o**6)",
+        "12*d_i*h*J1_i_A == 6*d_i*h*E_i*(r_w**2-r_i**2)+Delta_A*(4*r_i*d_i**3+3*d_i**4)",
+        "12*d_o*h*J1_o_A == 6*d_o*h*E_o_A*(r_o**2-r_w**2)-Delta_A*(4*r_o*d_o**3-3*d_o**4)",
+        "60*d_i*h*J3_i_A == 15*d_i*h*E_i*(r_w**4-r_i**4)+Delta_A*(20*r_i**3*d_i**3+45*r_i**2*d_i**4+36*r_i*d_i**5+10*d_i**6)",
+        "60*d_o*h*J3_o_A == 15*d_o*h*E_o_A*(r_o**4-r_w**4)-Delta_A*(20*r_o**3*d_o**3-45*r_o**2*d_o**4+36*r_o*d_o**5-10*d_o**6)",
+        "2*H_i_over_pi_D == J3_i_D",
+        "2*H_o_over_pi_D == J3_o_D",
+        "2*H_i_over_pi_A == J3_i_A",
+        "2*H_o_over_pi_A == J3_o_A",
+        "J1_i_D > 0",
+        "J1_o_D > 0",
+        "J3_i_D > 0",
+        "J3_o_D > 0",
+        "J1_i_A > 0",
+        "J1_o_A > 0",
+        "J3_i_A > 0",
+        "J3_o_A > 0"
+      ]
+    },
+    {
+      "name": "assembled_section_product",
+      "scale": "Additive radial assembly, retained energy coefficients, and exact geometric certificates for both endpoint states",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_q": "m",
+        "x": "m",
+        "Delta_L_R": "m",
+        "Qb11_D": "Pa",
+        "Qb12_D": "Pa",
+        "Qb22_D": "Pa",
+        "Qb11_A": "Pa",
+        "Qb12_A": "Pa",
+        "Qb22_A": "Pa",
+        "M11": "Pa",
+        "M12": "Pa",
+        "M22": "Pa",
+        "Av11_D": "Pa",
+        "Av12_D": "Pa",
+        "Av22_D": "Pa",
+        "Av11_A": "Pa",
+        "Av12_A": "Pa",
+        "Av22_A": "Pa",
+        "A11_D": "Pa",
+        "A12_D": "Pa",
+        "A22_D": "Pa",
+        "A11_A": "Pa",
+        "A12_A": "Pa",
+        "A22_A": "Pa",
+        "E_i": "Pa",
+        "E_o_D": "Pa",
+        "E_o_A": "Pa",
+        "Delta_D": "Pa",
+        "Delta_A": "Pa",
+        "d_i": "m",
+        "d_o": "m",
+        "h": "m",
+        "P1": "m**3",
+        "P3": "m**5",
+        "C1_geom": "m**2",
+        "C3_geom": "m**4",
+        "Q_gain": "m**5",
+        "J1_D": "N",
+        "J3_D": "N*m**2",
+        "H_g_over_pi_D": "N*m**2",
+        "J1_A": "N",
+        "J3_A": "N*m**2",
+        "H_g_over_pi_A": "N*m**2"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ],
+        "x": [
+          0,
+          "inf"
+        ],
+        "Delta_L_R": [
+          0,
+          "inf"
+        ],
+        "Qb11_D": [
+          0,
+          "inf"
+        ],
+        "Qb12_D": [
+          0,
+          "inf"
+        ],
+        "Qb22_D": [
+          0,
+          "inf"
+        ],
+        "Qb11_A": [
+          0,
+          "inf"
+        ],
+        "Qb12_A": [
+          0,
+          "inf"
+        ],
+        "Qb22_A": [
+          0,
+          "inf"
+        ],
+        "M11": [
+          0,
+          "inf"
+        ],
+        "M12": [
+          0,
+          "inf"
+        ],
+        "M22": [
+          0,
+          "inf"
+        ],
+        "Av11_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av11_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_A": [
+          "-inf",
+          "inf"
+        ],
+        "A11_D": [
+          0,
+          "inf"
+        ],
+        "A12_D": [
+          0,
+          "inf"
+        ],
+        "A22_D": [
+          0,
+          "inf"
+        ],
+        "A11_A": [
+          0,
+          "inf"
+        ],
+        "A12_A": [
+          0,
+          "inf"
+        ],
+        "A22_A": [
+          0,
+          "inf"
+        ],
+        "E_i": [
+          0,
+          "inf"
+        ],
+        "E_o_D": [
+          0,
+          "inf"
+        ],
+        "E_o_A": [
+          0,
+          "inf"
+        ],
+        "Delta_D": [
+          0,
+          "inf"
+        ],
+        "Delta_A": [
+          0,
+          "inf"
+        ],
+        "d_i": [
+          0,
+          "inf"
+        ],
+        "d_o": [
+          0,
+          "inf"
+        ],
+        "h": [
+          0,
+          "inf"
+        ],
+        "P1": [
+          "-inf",
+          "inf"
+        ],
+        "P3": [
+          "-inf",
+          "inf"
+        ],
+        "C1_geom": [
+          0,
+          "inf"
+        ],
+        "C3_geom": [
+          0,
+          "inf"
+        ],
+        "Q_gain": [
+          0,
+          "inf"
+        ],
+        "J1_D": [
+          0,
+          "inf"
+        ],
+        "J3_D": [
+          0,
+          "inf"
+        ],
+        "H_g_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "J1_A": [
+          0,
+          "inf"
+        ],
+        "J3_A": [
+          0,
+          "inf"
+        ],
+        "H_g_over_pi_A": [
+          0,
+          "inf"
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "Delta_q == 2*a*Theta_A",
+        "x**2 == eta**2*Delta_q**2",
+        "5*Delta_L_R == 2*l_u",
+        "x >= Delta_L_R",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22",
+        "625*Qb22_D == 256*Q11+288*(Q12+2*Q66)+81*Q22",
+        "625*Qb12_D == 144*(Q11+Q22-4*Q66)+337*Q12",
+        "Qb11_A == Q11",
+        "Qb12_A == Q12",
+        "Qb22_A == Q22",
+        "(1-nu_m**2)*M11 == E_m",
+        "M22 == M11",
+        "M12 == nu_m*M22",
+        "Av11_D == Qb11_D-M11",
+        "Av12_D == Qb12_D-M12",
+        "Av22_D == Qb22_D-M22",
+        "Av11_A == Qb11_A-M11",
+        "Av12_A == Qb12_A-M12",
+        "Av22_A == Qb22_A-M22",
+        "A11_D == M11+V_o*Av11_D",
+        "A12_D == M12+V_o*Av12_D",
+        "A22_D == M22+V_o*Av22_D",
+        "A11_A == M11+V_o*Av11_A",
+        "A12_A == M12+V_o*Av12_A",
+        "A22_A == M22+V_o*Av22_A",
+        "A12_D == nu_m*A22_D",
+        "A12_A == nu_m*A22_A",
+        "A22_D > 0",
+        "A22_A > 0",
+        "E_i == E_m",
+        "E_o_D*A22_D == A11_D*A22_D-A12_D**2",
+        "E_o_A*A22_A == A11_A*A22_A-A12_A**2",
+        "Delta_D == E_o_D-E_i",
+        "Delta_A == E_o_A-E_i",
+        "E_o_D >= E_i",
+        "E_o_A > E_o_D",
+        "d_i == r_w-r_i",
+        "d_o == r_o-r_w",
+        "h == d_i+d_o",
+        "d_i > 0",
+        "d_o > 0",
+        "h > 0",
+        "12*P1 == 4*r_i*d_i**2+3*d_i**3-4*r_o*d_o**2+3*d_o**3",
+        "60*P3 == 20*r_i**3*d_i**2+45*r_i**2*d_i**3+36*r_i*d_i**4+10*d_i**5-20*r_o**3*d_o**2+45*r_o**2*d_o**3-36*r_o*d_o**4+10*d_o**5",
+        "2*h*C1_geom == h*(r_o**2-r_w**2)+2*P1",
+        "4*h*C3_geom == h*(r_o**4-r_w**4)+4*P3",
+        "12*C1_geom == 4*r_i*(d_i+2*d_o)+3*d_i**2+9*d_i*d_o+5*d_o**2",
+        "60*C3_geom == 20*r_i**3*(d_i+2*d_o)+15*r_i**2*(3*d_i**2+9*d_i*d_o+5*d_o**2)+6*r_i*(6*d_i**3+24*d_i**2*d_o+26*d_i*d_o**2+9*d_o**3)+10*d_i**4+50*d_i**3*d_o+80*d_i**2*d_o**2+55*d_i*d_o**3+14*d_o**4",
+        "C1_geom > 0",
+        "C3_geom > 0",
+        "Q_gain == 20*r_i**2*(d_i**3+4*d_i**2*d_o+4*d_i*d_o**2+d_o**3)+r_i*(22*d_i**4+110*d_i**3*d_o+160*d_i**2*d_o**2+90*d_i*d_o**3+18*d_o**4)+5*d_i**5+30*d_i**4*d_o+55*d_i**3*d_o**2+45*d_i**2*d_o**3+18*d_i*d_o**4+3*d_o**5",
+        "Q_gain > 0",
+        "2*h*J1_D == h*(E_i*(r_w**2-r_i**2)+E_o_D*(r_o**2-r_w**2))+2*Delta_D*P1",
+        "4*h*J3_D == h*(E_i*(r_w**4-r_i**4)+E_o_D*(r_o**4-r_w**4))+4*Delta_D*P3",
+        "2*h*J1_A == h*(E_i*(r_w**2-r_i**2)+E_o_A*(r_o**2-r_w**2))+2*Delta_A*P1",
+        "4*h*J3_A == h*(E_i*(r_w**4-r_i**4)+E_o_A*(r_o**4-r_w**4))+4*Delta_A*P3",
+        "2*J1_D == E_i*(r_o**2-r_i**2)+2*Delta_D*C1_geom",
+        "4*J3_D == E_i*(r_o**4-r_i**4)+4*Delta_D*C3_geom",
+        "2*J1_A == E_i*(r_o**2-r_i**2)+2*Delta_A*C1_geom",
+        "4*J3_A == E_i*(r_o**4-r_i**4)+4*Delta_A*C3_geom",
+        "2*H_g_over_pi_D == J3_D",
+        "2*H_g_over_pi_A == J3_A",
+        "60*h*(2*J3_D-(r_o**2+r_i**2)*J1_D) == Delta_D*Q_gain",
+        "60*h*(2*J3_A-(r_o**2+r_i**2)*J1_A) == Delta_A*Q_gain",
+        "J1_D > 0",
+        "J1_A > 0",
+        "J3_D > 0",
+        "J3_A > J3_D"
+      ]
+    },
+    {
+      "name": "section_comparator_product",
+      "scale": "Graded-section and matched homogeneous-comparator constitutive and energy kernels for each endpoint",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_q": "m",
+        "x": "m",
+        "Delta_L_R": "m",
+        "Qb11_D": "Pa",
+        "Qb12_D": "Pa",
+        "Qb22_D": "Pa",
+        "Qb11_A": "Pa",
+        "Qb12_A": "Pa",
+        "Qb22_A": "Pa",
+        "M11": "Pa",
+        "M12": "Pa",
+        "M22": "Pa",
+        "Av11_D": "Pa",
+        "Av12_D": "Pa",
+        "Av22_D": "Pa",
+        "Av11_A": "Pa",
+        "Av12_A": "Pa",
+        "Av22_A": "Pa",
+        "A11_D": "Pa",
+        "A12_D": "Pa",
+        "A22_D": "Pa",
+        "A11_A": "Pa",
+        "A12_A": "Pa",
+        "A22_A": "Pa",
+        "E_i": "Pa",
+        "E_o_D": "Pa",
+        "E_o_A": "Pa",
+        "Delta_D": "Pa",
+        "Delta_A": "Pa",
+        "d_i": "m",
+        "d_o": "m",
+        "h": "m",
+        "C1_geom": "m**2",
+        "C3_geom": "m**4",
+        "Q_gain": "m**5",
+        "J1_D": "N",
+        "J3_D": "N*m**2",
+        "H_g_over_pi_D": "N*m**2",
+        "J1_A": "N",
+        "J3_A": "N*m**2",
+        "H_g_over_pi_A": "N*m**2",
+        "D2": "m**2",
+        "D4": "m**4",
+        "R2": "m**2",
+        "I_over_pi": "m**4",
+        "E_bar_D": "Pa",
+        "E_bar_A": "Pa",
+        "A_E_over_pi_D": "N",
+        "A_E_over_pi_A": "N",
+        "C_E_over_pi": "N*m",
+        "B_h_over_pi_D": "N*m**2",
+        "B_h_over_pi_A": "N*m**2",
+        "H_h_over_pi_D": "N*m**2",
+        "H_h_over_pi_A": "N*m**2"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ],
+        "x": [
+          0,
+          "inf"
+        ],
+        "Delta_L_R": [
+          0,
+          "inf"
+        ],
+        "Qb11_D": [
+          0,
+          "inf"
+        ],
+        "Qb12_D": [
+          0,
+          "inf"
+        ],
+        "Qb22_D": [
+          0,
+          "inf"
+        ],
+        "Qb11_A": [
+          0,
+          "inf"
+        ],
+        "Qb12_A": [
+          0,
+          "inf"
+        ],
+        "Qb22_A": [
+          0,
+          "inf"
+        ],
+        "M11": [
+          0,
+          "inf"
+        ],
+        "M12": [
+          0,
+          "inf"
+        ],
+        "M22": [
+          0,
+          "inf"
+        ],
+        "Av11_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av11_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_A": [
+          "-inf",
+          "inf"
+        ],
+        "A11_D": [
+          0,
+          "inf"
+        ],
+        "A12_D": [
+          0,
+          "inf"
+        ],
+        "A22_D": [
+          0,
+          "inf"
+        ],
+        "A11_A": [
+          0,
+          "inf"
+        ],
+        "A12_A": [
+          0,
+          "inf"
+        ],
+        "A22_A": [
+          0,
+          "inf"
+        ],
+        "E_i": [
+          0,
+          "inf"
+        ],
+        "E_o_D": [
+          0,
+          "inf"
+        ],
+        "E_o_A": [
+          0,
+          "inf"
+        ],
+        "Delta_D": [
+          0,
+          "inf"
+        ],
+        "Delta_A": [
+          0,
+          "inf"
+        ],
+        "d_i": [
+          0,
+          "inf"
+        ],
+        "d_o": [
+          0,
+          "inf"
+        ],
+        "h": [
+          0,
+          "inf"
+        ],
+        "C1_geom": [
+          0,
+          "inf"
+        ],
+        "C3_geom": [
+          0,
+          "inf"
+        ],
+        "Q_gain": [
+          0,
+          "inf"
+        ],
+        "J1_D": [
+          0,
+          "inf"
+        ],
+        "J3_D": [
+          0,
+          "inf"
+        ],
+        "H_g_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "J1_A": [
+          0,
+          "inf"
+        ],
+        "J3_A": [
+          0,
+          "inf"
+        ],
+        "H_g_over_pi_A": [
+          0,
+          "inf"
+        ],
+        "D2": [
+          0,
+          "inf"
+        ],
+        "D4": [
+          0,
+          "inf"
+        ],
+        "R2": [
+          0,
+          "inf"
+        ],
+        "I_over_pi": [
+          0,
+          "inf"
+        ],
+        "E_bar_D": [
+          0,
+          "inf"
+        ],
+        "E_bar_A": [
+          0,
+          "inf"
+        ],
+        "A_E_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "A_E_over_pi_A": [
+          0,
+          "inf"
+        ],
+        "C_E_over_pi": [
+          0,
+          0
+        ],
+        "B_h_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "B_h_over_pi_A": [
+          0,
+          "inf"
+        ],
+        "H_h_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "H_h_over_pi_A": [
+          0,
+          "inf"
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "Delta_q == 2*a*Theta_A",
+        "x**2 == eta**2*Delta_q**2",
+        "5*Delta_L_R == 2*l_u",
+        "x >= Delta_L_R",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22",
+        "625*Qb22_D == 256*Q11+288*(Q12+2*Q66)+81*Q22",
+        "625*Qb12_D == 144*(Q11+Q22-4*Q66)+337*Q12",
+        "Qb11_A == Q11",
+        "Qb12_A == Q12",
+        "Qb22_A == Q22",
+        "(1-nu_m**2)*M11 == E_m",
+        "M22 == M11",
+        "M12 == nu_m*M22",
+        "Av11_D == Qb11_D-M11",
+        "Av12_D == Qb12_D-M12",
+        "Av22_D == Qb22_D-M22",
+        "Av11_A == Qb11_A-M11",
+        "Av12_A == Qb12_A-M12",
+        "Av22_A == Qb22_A-M22",
+        "A11_D == M11+V_o*Av11_D",
+        "A12_D == M12+V_o*Av12_D",
+        "A22_D == M22+V_o*Av22_D",
+        "A11_A == M11+V_o*Av11_A",
+        "A12_A == M12+V_o*Av12_A",
+        "A22_A == M22+V_o*Av22_A",
+        "A12_D == nu_m*A22_D",
+        "A12_A == nu_m*A22_A",
+        "A22_D > 0",
+        "A22_A > 0",
+        "E_i == E_m",
+        "E_o_D*A22_D == A11_D*A22_D-A12_D**2",
+        "E_o_A*A22_A == A11_A*A22_A-A12_A**2",
+        "Delta_D == E_o_D-E_i",
+        "Delta_A == E_o_A-E_i",
+        "E_o_D >= E_i",
+        "E_o_A > E_o_D",
+        "d_i == r_w-r_i",
+        "d_o == r_o-r_w",
+        "h == d_i+d_o",
+        "d_i > 0",
+        "d_o > 0",
+        "h > 0",
+        "12*C1_geom == 4*r_i*(d_i+2*d_o)+3*d_i**2+9*d_i*d_o+5*d_o**2",
+        "60*C3_geom == 20*r_i**3*(d_i+2*d_o)+15*r_i**2*(3*d_i**2+9*d_i*d_o+5*d_o**2)+6*r_i*(6*d_i**3+24*d_i**2*d_o+26*d_i*d_o**2+9*d_o**3)+10*d_i**4+50*d_i**3*d_o+80*d_i**2*d_o**2+55*d_i*d_o**3+14*d_o**4",
+        "C1_geom > 0",
+        "C3_geom > 0",
+        "Q_gain == 20*r_i**2*(d_i**3+4*d_i**2*d_o+4*d_i*d_o**2+d_o**3)+r_i*(22*d_i**4+110*d_i**3*d_o+160*d_i**2*d_o**2+90*d_i*d_o**3+18*d_o**4)+5*d_i**5+30*d_i**4*d_o+55*d_i**3*d_o**2+45*d_i**2*d_o**3+18*d_i*d_o**4+3*d_o**5",
+        "Q_gain > 0",
+        "D2 == r_o**2-r_i**2",
+        "R2 == r_o**2+r_i**2",
+        "D4 == r_o**4-r_i**4",
+        "D4 == D2*R2",
+        "4*I_over_pi == D4",
+        "D2 > 0",
+        "R2 > 0",
+        "D4 > 0",
+        "2*J1_D == E_i*D2+2*Delta_D*C1_geom",
+        "4*J3_D == E_i*D4+4*Delta_D*C3_geom",
+        "2*J1_A == E_i*D2+2*Delta_A*C1_geom",
+        "4*J3_A == E_i*D4+4*Delta_A*C3_geom",
+        "2*H_g_over_pi_D == J3_D",
+        "2*H_g_over_pi_A == J3_A",
+        "60*h*(2*J3_D-R2*J1_D) == Delta_D*Q_gain",
+        "60*h*(2*J3_A-R2*J1_A) == Delta_A*Q_gain",
+        "J1_D > 0",
+        "J1_A > 0",
+        "J3_D > 0",
+        "J3_A > J3_D",
+        "E_bar_D*D2 == 2*J1_D",
+        "E_bar_A*D2 == 2*J1_A",
+        "A_E_over_pi_D == 2*J1_D",
+        "A_E_over_pi_A == 2*J1_A",
+        "C_E_over_pi == 0",
+        "B_h_over_pi_D == E_bar_D*I_over_pi",
+        "B_h_over_pi_A == E_bar_A*I_over_pi",
+        "2*B_h_over_pi_D == R2*J1_D",
+        "2*B_h_over_pi_A == R2*J1_A",
+        "2*H_h_over_pi_D == B_h_over_pi_D",
+        "2*H_h_over_pi_A == B_h_over_pi_A",
+        "B_h_over_pi_D > 0",
+        "B_h_over_pi_A > 0",
+        "J3_D >= B_h_over_pi_D",
+        "J3_A >= B_h_over_pi_A"
+      ]
+    },
+    {
+      "name": "beam_test_product",
+      "scale": "Shared static boundary/loading port and separate graded/comparator compliance, elastic-work, and stiffness kernels at D and A",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_q": "m",
+        "x": "m",
+        "Delta_L_R": "m",
+        "Qb11_D": "Pa",
+        "Qb12_D": "Pa",
+        "Qb22_D": "Pa",
+        "Qb11_A": "Pa",
+        "Qb12_A": "Pa",
+        "Qb22_A": "Pa",
+        "M11": "Pa",
+        "M12": "Pa",
+        "M22": "Pa",
+        "Av11_D": "Pa",
+        "Av12_D": "Pa",
+        "Av22_D": "Pa",
+        "Av11_A": "Pa",
+        "Av12_A": "Pa",
+        "Av22_A": "Pa",
+        "A11_D": "Pa",
+        "A12_D": "Pa",
+        "A22_D": "Pa",
+        "A11_A": "Pa",
+        "A12_A": "Pa",
+        "A22_A": "Pa",
+        "E_i": "Pa",
+        "E_o_D": "Pa",
+        "E_o_A": "Pa",
+        "Delta_D": "Pa",
+        "Delta_A": "Pa",
+        "d_i": "m",
+        "d_o": "m",
+        "h": "m",
+        "C1_geom": "m**2",
+        "C3_geom": "m**4",
+        "Q_gain": "m**5",
+        "J1_D": "N",
+        "J3_D": "N*m**2",
+        "H_g_over_pi_D": "N*m**2",
+        "J1_A": "N",
+        "J3_A": "N*m**2",
+        "H_g_over_pi_A": "N*m**2",
+        "D2": "m**2",
+        "D4": "m**4",
+        "R2": "m**2",
+        "I_over_pi": "m**4",
+        "E_bar_D": "Pa",
+        "E_bar_A": "Pa",
+        "A_E_over_pi_D": "N",
+        "A_E_over_pi_A": "N",
+        "C_E_over_pi": "N*m",
+        "B_h_over_pi_D": "N*m**2",
+        "B_h_over_pi_A": "N*m**2",
+        "H_h_over_pi_D": "N*m**2",
+        "H_h_over_pi_A": "N*m**2",
+        "K_BC": "1",
+        "C_g_times_pi_D": "m/N",
+        "C_g_times_pi_A": "m/N",
+        "C_h_times_pi_D": "m/N",
+        "C_h_times_pi_A": "m/N",
+        "H_Fg_times_pi_D": "m/N",
+        "H_Fg_times_pi_A": "m/N",
+        "H_Fh_times_pi_D": "m/N",
+        "H_Fh_times_pi_A": "m/N",
+        "S_g_over_pi_D": "N/m",
+        "S_g_over_pi_A": "N/m",
+        "S_h_over_pi_D": "N/m",
+        "S_h_over_pi_A": "N/m",
+        "chi_D": "1",
+        "chi_A": "1"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ],
+        "x": [
+          0,
+          "inf"
+        ],
+        "Delta_L_R": [
+          0,
+          "inf"
+        ],
+        "Qb11_D": [
+          0,
+          "inf"
+        ],
+        "Qb12_D": [
+          0,
+          "inf"
+        ],
+        "Qb22_D": [
+          0,
+          "inf"
+        ],
+        "Qb11_A": [
+          0,
+          "inf"
+        ],
+        "Qb12_A": [
+          0,
+          "inf"
+        ],
+        "Qb22_A": [
+          0,
+          "inf"
+        ],
+        "M11": [
+          0,
+          "inf"
+        ],
+        "M12": [
+          0,
+          "inf"
+        ],
+        "M22": [
+          0,
+          "inf"
+        ],
+        "Av11_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av11_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_A": [
+          "-inf",
+          "inf"
+        ],
+        "A11_D": [
+          0,
+          "inf"
+        ],
+        "A12_D": [
+          0,
+          "inf"
+        ],
+        "A22_D": [
+          0,
+          "inf"
+        ],
+        "A11_A": [
+          0,
+          "inf"
+        ],
+        "A12_A": [
+          0,
+          "inf"
+        ],
+        "A22_A": [
+          0,
+          "inf"
+        ],
+        "E_i": [
+          0,
+          "inf"
+        ],
+        "E_o_D": [
+          0,
+          "inf"
+        ],
+        "E_o_A": [
+          0,
+          "inf"
+        ],
+        "Delta_D": [
+          0,
+          "inf"
+        ],
+        "Delta_A": [
+          0,
+          "inf"
+        ],
+        "d_i": [
+          0,
+          "inf"
+        ],
+        "d_o": [
+          0,
+          "inf"
+        ],
+        "h": [
+          0,
+          "inf"
+        ],
+        "C1_geom": [
+          0,
+          "inf"
+        ],
+        "C3_geom": [
+          0,
+          "inf"
+        ],
+        "Q_gain": [
+          0,
+          "inf"
+        ],
+        "J1_D": [
+          0,
+          "inf"
+        ],
+        "J3_D": [
+          0,
+          "inf"
+        ],
+        "H_g_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "J1_A": [
+          0,
+          "inf"
+        ],
+        "J3_A": [
+          0,
+          "inf"
+        ],
+        "H_g_over_pi_A": [
+          0,
+          "inf"
+        ],
+        "D2": [
+          0,
+          "inf"
+        ],
+        "D4": [
+          0,
+          "inf"
+        ],
+        "R2": [
+          0,
+          "inf"
+        ],
+        "I_over_pi": [
+          0,
+          "inf"
+        ],
+        "E_bar_D": [
+          0,
+          "inf"
+        ],
+        "E_bar_A": [
+          0,
+          "inf"
+        ],
+        "A_E_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "A_E_over_pi_A": [
+          0,
+          "inf"
+        ],
+        "C_E_over_pi": [
+          0,
+          0
+        ],
+        "B_h_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "B_h_over_pi_A": [
+          0,
+          "inf"
+        ],
+        "H_h_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "H_h_over_pi_A": [
+          0,
+          "inf"
+        ],
+        "K_BC": [
+          0,
+          "inf"
+        ],
+        "C_g_times_pi_D": [
+          0,
+          "inf"
+        ],
+        "C_g_times_pi_A": [
+          0,
+          "inf"
+        ],
+        "C_h_times_pi_D": [
+          0,
+          "inf"
+        ],
+        "C_h_times_pi_A": [
+          0,
+          "inf"
+        ],
+        "H_Fg_times_pi_D": [
+          0,
+          "inf"
+        ],
+        "H_Fg_times_pi_A": [
+          0,
+          "inf"
+        ],
+        "H_Fh_times_pi_D": [
+          0,
+          "inf"
+        ],
+        "H_Fh_times_pi_A": [
+          0,
+          "inf"
+        ],
+        "S_g_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "S_g_over_pi_A": [
+          0,
+          "inf"
+        ],
+        "S_h_over_pi_D": [
+          0,
+          "inf"
+        ],
+        "S_h_over_pi_A": [
+          0,
+          "inf"
+        ],
+        "chi_D": [
+          1,
+          "inf"
+        ],
+        "chi_A": [
+          1,
+          "inf"
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "Delta_q == 2*a*Theta_A",
+        "x**2 == eta**2*Delta_q**2",
+        "5*Delta_L_R == 2*l_u",
+        "x >= Delta_L_R",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22",
+        "625*Qb22_D == 256*Q11+288*(Q12+2*Q66)+81*Q22",
+        "625*Qb12_D == 144*(Q11+Q22-4*Q66)+337*Q12",
+        "Qb11_A == Q11",
+        "Qb12_A == Q12",
+        "Qb22_A == Q22",
+        "(1-nu_m**2)*M11 == E_m",
+        "M22 == M11",
+        "M12 == nu_m*M22",
+        "Av11_D == Qb11_D-M11",
+        "Av12_D == Qb12_D-M12",
+        "Av22_D == Qb22_D-M22",
+        "Av11_A == Qb11_A-M11",
+        "Av12_A == Qb12_A-M12",
+        "Av22_A == Qb22_A-M22",
+        "A11_D == M11+V_o*Av11_D",
+        "A12_D == M12+V_o*Av12_D",
+        "A22_D == M22+V_o*Av22_D",
+        "A11_A == M11+V_o*Av11_A",
+        "A12_A == M12+V_o*Av12_A",
+        "A22_A == M22+V_o*Av22_A",
+        "A12_D == nu_m*A22_D",
+        "A12_A == nu_m*A22_A",
+        "A22_D > 0",
+        "A22_A > 0",
+        "E_i == E_m",
+        "E_o_D*A22_D == A11_D*A22_D-A12_D**2",
+        "E_o_A*A22_A == A11_A*A22_A-A12_A**2",
+        "Delta_D == E_o_D-E_i",
+        "Delta_A == E_o_A-E_i",
+        "E_o_D >= E_i",
+        "E_o_A > E_o_D",
+        "d_i == r_w-r_i",
+        "d_o == r_o-r_w",
+        "h == d_i+d_o",
+        "d_i > 0",
+        "d_o > 0",
+        "h > 0",
+        "12*C1_geom == 4*r_i*(d_i+2*d_o)+3*d_i**2+9*d_i*d_o+5*d_o**2",
+        "60*C3_geom == 20*r_i**3*(d_i+2*d_o)+15*r_i**2*(3*d_i**2+9*d_i*d_o+5*d_o**2)+6*r_i*(6*d_i**3+24*d_i**2*d_o+26*d_i*d_o**2+9*d_o**3)+10*d_i**4+50*d_i**3*d_o+80*d_i**2*d_o**2+55*d_i*d_o**3+14*d_o**4",
+        "C1_geom > 0",
+        "C3_geom > 0",
+        "Q_gain == 20*r_i**2*(d_i**3+4*d_i**2*d_o+4*d_i*d_o**2+d_o**3)+r_i*(22*d_i**4+110*d_i**3*d_o+160*d_i**2*d_o**2+90*d_i*d_o**3+18*d_o**4)+5*d_i**5+30*d_i**4*d_o+55*d_i**3*d_o**2+45*d_i**2*d_o**3+18*d_i*d_o**4+3*d_o**5",
+        "Q_gain > 0",
+        "D2 == r_o**2-r_i**2",
+        "R2 == r_o**2+r_i**2",
+        "D4 == r_o**4-r_i**4",
+        "D4 == D2*R2",
+        "4*I_over_pi == D4",
+        "D2 > 0",
+        "R2 > 0",
+        "D4 > 0",
+        "2*J1_D == E_i*D2+2*Delta_D*C1_geom",
+        "4*J3_D == E_i*D4+4*Delta_D*C3_geom",
+        "2*J1_A == E_i*D2+2*Delta_A*C1_geom",
+        "4*J3_A == E_i*D4+4*Delta_A*C3_geom",
+        "2*H_g_over_pi_D == J3_D",
+        "2*H_g_over_pi_A == J3_A",
+        "60*h*(2*J3_D-R2*J1_D) == Delta_D*Q_gain",
+        "60*h*(2*J3_A-R2*J1_A) == Delta_A*Q_gain",
+        "J1_D > 0",
+        "J1_A > 0",
+        "J3_D > 0",
+        "J3_A > J3_D",
+        "E_bar_D*D2 == 2*J1_D",
+        "E_bar_A*D2 == 2*J1_A",
+        "A_E_over_pi_D == 2*J1_D",
+        "A_E_over_pi_A == 2*J1_A",
+        "C_E_over_pi == 0",
+        "B_h_over_pi_D == E_bar_D*I_over_pi",
+        "B_h_over_pi_A == E_bar_A*I_over_pi",
+        "2*B_h_over_pi_D == R2*J1_D",
+        "2*B_h_over_pi_A == R2*J1_A",
+        "2*H_h_over_pi_D == B_h_over_pi_D",
+        "2*H_h_over_pi_A == B_h_over_pi_A",
+        "B_h_over_pi_D > 0",
+        "B_h_over_pi_A > 0",
+        "J3_D >= B_h_over_pi_D",
+        "J3_A >= B_h_over_pi_A",
+        "c2*K_BC == 1",
+        "K_BC > 0",
+        "J3_D*C_g_times_pi_D == K_BC*ell**3",
+        "J3_A*C_g_times_pi_A == K_BC*ell**3",
+        "B_h_over_pi_D*C_h_times_pi_D == K_BC*ell**3",
+        "B_h_over_pi_A*C_h_times_pi_A == K_BC*ell**3",
+        "2*H_Fg_times_pi_D == C_g_times_pi_D",
+        "2*H_Fg_times_pi_A == C_g_times_pi_A",
+        "2*H_Fh_times_pi_D == C_h_times_pi_D",
+        "2*H_Fh_times_pi_A == C_h_times_pi_A",
+        "ell**3*S_g_over_pi_D == c2*J3_D",
+        "ell**3*S_g_over_pi_A == c2*J3_A",
+        "ell**3*S_h_over_pi_D == c2*B_h_over_pi_D",
+        "ell**3*S_h_over_pi_A == c2*B_h_over_pi_A",
+        "S_g_over_pi_D*C_g_times_pi_D == 1",
+        "S_g_over_pi_A*C_g_times_pi_A == 1",
+        "S_h_over_pi_D*C_h_times_pi_D == 1",
+        "S_h_over_pi_A*C_h_times_pi_A == 1",
+        "60*h*R2*J1_D*(chi_D-1) == Delta_D*Q_gain",
+        "60*h*R2*J1_A*(chi_A-1) == Delta_A*Q_gain",
+        "chi_D*B_h_over_pi_D == J3_D",
+        "chi_A*B_h_over_pi_A == J3_A",
+        "chi_D*S_h_over_pi_D == S_g_over_pi_D",
+        "chi_A*S_h_over_pi_A == S_g_over_pi_A",
+        "S_g_over_pi_D > 0",
+        "S_g_over_pi_A > S_g_over_pi_D"
+      ]
+    },
+    {
+      "name": "endpoint_recovery_product",
+      "scale": "Terminal SI observation product for inherited and adapter ports, complete affine normal-stiffness kernels, Parent-B controls, and both endpoint readout tuples",
+      "fields": {
+        "Theta_A": "1",
+        "F_available": "N",
+        "F_required": "N",
+        "W_available": "N*m",
+        "W_required": "N*m",
+        "clearance": "m",
+        "Delta_q": "m",
+        "x": "m",
+        "Delta_L_R": "m",
+        "r_i_B": "m",
+        "r_w_B": "m",
+        "r_o_B": "m",
+        "ell_B": "m",
+        "c2_B": "1",
+        "n_B": "1",
+        "Qb11_D": "Pa",
+        "Qb12_D": "Pa",
+        "Qb22_D": "Pa",
+        "Qb11_A": "Pa",
+        "Qb12_A": "Pa",
+        "Qb22_A": "Pa",
+        "M11": "Pa",
+        "M12": "Pa",
+        "M22": "Pa",
+        "Av11_D": "Pa",
+        "Av12_D": "Pa",
+        "Av22_D": "Pa",
+        "Av11_A": "Pa",
+        "Av12_A": "Pa",
+        "Av22_A": "Pa",
+        "A11_D": "Pa",
+        "A12_D": "Pa",
+        "A22_D": "Pa",
+        "A11_A": "Pa",
+        "A12_A": "Pa",
+        "A22_A": "Pa",
+        "E_i": "Pa",
+        "E_o_D": "Pa",
+        "E_o_A": "Pa",
+        "Delta_D": "Pa",
+        "Delta_A": "Pa",
+        "J1_D": "N",
+        "J1_A": "N",
+        "J3_D": "N*m**2",
+        "J3_A": "N*m**2",
+        "E_bar_D": "Pa",
+        "E_bar_A": "Pa",
+        "B_g_D": "N*m**2",
+        "B_g_A": "N*m**2",
+        "B_h_D": "N*m**2",
+        "B_h_A": "N*m**2",
+        "chi_D": "1",
+        "chi_A": "1",
+        "S_g_D": "N/m",
+        "S_g_A": "N/m"
+      },
+      "bounds": {
+        "Theta_A": [
+          "-inf",
+          "inf"
+        ],
+        "F_available": [
+          0,
+          "inf"
+        ],
+        "F_required": [
+          0,
+          "inf"
+        ],
+        "W_available": [
+          0,
+          "inf"
+        ],
+        "W_required": [
+          0,
+          "inf"
+        ],
+        "clearance": [
+          0,
+          "inf"
+        ],
+        "Delta_q": [
+          "-inf",
+          "inf"
+        ],
+        "x": [
+          0,
+          "inf"
+        ],
+        "Delta_L_R": [
+          0,
+          "inf"
+        ],
+        "r_i_B": [
+          0,
+          "inf"
+        ],
+        "r_w_B": [
+          0,
+          "inf"
+        ],
+        "r_o_B": [
+          0,
+          "inf"
+        ],
+        "ell_B": [
+          0,
+          "inf"
+        ],
+        "c2_B": [
+          0,
+          "inf"
+        ],
+        "n_B": [
+          2,
+          2
+        ],
+        "Qb11_D": [
+          0,
+          "inf"
+        ],
+        "Qb12_D": [
+          0,
+          "inf"
+        ],
+        "Qb22_D": [
+          0,
+          "inf"
+        ],
+        "Qb11_A": [
+          0,
+          "inf"
+        ],
+        "Qb12_A": [
+          0,
+          "inf"
+        ],
+        "Qb22_A": [
+          0,
+          "inf"
+        ],
+        "M11": [
+          0,
+          "inf"
+        ],
+        "M12": [
+          0,
+          "inf"
+        ],
+        "M22": [
+          0,
+          "inf"
+        ],
+        "Av11_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_D": [
+          "-inf",
+          "inf"
+        ],
+        "Av11_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av12_A": [
+          "-inf",
+          "inf"
+        ],
+        "Av22_A": [
+          "-inf",
+          "inf"
+        ],
+        "A11_D": [
+          0,
+          "inf"
+        ],
+        "A12_D": [
+          0,
+          "inf"
+        ],
+        "A22_D": [
+          0,
+          "inf"
+        ],
+        "A11_A": [
+          0,
+          "inf"
+        ],
+        "A12_A": [
+          0,
+          "inf"
+        ],
+        "A22_A": [
+          0,
+          "inf"
+        ],
+        "E_i": [
+          0,
+          "inf"
+        ],
+        "E_o_D": [
+          0,
+          "inf"
+        ],
+        "E_o_A": [
+          0,
+          "inf"
+        ],
+        "Delta_D": [
+          0,
+          "inf"
+        ],
+        "Delta_A": [
+          0,
+          "inf"
+        ],
+        "J1_D": [
+          0,
+          "inf"
+        ],
+        "J1_A": [
+          0,
+          "inf"
+        ],
+        "J3_D": [
+          0,
+          "inf"
+        ],
+        "J3_A": [
+          0,
+          "inf"
+        ],
+        "E_bar_D": [
+          0,
+          "inf"
+        ],
+        "E_bar_A": [
+          0,
+          "inf"
+        ],
+        "B_g_D": [
+          0,
+          "inf"
+        ],
+        "B_g_A": [
+          0,
+          "inf"
+        ],
+        "B_h_D": [
+          0,
+          "inf"
+        ],
+        "B_h_A": [
+          0,
+          "inf"
+        ],
+        "chi_D": [
+          1,
+          "inf"
+        ],
+        "chi_A": [
+          1,
+          "inf"
+        ],
+        "S_g_D": [
+          0,
+          "inf"
+        ],
+        "S_g_A": [
+          0,
+          "inf"
+        ]
+      },
+      "conditions": [
+        "F_required > 0",
+        "W_required > 0",
+        "clearance > 0",
+        "F_available >= F_required",
+        "W_available >= W_required",
+        "Delta_q == 2*a*Theta_A",
+        "x**2 == eta**2*Delta_q**2",
+        "5*Delta_L_R == 2*l_u",
+        "x >= Delta_L_R",
+        "r_i_B == r_i",
+        "r_w_B == r_w",
+        "r_o_B == r_o",
+        "ell_B == ell",
+        "c2_B == c2",
+        "n_B == n",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22",
+        "625*Qb22_D == 256*Q11+288*(Q12+2*Q66)+81*Q22",
+        "625*Qb12_D == 144*(Q11+Q22-4*Q66)+337*Q12",
+        "Qb11_A == Q11",
+        "Qb12_A == Q12",
+        "Qb22_A == Q22",
+        "(1-nu_m**2)*M11 == E_m",
+        "M22 == M11",
+        "M12 == nu_m*M22",
+        "Av11_D == Qb11_D-M11",
+        "Av12_D == Qb12_D-M12",
+        "Av22_D == Qb22_D-M22",
+        "Av11_A == Qb11_A-M11",
+        "Av12_A == Qb12_A-M12",
+        "Av22_A == Qb22_A-M22",
+        "A11_D == M11+V_o*Av11_D",
+        "A12_D == M12+V_o*Av12_D",
+        "A22_D == M22+V_o*Av22_D",
+        "A11_A == M11+V_o*Av11_A",
+        "A12_A == M12+V_o*Av12_A",
+        "A22_A == M22+V_o*Av22_A",
+        "A12_D == nu_m*A22_D",
+        "A12_A == nu_m*A22_A",
+        "A22_D > 0",
+        "A22_A > 0",
+        "E_i == E_m",
+        "E_o_D*A22_D == A11_D*A22_D-A12_D**2",
+        "E_o_A*A22_A == A11_A*A22_A-A12_A**2",
+        "Delta_D == E_o_D-E_i",
+        "Delta_A == E_o_A-E_i",
+        "E_o_D >= E_i",
+        "E_o_A > E_o_D",
+        "J1_D > 0",
+        "J1_A > 0",
+        "J3_D > 0",
+        "J3_A > J3_D",
+        "E_bar_D*(r_o_B**2-r_i_B**2) == 2*J1_D",
+        "E_bar_A*(r_o_B**2-r_i_B**2) == 2*J1_A",
+        "chi_D*(r_o_B**2+r_i_B**2)*J1_D == 2*J3_D",
+        "chi_A*(r_o_B**2+r_i_B**2)*J1_A == 2*J3_A",
+        "B_g_D > 0",
+        "B_h_D > 0",
+        "B_h_A > 0",
+        "B_g_D == chi_D*B_h_D",
+        "B_g_A == chi_A*B_h_A",
+        "B_g_A > B_g_D",
+        "B_g_A*J3_D == B_g_D*J3_A",
+        "ell_B**3*S_g_D == c2_B*B_g_D",
+        "ell_B**3*S_g_A == c2_B*B_g_A",
+        "S_g_D > 0",
+        "S_g_A > S_g_D"
+      ]
+    }
+  ],
+  "params": {
+    "a": {
+      "unit": "m",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "eta": {
+      "unit": "1",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "l_u": {
+      "unit": "m",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "r_i": {
+      "unit": "m",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "r_w": {
+      "unit": "m",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "r_o": {
+      "unit": "m",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "E_m": {
+      "unit": "Pa",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "nu_m": {
+      "unit": "1",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "Q11": {
+      "unit": "Pa",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "Q12": {
+      "unit": "Pa",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "Q22": {
+      "unit": "Pa",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "Q66": {
+      "unit": "Pa",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "V_o": {
+      "unit": "1",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "ell": {
+      "unit": "m",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "c2": {
+      "unit": "1",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "n": {
+      "unit": "1",
+      "bounds": [
+        2,
+        2
+      ]
+    }
+  },
+  "conditions": [
+    "a > 0",
+    "eta > 0",
+    "l_u > 0",
+    "r_i > 0",
+    "r_w > r_i",
+    "r_o > r_w",
+    "E_m > 0",
+    "nu_m > 0",
+    "2*nu_m < 1",
+    "Q11 > 0",
+    "Q22 > 0",
+    "Q66 > 0",
+    "Q11*Q22 > Q12**2",
+    "Q12 == nu_m*Q22",
+    "144*(Q11+Q22-4*Q66)+337*Q12 == nu_m*(256*Q11+288*(Q12+2*Q66)+81*Q22)",
+    "81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22) >= 625*E_m",
+    "625*(Q11-nu_m**2*Q22) > 81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22)",
+    "V_o > 0",
+    "V_o < 1",
+    "ell > 0",
+    "c2 > 0",
+    "n == 2"
+  ],
+  "src": "snapshot_controls",
+  "dst": "endpoint_recovery_product",
+  "outputs": {
+    "Theta_A": "Theta_A",
+    "F_available": "F_available",
+    "F_required": "F_required",
+    "W_available": "W_available",
+    "W_required": "W_required",
+    "clearance": "clearance",
+    "Delta_q": "2*a*Theta_A",
+    "x": "eta*sqrt((2*a*Theta_A)**2)",
+    "Delta_L_R": "2*l_u/5",
+    "r_i_B": "r_i",
+    "r_w_B": "r_w",
+    "r_o_B": "r_o",
+    "ell_B": "ell",
+    "c2_B": "c2",
+    "n_B": "n",
+    "Qb11_D": "(81*Q11+288*(Q12+2*Q66)+256*Q22)/625",
+    "Qb12_D": "(144*(Q11+Q22-4*Q66)+337*Q12)/625",
+    "Qb22_D": "(256*Q11+288*(Q12+2*Q66)+81*Q22)/625",
+    "Qb11_A": "Q11",
+    "Qb12_A": "Q12",
+    "Qb22_A": "Q22",
+    "M11": "E_m/(1-nu_m**2)",
+    "M12": "nu_m*E_m/(1-nu_m**2)",
+    "M22": "E_m/(1-nu_m**2)",
+    "Av11_D": "(81*Q11+288*(Q12+2*Q66)+256*Q22)/625-E_m/(1-nu_m**2)",
+    "Av12_D": "(144*(Q11+Q22-4*Q66)+337*Q12)/625-nu_m*E_m/(1-nu_m**2)",
+    "Av22_D": "(256*Q11+288*(Q12+2*Q66)+81*Q22)/625-E_m/(1-nu_m**2)",
+    "Av11_A": "Q11-E_m/(1-nu_m**2)",
+    "Av12_A": "Q12-nu_m*E_m/(1-nu_m**2)",
+    "Av22_A": "Q22-E_m/(1-nu_m**2)",
+    "A11_D": "(1-V_o)*E_m/(1-nu_m**2)+V_o*(81*Q11+288*(Q12+2*Q66)+256*Q22)/625",
+    "A12_D": "(1-V_o)*nu_m*E_m/(1-nu_m**2)+V_o*(144*(Q11+Q22-4*Q66)+337*Q12)/625",
+    "A22_D": "(1-V_o)*E_m/(1-nu_m**2)+V_o*(256*Q11+288*(Q12+2*Q66)+81*Q22)/625",
+    "A11_A": "(1-V_o)*E_m/(1-nu_m**2)+V_o*Q11",
+    "A12_A": "(1-V_o)*nu_m*E_m/(1-nu_m**2)+V_o*Q12",
+    "A22_A": "(1-V_o)*E_m/(1-nu_m**2)+V_o*Q22",
+    "E_i": "E_m",
+    "E_o_D": "E_m+V_o*((81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22))/625-E_m)",
+    "E_o_A": "E_m+V_o*(Q11-nu_m**2*Q22-E_m)",
+    "Delta_D": "V_o*((81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22))/625-E_m)",
+    "Delta_A": "V_o*(Q11-nu_m**2*Q22-E_m)",
+    "J1_D": "E_m*(r_o**2-r_i**2)/2+V_o*((81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22))/625-E_m)*(5*r_o**2-r_w**2-r_i**2-r_i*r_w-r_i*r_o-r_w*r_o)/12",
+    "J1_A": "E_m*(r_o**2-r_i**2)/2+V_o*(Q11-nu_m**2*Q22-E_m)*(5*r_o**2-r_w**2-r_i**2-r_i*r_w-r_i*r_o-r_w*r_o)/12",
+    "J3_D": "E_m*(r_o**4-r_i**4)/4+V_o*((81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22))/625-E_m)*(15*r_o**4-((r_o**6-r_w**6)/(r_o-r_w)-(r_w**6-r_i**6)/(r_w-r_i))/(r_o-r_i))/60",
+    "J3_A": "E_m*(r_o**4-r_i**4)/4+V_o*(Q11-nu_m**2*Q22-E_m)*(15*r_o**4-((r_o**6-r_w**6)/(r_o-r_w)-(r_w**6-r_i**6)/(r_w-r_i))/(r_o-r_i))/60",
+    "E_bar_D": "2*(E_m*(r_o**2-r_i**2)/2+V_o*((81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22))/625-E_m)*(5*r_o**2-r_w**2-r_i**2-r_i*r_w-r_i*r_o-r_w*r_o)/12)/(r_o**2-r_i**2)",
+    "E_bar_A": "2*(E_m*(r_o**2-r_i**2)/2+V_o*(Q11-nu_m**2*Q22-E_m)*(5*r_o**2-r_w**2-r_i**2-r_i*r_w-r_i*r_o-r_w*r_o)/12)/(r_o**2-r_i**2)",
+    "B_g_D": "pi*(E_m*(r_o**4-r_i**4)/4+V_o*((81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22))/625-E_m)*(15*r_o**4-((r_o**6-r_w**6)/(r_o-r_w)-(r_w**6-r_i**6)/(r_w-r_i))/(r_o-r_i))/60)",
+    "B_g_A": "pi*(E_m*(r_o**4-r_i**4)/4+V_o*(Q11-nu_m**2*Q22-E_m)*(15*r_o**4-((r_o**6-r_w**6)/(r_o-r_w)-(r_w**6-r_i**6)/(r_w-r_i))/(r_o-r_i))/60)",
+    "B_h_D": "pi*(r_o**2+r_i**2)*(E_m*(r_o**2-r_i**2)/2+V_o*((81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22))/625-E_m)*(5*r_o**2-r_w**2-r_i**2-r_i*r_w-r_i*r_o-r_w*r_o)/12)/2",
+    "B_h_A": "pi*(r_o**2+r_i**2)*(E_m*(r_o**2-r_i**2)/2+V_o*(Q11-nu_m**2*Q22-E_m)*(5*r_o**2-r_w**2-r_i**2-r_i*r_w-r_i*r_o-r_w*r_o)/12)/2",
+    "chi_D": "2*(E_m*(r_o**4-r_i**4)/4+V_o*((81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22))/625-E_m)*(15*r_o**4-((r_o**6-r_w**6)/(r_o-r_w)-(r_w**6-r_i**6)/(r_w-r_i))/(r_o-r_i))/60)/((r_o**2+r_i**2)*(E_m*(r_o**2-r_i**2)/2+V_o*((81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22))/625-E_m)*(5*r_o**2-r_w**2-r_i**2-r_i*r_w-r_i*r_o-r_w*r_o)/12))",
+    "chi_A": "2*(E_m*(r_o**4-r_i**4)/4+V_o*(Q11-nu_m**2*Q22-E_m)*(15*r_o**4-((r_o**6-r_w**6)/(r_o-r_w)-(r_w**6-r_i**6)/(r_w-r_i))/(r_o-r_i))/60)/((r_o**2+r_i**2)*(E_m*(r_o**2-r_i**2)/2+V_o*(Q11-nu_m**2*Q22-E_m)*(5*r_o**2-r_w**2-r_i**2-r_i*r_w-r_i*r_o-r_w*r_o)/12))",
+    "S_g_D": "c2*pi*(E_m*(r_o**4-r_i**4)/4+V_o*((81*Q11+288*(Q12+2*Q66)+256*Q22-nu_m**2*(256*Q11+288*(Q12+2*Q66)+81*Q22))/625-E_m)*(15*r_o**4-((r_o**6-r_w**6)/(r_o-r_w)-(r_w**6-r_i**6)/(r_w-r_i))/(r_o-r_i))/60)/ell**3",
+    "S_g_A": "c2*pi*(E_m*(r_o**4-r_i**4)/4+V_o*(Q11-nu_m**2*Q22-E_m)*(15*r_o**4-((r_o**6-r_w**6)/(r_o-r_w)-(r_w**6-r_i**6)/(r_w-r_i))/(r_o-r_i))/60)/ell**3"
+  },
+  "required_objects": [
+    "snapshot_controls",
+    "tendon_product",
+    "stroke_endpoint_product",
+    "rotated_lamina_product",
+    "balanced_wall_product",
+    "relaxed_wall_product",
+    "matched_radial_product",
+    "radial_contribution_product",
+    "assembled_section_product",
+    "section_comparator_product",
+    "beam_test_product",
+    "endpoint_recovery_product"
+  ],
+  "required_maps": [],
+  "assumptions": [
+    "Representation: static_maps. For fixed admissible shared parameters, the category is SI-typed admissible sets and total dimensionally consistent functions, with Cartesian products, coordinate identities, projections, and ordinary composition. The required object order specifies the sequential verification path; component-map names are intentionally not fixed at this stage. Each next interface is computable from the preceding interface and the shared parameters. All fields denote finite real numbers; infinite bound endpoints are not field values.",
+    "Input convention: the six snapshot_controls fields and the fifteen freely selected design parameters a, eta, l_u, r_i, r_w, r_o, E_m, nu_m, Q11, Q12, Q22, Q66, V_o, ell, c2 together constitute exactly the requested independent input signature. Design parameters are immutable during an evaluation, not numerical constants fixed across all designs. They are available at every interface. The additional shared n is the inherited fixed exponent n == 2. Derived constitutive quantities are fields, never independent parameters.",
+    "Requested observable and scope: the claim is B_g_A > B_g_D and S_g_A > S_g_D for the same restrained wall inventory under the same static test. Theta_A is the inherited unloaded, base-relative gauge rotation at t_star = T: theta(L,T)-theta(0,T). Angles are represented in SI as dimensionless radians. No instantaneous light-to-angle law, force output, work output, or loaded plant trajectory is introduced.",
+    "Inherited Parent A, printed and derived provenance: primary Section 2.B, Equations 13–16, supplies the delayed phototropism mechanism; primary Section 1 and source_2 Section 3, Equations 17–22, supply rod geometry, moment-curvature constitutive law, equilibrium, and free-end conditions. The accepted history parent retains apical sensing, auxin transport and turnover, growth memory, section mechanics, geometry and feedback upstream. This child contracts that history only at the stated snapshot port. Under the parent's unloaded conditions the resultants vanish and positive stiffness identifies actual and intrinsic curvature. That deduction does not supply mechanical force or work to the child.",
+    "Physical diagram, distinct from the verification order: inherited gauge rotation feeds the opposing tendon pair and then the assumed carriage. Independent certified force/work/clearance ports join the carriage accessibility guard. Independent material and geometry controls feed the matrix branch and the two balanced reinforcement-family branches. Those three material branches share local strain and add by thickness fraction; their assembly feeds zero-hoop-resultant reduction. At each endpoint the resulting local wall feeds two coherent radial-region branches, whose moments and energy contributions add into one section. The graded section and its homogeneous comparator are separate comparison specimens under a shared test specification. D and A are separate restrained tests of the same inventory, not springs connected in parallel. Identity carries retain the gauge, tendon, guard, and constitutive recovery ports through the sequential path.",
+    "Selected finite architecture: exactly one explicit pinned-reinforcement-unit level lies below the homogenized wall. The wall has exactly two spatial polynomial charts and exactly two endpoint orientation records, D and A. These are not recursively repeated material hierarchy levels. The common rule is layer stiffness assembly followed by hoop relaxation, then additive spatial moment assembly. The same rule and the same placement coefficients are applied to both endpoint records.",
+    "Adapter D, derived from printed laws: source_4 PDF pages 4–5, Equations 8, 9 and 14, give ideal offset-tendon length changes. In the selected bending plane, Delta_L_plus = a*Theta_A and Delta_L_minus = -a*Theta_A, so Delta_q = 2*a*Theta_A. Conditions are a taut no-slip pair, negligible tendon stretch, planar bending, continuous guides at offsets plus and minus a, and regular offset curves without local tangent reversal or self-intersection. Discrete-guide corrections, friction, slack, twist and substantial out-of-plane motion are outside this adapter realization.",
+    "Transmission and restraints, assumed interfaces: x = eta*sqrt(Delta_q**2), with eta > 0, is the stipulated ideal displacement transmission. Pins and the diagonal stop hold D; the aligned stop and one-way lock hold A. A common carriage supplies the axial-projection increase to all units. Excess available stroke is accommodated after reaching the aligned stop. Neither stop/lock dynamics nor motion after contact is predicted. The unloaded parent angle is assumed to remain the relevant supplied gauge angle despite attachment; load back-reaction is not shown to vanish by Parent A.",
+    "Unit geometry, derived: c_D = 3/5 and s_D = 4/5 are the actual normalized components of the stated 3–4–5 unit direction, not unrelated trigonometric constants. Their squares sum to one. State A has c_A = 1 and s_A = 0. Multiplication by the fixed length l_u gives both projections and preserves their squared-length sum. The axial projection increase is l_u-3*l_u/5 = 2*l_u/5. Unit count, length, cross-section, pin positions and radial inventory are unchanged. The unit is rigid for this reorientation geometry but elastically deformable during each small-strain test.",
+    "Accessibility guard, assumed physical certification with derived algebraic encoding: F_available and W_available refer to the carriage after transmission. F_required is a positive sufficient force bound over the stroke; W_required includes reorganization and locking work; clearance is a positive certified minimum over the entire rotation. These are independent prescribed or measured inputs. Since a, eta and l_u are positive, eta*sqrt((2*a*Theta_A)**2) >= 2*l_u/5 is equivalent to 25*a**2*eta**2*Theta_A**2 >= l_u**2. The nonnegative x bound selects the unique nonnegative square root. Both signs of Theta_A are retained.",
+    "Adapter Q, printed evidence: source_5 PDF page 4, Equation 3, introduced by the complete source sentence \"The bending stresses in the k-th layer of the composite laminate are:\", supplies the orthotropic plane-stress and transformed-stiffness laws. E1_layer, E2_layer, nu12_layer and nu21_layer are derived interpretations of the Q inputs: E1_layer = Q11-Q12**2/Q22, E2_layer = Q22-Q12**2/Q11, nu12_layer = Q12/Q22, and nu21_layer = Q12/Q11. Elastic reciprocity then gives the printed principal-stiffness form with positive denominator 1-nu12_layer*nu21_layer. Q66 is the principal engineering-shear modulus.",
+    "Standard rotation derivation and correction: take the two material directions to have components (c,s) and (-s,c). For formal dimensionless test strains epsilon_z, epsilon_h and gamma_zh, the principal strains are c**2*epsilon_z+s**2*epsilon_h+c*s*gamma_zh, s**2*epsilon_z+c**2*epsilon_h-c*s*gamma_zh, and 2*c*s*(epsilon_h-epsilon_z)+(c**2-s**2)*gamma_zh. Substitute them into the orthotropic quadratic energy with coefficients Q11, Q12, Q22, Q66. Collecting the normal cross term gives (Q11+Q22-4*Q66)*s**2*c**2+Q12*(s**4+c**4). Thus Qb12 uses the standard corrected plus, not source_5 Equation 3's malformed printed line. The remaining coefficients are exactly the rotation expressions in rotated_lamina_product. Reversing the circumferential component changes Qb16 and Qb26 signs and leaves Qb11, Qb12, Qb22 and Qb66 unchanged. No trigonometric function is used in this reference.",
+    "Matrix law, printed form and standard completion: source_5 PDF page 5, Equations 5a–5b, gives the isotropic plane-stress coefficients E/(1-nu**2) and nu*E/(1-nu**2); the complete accompanying source sentence is \"where Epe and vpe are the Young’s modulus and Poisson’s ratio of the piezoelectric actuator.\" Here electric eigenstrain is absent and the material labels are E_m and nu_m. Standard isotropic elasticity supplies M66 = E_m/(2*(1+nu_m)). Only the constitutive form is transferred; no PZT or carbon/epoxy material value or actuator mechanism is transferred.",
+    "Balanced wall assembly, derived under an assumed interface: each reinforcement family occupies V/2, where V is a formal local dimensionless fraction in the interval from zero to V_o. Perfect endpoint load transfer gives common in-plane strain. Thickness-weighted stress addition therefore gives (1-V)*M+(V/2)*Qb_plus+(V/2)*Qb_minus. Oddness of both normal-shear couplings makes A16 and A26 zero. The finite kernel is A11(V)=M11+V*Av11, A12(V)=M12+V*Av12, A22(V)=M22+V*Av22, and A66(V)=M66+V*Av66. These A entries are per unit total thickness and have units Pa, not N/m. The plus/minus branches are physically parallel common-strain contributions, not independent springs.",
+    "Endpoint load-transfer assumption: units carry test load through bonded contact with the matrix. Maintaining or re-establishing that bond after rotation is assumed, not inferred from perfect-bond laminate theory. The local arrangement is symmetric through its homogenization cell, or equivalent local bending is restrained, so an unmodeled laminate extension-bending mode is not introduced. Pins and locks hold the endpoint orientation without adding a separate flexural module.",
+    "Hoop relaxation, derived: balanced normal-shear coupling and zero applied shear give zero shear strain because A66 is positive. The zero hoop resultant equation is A12*epsilon_z+A22*epsilon_h = 0. Since A22 > 0, substitution into axial stress gives the Schur-complement modulus A11-A12**2/A22, not A11 alone. Positive definiteness follows from the principal Q conditions, orthogonal strain transformation and convex common-strain layer assembly. At zero reinforcement this modulus is E_m.",
+    "Matched-coupling design, assumed equalities with derived consequences: the two global matching equalities impose Qb12 = nu_m*Qb22 in both endpoints. Together with M12 = nu_m*M22, they imply Av12 = nu_m*Av22 and A12(V) = nu_m*A22(V) for every local V. Consequently the Schur complement equals (1-V)*(M11-nu_m**2*M22)+V*(Qb11-nu_m**2*Qb22), hence E_m+V*(E_L-E_m). E_L is the normal-stress modulus of the balanced reinforcement pair, not the fully shear-relaxed modulus of one unbalanced off-axis lamina. The fields A11_D, A12_D, A22_D and their A counterparts mean evaluation at V_o; M and Av fields retain the entire radial affine normal-stiffness kernels.",
+    "Ordering restriction: E_L_D >= E_m is required to enter Parent B's accepted nonnegative-contrast domain. E_L_A > E_L_D is imposed explicitly by the global polynomial inequality. Since V_o > 0, it is equivalent to E_o_A > E_o_D. Alignment alone does not establish this ordering: Q66 contributes to the diagonal bonded-layer response. No modulus fit is invented to guarantee stiffening.",
+    "Parent-B profile, printed and derived provenance: source_3 PDF page 6, Equation 21 and its smooth-junction requirement, specialized to the inherited n == 2. Value and tangent matching give h*E_w = d_o*E_i+d_i*E_o, q_i = Delta/(d_i*h), and q_o = Delta/(d_o*h). The notation d_i and d_o renames Parent B's radial widths a and b to avoid collision with the tendon offset. The two complete polynomial charts are encoded by their coefficients: inner modulus E_i+q_i*u**2 for a formal radial coordinate u in meters between zero and d_i; outer modulus E_o-q_o*v**2 for an inward coordinate v in meters between zero and d_o. They describe one positive matched wall, not a piecewise computational branch.",
+    "Fixed placement and exact wall identification, assumed placement with derived equality: g_i2 and g_o2 encode the geometry-only placement charts g_i2*u**2 and 1-g_o2*v**2. Both lie between zero and one, meet at d_i/h, and attain zero and one at the inner and outer boundaries. The same V is V_o times these charts in both states. The matched laminate law gives E_m+V_o*g*(E_L-E_m); E_o-E_m = V_o*(E_L-E_m), so this is exactly E_m+Delta*g, the retained Parent-B profile. No division by Delta is used. Without matched coupling, the rational normal-stress reduction generally is not affine in V, and this exact identification fails.",
+    "Local constitutive and energy kernels, standard and derived: under a formal dimensionless axial test strain epsilon, the inner stress polynomial is (E_i+q_i*u**2)*epsilon and its energy density is (W_i0+W_i2*u**2)*epsilon**2. The outer forms are (E_o-q_o*v**2)*epsilon and (W_o0-W_o2*v**2)*epsilon**2. The W coefficients are explicitly retained and equal one half of the corresponding modulus coefficients. This preserves local Hooke elasticity and energy before section compilation.",
+    "Exact radial compilation, printed source semantics and derived polynomial evaluation: source_3 PDF pages 6–7, the first line of Equation 22 and Equations 23–25, define radial stiffness weighting and the area mean. J1_i and J1_o are the exact first radial moments of the two modulus charts; J3_i and J3_o are their exact third radial moments. Expanding the quadratic charts against radius and radius cubed gives the displayed division-free graph equations in radial_contribution_product. For an explicitly positive outer-coordinate evaluation, use t measured outward from r_w and the same modulus E_w+q_o*t*(2*d_o-t). This gives J1_o = E_w*(r_w*d_o+d_o**2/2)+q_o*(2*r_w*d_o**3/3+5*d_o**4/12) and J3_o = E_w*(r_w**3*d_o+3*r_w**2*d_o**2/2+r_w*d_o**3+d_o**4/4)+q_o*(2*r_w**3*d_o**3/3+5*r_w**2*d_o**4/4+9*r_w*d_o**5/10+7*d_o**6/30). Substituting E_w = E_o-q_o*d_o**2 and r_w = r_o-d_o recovers the declared outer graph equations exactly.",
+    "Radial energy and assembly, derived: evaluating the W kernels gives 2*H_i_over_pi = J3_i and 2*H_o_over_pi = J3_o. The next interface adds both physical regions: J1 = J1_i+J1_o, J3 = J3_i+J3_o, and H_g_over_pi = H_i_over_pi+H_o_over_pi. Elimination of branch coordinates only occurs after these additive stress-resultant and energy contributions have been retained. P1 and P3 are the accepted parent's correction polynomials. C1_geom and C3_geom are additional derived geometric coefficients, not new material laws.",
+    "Independent endpoint-expression derivation: collecting the accepted radial moments at fixed E_i gives J1 = E_i*(r_o**2-r_i**2)/2+Delta*C1_geom and J3 = E_i*(r_o**4-r_i**4)/4+Delta*C3_geom. The profile calculation gives C1_geom = (r_o**2-r_w**2)/2+P1/h and C3_geom = (r_o**4-r_w**4)/4+P3/h. Expanding and cancelling the common positive h gives the positive-coefficient width polynomials declared in assembled_section_product. Independently, the same polynomial expansion gives C1_geom = (5*r_o**2-r_w**2-r_i**2-r_i*r_w-r_i*r_o-r_w*r_o)/12 and C3_geom = (15*r_o**4-((r_o**6-r_w**6)/(r_o-r_w)-(r_w**6-r_i**6)/(r_w-r_i))/(r_o-r_i))/60. To verify the latter compact form, expand each difference of sixth powers into its five-degree geometric sum, take the indicated difference, divide by r_o-r_i, and substitute r_w = r_i+d_i and r_o = r_i+d_i+d_o; the result is exactly the declared polynomial for 60*C3_geom. These source-derived expressions were substituted into outputs; they do not replace the required internal interfaces.",
+    "Section mechanics, standard and derived: shared plane-section kinematics is epsilon_zz = epsilon_0-y*kappa, with epsilon_0 dimensionless, y in meters and test curvature kappa in 1/m. Radial symmetry gives zero extension-bending coupling. Angular area weighting gives axial rigidity 2*pi*J1 and bending rigidity pi*J3. Thus N = pi*A_E_over_pi*epsilon_0 and the signed bending-resultant convention gives M = pi*J3*kappa. Zero axial resultant and positive axial rigidity imply epsilon_0 = 0. Bending energy per unit length is pi*H_g_over_pi*kappa**2, and 2*H_g_over_pi = J3. These are retained constitutive coefficients, not a claim that an integrator alone is a constitutive element.",
+    "Parent-B normalization and comparator, printed and derived: source_3 Equation 22's first line gives B_g = pi*J3. Its next substituted line has an inconsistent extra factor one half; that factor is not propagated or absorbed into c2. Equations 24–25 give E_bar = 2*J1/D2 and B_h = pi*E_bar*D4/4. Exact geometry gives D4 = D2*R2, hence B_h_over_pi = R2*J1/2. The comparator has identical radii and the exact area-mean modulus; its local modulus is not substituted into the graded specimen.",
+    "Parent-B gradient factor, printed and derived: source_3 PDF page 9, Equation 33, defines chi as B_g/B_h. The accepted moment polynomials give 60*h*(2*J3-R2*J1) = Delta*Q_gain. Q_gain is strictly positive because d_i,d_o > 0 and every coefficient in its displayed polynomial is positive. Therefore the accepted implementation 1+Delta*Q_gain/(60*h*R2*J1) equals 2*J3/(R2*J1). The beam_test_product retains both identities. This is algebraic equality with the accepted map, not a replacement definition chosen to satisfy an inequality.",
+    "Static test closure, printed and standard completion: source_3 PDF page 9, Equation 34, gives S_g = c2*B_g/ell**3. The inherited positive boundary/loading port is K_BC = 1/c2. The retained static kernels give displacement C_g_times_pi*F_test/pi and total elastic energy H_Fg_times_pi*F_test**2/pi, where F_test is a formal external test force in N and 2*H_Fg_times_pi = C_g_times_pi. Analogous comparator kernels are retained. They satisfy reciprocal stiffness-compliance and elastic-work identities, including at zero test force. F_test is not either carriage force input.",
+    "Cantilever realization and boundary conditions, standard derived completion: for a straight prismatic clamped-free beam with a transverse end-test force, equilibrium gives the moment polynomial F_test*(ell-z), and clamped displacement and slope give displacement F_test*z**2*(3*ell-z)/(6*B). Its endpoint coefficient is ell**3/(3*B), hence c2 = 3. The accepted broader interface keeps c2 as a certified positive test coefficient rather than imposing this one test on all designs. Both endpoints use the same prepared test geometry, ell and c2; this is not the tangent stiffness of an arbitrary curved phototropic centerline.",
+    "Strict endpoint theorem, derived: the positive width polynomial for C3_geom proves C3_geom > 0 without requiring contrast to be positive in D. Therefore J3_A-J3_D = C3_geom*(E_o_A-E_o_D) > 0. Multiplication by pi gives B_g_A > B_g_D; multiplication by the same positive c2/ell**3 gives S_g_A > S_g_D. No assumption that chi alone measures total stiffening is used.",
+    "Physical applicability assumptions: local homogenization cells and unit dimensions are small relative to the radial property-variation and specimen scales, as required by source_3 Section 3.1. The restrained endpoint wall is radially symmetric and prismatic along the tested span. The tests are reversible, linear elastic, small-strain and small-slope, with negligible transverse shear, section distortion and unresolved shear lag. Material and environmental conditions are fixed. These qualitative continuum and beam-regime assumptions are not replaced by arbitrary numerical bounds.",
+    "Rational joint-domain witness, chosen rather than measured: Theta_A = 1/5, a = 1/1000 m, eta = 1, l_u = 1/1000 m, r_i = 1/50 m, r_w = 3/100 m, r_o = 1/25 m, E_m = 3*10**9/2 Pa, nu_m = 3/10, Q11 = 10**13/491 Pa, Q12 = 6*10**11/491 Pa, Q22 = 2*10**12/491 Pa, Q66 = 553*10**11/19149 Pa, V_o = 1/2, ell = 4 m, c2 = 3, n = 2. Let F_required be any positive prescribed rational force and set F_available equal to it; likewise choose any positive prescribed rational W_required and set W_available equal to it. Clearance remains any positively certified rational interface input. No numerical force, work or clearance requirement is assigned. The guarded formulas extend this witness through every intermediate graph.",
+    "Witness material certificate, derived: E1_layer = 20*10**9 Pa, E2_layer = 4*10**9 Pa, nu12_layer = 3/10 and nu21_layer = 3/50 give principal denominator 491/500. Write P0 = 10**11/491 Pa solely as a witness abbreviation. Then (Q11,Q12,Q22,Q66) = P0*(100,6,20,553/39), with Q11*Q22-Q12**2 = 1964*P0**2 > 0. The diagonal normal triple is P0*(2404/65,1158/65,772/13); its second entry is 3/10 times its third. The aligned triple is P0*(100,6,20). Thus both matching equalities hold. E_L_D = (791/25)*P0 exceeds E_m, E_L_A = 20*10**9 Pa, and E_L_A-E_L_D = (1664/25)*P0 > 0.",
+    "Witness outer-wall entries and controls, derived: in D, (A11_D,A12_D,A22_D) = P0*(41021/1820,36843/3640,12281/364), E_o_D = 1950250000000/491 Pa, and Delta_D = 1213750000000/491 Pa. In A, (A11_A,A12_A,A22_A) = P0*(19673/364,15339/3640,5113/364), E_o_A = 10750000000 Pa, and Delta_A = 9250000000 Pa. Hence E_o_A-E_o_D = 3328*10**9/491 Pa > 0. The common E_i is 1500000000 Pa.",
+    "Witness stroke and Parent-B readouts, derived: Delta_q = x = Delta_L_R = 1/2500 m. The radial widths are both 1/100 m. C1_geom = 41/120000 m**2 and C3_geom = 2489/6000000000 m**4. In D, J1_D = 2569793750/1473 N, J3_D = 22689695/11784 N*m**2, B_g_D = 22689695*pi/11784 N*m**2, chi_D = 4537939/4111670, and S_g_D = 22689695*pi/251392 N/m. In A, J1_A = 12181250/3 N, J3_A = 113693/24 N*m**2, B_g_A = 113693*pi/24 N*m**2, chi_A = 113693/97450, and S_g_A = 113693*pi/512 N/m. Both rigidity and stiffness ratios equal 55823263/22689695 > 1.",
+    "Recovery and representation preservation: projection of the terminal Theta_A recovers the contracted Parent-A port. Projection of Delta_q recovers Adapter D before transmission. Projection of each Qb normal triple recovers Adapter Q; the aligned triple is exactly (Q11,Q12,Q22). The terminal M and Av coefficients recover every requested affine normal A field, while A11_D,A12_D,A22_D and their A counterparts report its outer-wall values. Each Parent-B control tuple is the projection (r_i_B,r_w_B,r_o_B,E_i,E_o_D) or its A counterpart, with shared projected ell_B,c2_B,n_B. Its terminal tuple (E_bar,J3,B_g,B_h,chi,S_g) is exactly the accepted Parent-B evaluation. No complete Parent-A history is claimed recoverable from one scalar.",
+    "Parent-B stage preservation: matched_radial_product, radial_contribution_product, assembled_section_product, section_comparator_product, beam_test_product and the terminal export represent, respectively, the accepted profile, region evaluation, radial assembly, section comparison, test, and readout stages. Their physical assignments are unchanged under the radial-width renaming and the derived coordinate identities stated above. Redundant earlier coordinates may be removed only after their constitutive, resultant or energy content has been retained. The terminal exports use multiplication by mathematical pi; no parameter or field substitutes for pi.",
+    "Formal zero-inventory extension, derived and outside the strict child domain: allow V_o = 0 and replace strict endpoint-order conditions by non-strict ones. The same formulas give Av kernels multiplied by zero, A_jk = M_jk, E_o_D = E_o_A = E_i = E_m, Delta_D = Delta_A = 0, J1 = E_m*(r_o**2-r_i**2)/2, J3 = E_m*(r_o**4-r_i**4)/4, B_g = B_h, chi = 1, and S_g = c2*pi*E_m*(r_o**4-r_i**4)/(4*ell**3). Geometry-only placement coefficients remain defined; no division by V_o or Delta occurs.",
+    "Denominator and square-root audit: all radial widths, h, D2, D4, R2, ell and c2 are positive. The matrix denominator 1-nu_m**2 is positive. Principal and rotated positive definiteness guard Q11, Q22, Qb22 and A22; positive local modulus guards J1, J3 and B_h. The compact endpoint expressions introduce only the same positive radial differences. Every sqrt argument is a square with units m**2, and its output has units m. Thus all maps are total on their declared restricted sources. Intermediate graph equalities, not merely prior-map images, impose their physical interpretation.",
+    "Categorical claim: ordinary value substitution preserves the exact endpoint quantities, the identified radial modulus profile, and the selected section and static-test constitutive/energy kernels. Identities preserve every coordinate; both parenthesizations of three composable maps evaluate to the same nested substitution. This is not a dynamical morphism and asserts no state-flow derivative identity. Mathematical consistency is not experimental validation, biological feasibility, fabrication performance, fatigue prediction, or a novelty claim."
+  ],
+  "physical_relation_coverage": {
+    "r_ports": [
+      "snapshot_controls",
+      "endpoint_recovery_product"
+    ],
+    "r_tendon": [
+      "tendon_product",
+      "stroke_endpoint_product",
+      "endpoint_recovery_product"
+    ],
+    "r_unit_transmission": [
+      "stroke_endpoint_product",
+      "endpoint_recovery_product"
+    ],
+    "r_principal_material": [
+      "rotated_lamina_product",
+      "balanced_wall_product"
+    ],
+    "r_Q_rotation": [
+      "rotated_lamina_product"
+    ],
+    "r_Q_endpoints": [
+      "rotated_lamina_product",
+      "balanced_wall_product",
+      "endpoint_recovery_product"
+    ],
+    "r_balanced_wall": [
+      "rotated_lamina_product",
+      "balanced_wall_product",
+      "relaxed_wall_product"
+    ],
+    "r_hoop_relaxation": [
+      "balanced_wall_product",
+      "relaxed_wall_product"
+    ],
+    "r_matched_controls": [
+      "relaxed_wall_product",
+      "matched_radial_product",
+      "endpoint_recovery_product"
+    ],
+    "r_radial_profile": [
+      "matched_radial_product"
+    ],
+    "r_exact_wall_identification": [
+      "balanced_wall_product",
+      "relaxed_wall_product",
+      "matched_radial_product"
+    ],
+    "r_local_section_mechanics": [
+      "matched_radial_product",
+      "radial_contribution_product",
+      "assembled_section_product",
+      "section_comparator_product"
+    ],
+    "r_parent_B_moments": [
+      "radial_contribution_product",
+      "assembled_section_product"
+    ],
+    "r_parent_B_readouts": [
+      "section_comparator_product",
+      "beam_test_product",
+      "endpoint_recovery_product"
+    ],
+    "r_parent_B_gain_identity": [
+      "assembled_section_product",
+      "section_comparator_product",
+      "beam_test_product",
+      "endpoint_recovery_product"
+    ],
+    "r_admissible_domain": [
+      "snapshot_controls",
+      "stroke_endpoint_product",
+      "rotated_lamina_product",
+      "balanced_wall_product",
+      "relaxed_wall_product",
+      "matched_radial_product",
+      "radial_contribution_product",
+      "assembled_section_product",
+      "section_comparator_product",
+      "beam_test_product"
+    ],
+    "r_endpoint_ordering": [
+      "relaxed_wall_product",
+      "assembled_section_product",
+      "beam_test_product",
+      "endpoint_recovery_product"
+    ],
+    "r_rational_witness": [
+      "snapshot_controls",
+      "stroke_endpoint_product",
+      "rotated_lamina_product",
+      "relaxed_wall_product",
+      "assembled_section_product",
+      "beam_test_product",
+      "endpoint_recovery_product"
+    ],
+    "r_witness_readouts": [
+      "endpoint_recovery_product"
+    ],
+    "r_static_maps": [
+      "snapshot_controls",
+      "tendon_product",
+      "stroke_endpoint_product",
+      "rotated_lamina_product",
+      "balanced_wall_product",
+      "relaxed_wall_product",
+      "matched_radial_product",
+      "radial_contribution_product",
+      "assembled_section_product",
+      "section_comparator_product",
+      "beam_test_product",
+      "endpoint_recovery_product"
+    ],
+    "r_recovery": [
+      "endpoint_recovery_product"
+    ],
+    "r_zero_inventory_extension": [
+      "balanced_wall_product",
+      "relaxed_wall_product",
+      "matched_radial_product",
+      "assembled_section_product",
+      "section_comparator_product",
+      "beam_test_product",
+      "endpoint_recovery_product"
+    ]
+  },
+  "gaps": [
+    {
+      "subject": "Conditional mechanical interfaces versus demonstrated live-plant operation",
+      "reason": "The accepted static reference closes accessibility through explicit force, work, clearance, gauge-availability, transmission, restraint and endpoint-bond assumptions. The supplied papers do not establish these for a joint live-plant device. No plant-force or plant-work law is inferred. Experimental certification would be needed to remove these conditions, but no additional law is required to evaluate the stated conditional endpoint theorem.",
+      "kind": "scope_note"
+    },
+    {
+      "subject": "Lock memory and switching dynamics",
+      "reason": "The objects represent two labelled holonomically restrained endpoint tests, not a time-dependent transition or a hysteresis law. The one-way lock is an assumed endpoint restraint. Predicting acquisition, retention, release or repeated cycling would require retained mechanical state and a dynamic or hybrid representation, which is outside the accepted observable.",
+      "kind": "scope_note"
+    },
+    {
+      "subject": "Flax material and fabrication realization",
+      "reason": "The rational material tuple is a chosen target for a conditionally printable continuous-flax strand, not a measured property set supported by the supplied papers. Source_5 supports the constitutive form, not flax printability, bonding after rotation or fatigue life. A targeted follow-up corpus search should seek continuous-flax orthotropic E1, E2, nu12 and G12 measurements together with reorientable bonded reinforcement, pin/carriage/lock force-work measurements and endpoint load-transfer tests.",
+      "kind": "scope_note"
+    },
+    {
+      "subject": "Continuum, slender-beam and test-port applicability",
+      "reason": "The algebraic witness establishes a nonempty restricted model domain, not that every algebraically admitted geometry satisfies local homogenization, negligible shear lag, slenderness or small test deformation. Those retained physical regime assumptions must be checked for a specimen. The generic positive c2 port must come from a valid test specification; the stated cantilever witness realizes c2 = 3.",
+      "kind": "scope_note"
+    },
+    {
+      "subject": "Terminal observation type",
+      "reason": "endpoint_recovery_product is an ambient observation product, not a declaration that every tuple in its algebraic bounds is a realizable specimen. Exact nonalgebraic-normalization identities B_g = pi*J3 and B_h = pi*R2*J1/2 are imposed by the explicit outputs. No pi-valued field or parameter is introduced to evade the condition syntax. All intermediate physical objects use normalized constitutive coefficients and complete algebraic graph invariants. Using an arbitrary terminal tuple as a new physical source would additionally require its output-graph witness.",
+      "kind": "scope_note"
+    },
+    {
+      "subject": "Source corrections and excluded applications",
+      "reason": "The standard corrected Qb12 rotation and the first-line normalization of source_3 Equation 22 are used with explicit derivations. Source_5's voltage-to-piezoelectric-plate mechanism, source_4's motor and robot design, and source_3's MDF, mass-efficiency optimization and other applications are not mechanisms required by this child. No new optional observable or material fit is introduced.",
+      "kind": "scope_note"
+    },
+    {
+      "subject": "Verification status",
+      "reason": "The JSON supplies the typed reference, source-derived endpoint expressions, domain guards, intermediate invariants, witness and preservation reasoning. required_maps remains empty for the subsequent component-map proposal. No external verifier execution or experimental validation is claimed.",
+      "kind": "scope_note"
+    }
+  ],
+  "path": [
+    "f_tendon",
+    "f_transmission_endpoints",
+    "f_rotated_laminae",
+    "f_balanced_wall",
+    "f_relaxed_wall",
+    "f_radial_profiles",
+    "f_radial_contributions",
+    "f_radial_assembly",
+    "f_section_comparators",
+    "f_beam_tests",
+    "f_endpoint_export"
+  ]
+}

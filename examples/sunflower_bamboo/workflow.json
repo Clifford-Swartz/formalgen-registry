@@ -1,0 +1,63 @@
+{
+  "stages": [
+    {
+      "stage": "physical_reference",
+      "status": "accepted",
+      "action": "Reconstruct the parent mechanisms and declare the sliding-fiber, restraint and load-transfer assumptions."
+    },
+    {
+      "stage": "mathematical_reference",
+      "status": "frozen",
+      "action": "Freeze typed objects, admissible domains and terminal expressions before factorizing the composition."
+    },
+    {
+      "stage": "composition",
+      "status": "accepted",
+      "action": "Compose 11 static maps and check their outputs against the frozen reference."
+    },
+    {
+      "stage": "verification",
+      "status": "passed_in_archive",
+      "action": "Compile the Lean certificate and audit its axioms under the archived verification contract."
+    },
+    {
+      "stage": "numerical_test",
+      "status": "partially_resolved",
+      "action": "Compare model predictions with independent CalculiX output and retain failed and unresolved checks."
+    }
+  ],
+  "design_change": {
+    "operation": "constitutive_adapter_revision",
+    "retained": [
+      "Inherited phototropic angle at a stated snapshot",
+      "Offset sliding-fiber kinematics",
+      "Bamboo radial geometry and section integration",
+      "Fixed reinforcement inventory"
+    ],
+    "replaced": "Free off-axis wall modulus mixed directly with the matrix",
+    "replacement": "Balanced bonded laminate stiffness, zero-hoop-resultant relaxation, and matched Poisson coupling in both endpoint states",
+    "reason": "The earlier wall law missed the bonded-laminate constraints. Matched coupling makes the effective axial modulus affine in reinforcement fraction at both endpoints.",
+    "acceptance": "Accepted conditional composition. No separate accepted mutation-lineage or corpus-discovery certificate is asserted."
+  },
+  "comparisons": {
+    "outer_modulus": [
+      "E_o_D",
+      "E_o_A"
+    ],
+    "bending_rigidity": [
+      "B_g_D",
+      "B_g_A"
+    ],
+    "beam_stiffness": [
+      "S_g_D",
+      "S_g_A"
+    ]
+  },
+  "units": {
+    "outer_modulus": "Pa",
+    "bending_rigidity": "N m^2",
+    "beam_stiffness": "N/m"
+  },
+  "certificate_scope": "Nonempty declared domains, original expression definedness, dimensions, admissible arrows, identities, associativity and composition",
+  "source_review_replay": "Source review is archived. Repeating it needs the original source files, which are excluded from this example."
+}
